@@ -32,9 +32,9 @@ const FILE = resolve(here, '../src/data/profile.json');
 const GH_TIMEOUT_MS = 20_000;
 const GH_MAX_BUFFER = 5 * 1024 * 1024;
 
-const OWN_OWNERS = ['kanywst', '0-draft', '28io'];
+const OWN_OWNERS = ['kanywst', '0-draft', 'dyokto'];
 // owners whose starred repos are candidates for selected work (0-draft has its own section)
-const FLAGSHIP_OWNERS = ['kanywst', '28io'];
+const FLAGSHIP_OWNERS = ['kanywst', 'dyokto'];
 const isOwn = (nameWithOwner) => OWN_OWNERS.includes(nameWithOwner.split('/')[0]);
 
 // Items that exist upstream but don't belong in the showcase. kgateway#14625 is a

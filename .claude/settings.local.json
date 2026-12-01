@@ -12,7 +12,8 @@
       "mcp__playwright__browser_take_screenshot",
       "Bash(rm -f issue-cloud.png)",
       "Bash(rm -rf .playwright-mcp)",
-      "Bash(set -e)"
+      "Bash(set -e)",
+      "Bash(npx --yes markdownlint-cli2 --config ~/.markdownlint-cli2.jsonc README.md)"
     ]
   }
 }

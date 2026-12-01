@@ -109,12 +109,12 @@
     },
     {
       "name": "visado",
-      "owner": "28io",
+      "owner": "dyokto",
       "lang": "Rust",
       "version": "v0.4.0",
       "stars": 1,
       "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
-      "url": "https://github.com/28io/visado"
+      "url": "https://github.com/dyokto/visado"
     }
   ],
   "advisories": [
