@@ -55,6 +55,7 @@ const ADVISORY_SOURCES = [
   { repo: 'goauthentik/authentik', ghsa: 'GHSA-hm5g-jff6-5qh8' },
   { repo: 'cerbos/cerbos', ghsa: 'GHSA-rm2r-9fq8-vvj4' },
   { repo: 'netbirdio/netbird', ghsa: 'GHSA-gvrx-7qv5-hmff' },
+  { repo: 'ferriskey/ferriskey', ghsa: 'GHSA-jg3w-w3jj-3fj9' },
 ];
 
 const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 };
