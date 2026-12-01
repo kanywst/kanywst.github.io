@@ -32,7 +32,9 @@ const FILE = resolve(here, '../src/data/profile.json');
 const GH_TIMEOUT_MS = 20_000;
 const GH_MAX_BUFFER = 5 * 1024 * 1024;
 
-const OWN_OWNERS = ['kanywst', '0-draft'];
+const OWN_OWNERS = ['kanywst', '0-draft', 'dyokto'];
+// owners whose starred repos are candidates for selected work (0-draft has its own section)
+const FLAGSHIP_OWNERS = ['kanywst', 'dyokto'];
 const isOwn = (nameWithOwner) => OWN_OWNERS.includes(nameWithOwner.split('/')[0]);
 
 // Items that exist upstream but don't belong in the showcase. kgateway#14625 is a
@@ -85,11 +87,11 @@ const profile = JSON.parse(readFileSync(FILE, 'utf8'));
 let allOwnRepoNames = new Set();
 
 function fetchFlagships() {
-  const all = ghJSON([
-    'repo', 'list', 'kanywst', '--limit', '300', '--no-archived', '--source',
+  const all = FLAGSHIP_OWNERS.flatMap((owner) => ghJSON([
+    'repo', 'list', owner, '--limit', '300', '--no-archived', '--source',
     '--visibility', 'public', '--json',
-    'name,description,stargazerCount,primaryLanguage,url',
-  ]);
+    'name,owner,description,stargazerCount,primaryLanguage,url',
+  ]));
   allOwnRepoNames = new Set(all.map((r) => r.name));
 
   const repos = all
@@ -110,7 +112,7 @@ function fetchFlagships() {
     let version = null;
     try {
       const tag = gh([
-        'release', 'view', '-R', `kanywst/${r.name}`, '--json', 'tagName', '-q', '.tagName',
+        'release', 'view', '-R', `${r.owner.login}/${r.name}`, '--json', 'tagName', '-q', '.tagName',
       ]).trim();
       if (tag) version = normalizeVersion(tag);
     } catch {
@@ -118,7 +120,7 @@ function fetchFlagships() {
     }
     return {
       name: r.name,
-      owner: 'kanywst',
+      owner: r.owner.login,
       lang: LANG_BY_REPO[r.name] ?? r.primaryLanguage?.name ?? '',
       version,
       stars: r.stargazerCount,
