@@ -33,10 +33,12 @@ npm run e2e                        # Playwright + axe against the production bui
     `contributions` (external PRs, all states merged/open/closed), `issues`, `advisories`,
     `meta.syncedAt`.
 - **`flagships`** — the *selected work* section, and it is **discovered, not hand-picked**:
-  `sync-profile.mjs` takes every public, non-fork, non-archived `kanywst` repo with **at least
-  one star** and ranks them by star count. So the section maintains itself — a repo that earns
+  `sync-profile.mjs` takes every public, non-fork, non-archived repo owned by `kanywst` or the
+  `dyokto` org with **at least one star** and ranks them by star count. So the section maintains itself — a repo that earns
   its first star joins on the next sync, and there is no `featured` flag or manual order to
-  keep in step. To change *how a discovered repo reads* (not whether it appears), edit
+  keep in step. If one owner's repo list fails, that owner's previous entries are kept rather
+  than dropped. Taglines and languages are keyed by bare repo name, so the sync warns when two
+  owners have a repo with the same name. To change *how a discovered repo reads* (not whether it appears), edit
   `scripts/taglines.mjs`: `TAGLINE_BY_REPO` overrides the GitHub description, `LANG_BY_REPO`
   the language for repos GitHub can't classify. Both fall back to live metadata, so an
   unlisted repo still renders. The UI podiums the top 3 (crown on #1) and lists the rest.
