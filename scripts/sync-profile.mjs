@@ -5,7 +5,7 @@
 // Usage:  node scripts/sync-profile.mjs        # requires `gh` authenticated
 //
 // The *selected work* list is discovered, not hand-picked: every public, non-fork,
-// non-archived kanywst repo with at least one star, ranked by stars. TAGLINE_BY_REPO /
+// non-archived repo of kanywst or the dyokto org with at least one star, ranked by stars. TAGLINE_BY_REPO /
 // LANG_BY_REPO only refine how a discovered repo reads.
 //
 // Domain tags are assigned from DOMAIN_BY_REPO below (stable, repo-keyed) so re-syncs
@@ -35,6 +35,7 @@ const GH_MAX_BUFFER = 5 * 1024 * 1024;
 const OWN_OWNERS = ['kanywst', '0-draft', 'dyokto'];
 // owners whose starred repos are candidates for selected work (0-draft has its own section)
 const FLAGSHIP_OWNERS = ['kanywst', 'dyokto'];
+const FLAGSHIP_LIMIT = 300;
 const isOwn = (nameWithOwner) => OWN_OWNERS.includes(nameWithOwner.split('/')[0]);
 
 // Items that exist upstream but don't belong in the showcase. kgateway#14625 is a
@@ -87,12 +88,34 @@ const profile = JSON.parse(readFileSync(FILE, 'utf8'));
 let allOwnRepoNames = new Set();
 
 function fetchFlagships() {
-  const all = FLAGSHIP_OWNERS.flatMap((owner) => ghJSON([
-    'repo', 'list', owner, '--limit', '300', '--no-archived', '--source',
-    '--visibility', 'public', '--json',
-    'name,owner,description,stargazerCount,primaryLanguage,url',
-  ]));
-  allOwnRepoNames = new Set(all.map((r) => r.name));
+  // One owner failing (an outage, a permission error, an org rename) must not blank its
+  // repos out of the list or abort the whole sync: keep that owner's previous entries.
+  const previous = profile.flagships ?? [];
+  const all = [];
+  const carried = [];
+  for (const owner of FLAGSHIP_OWNERS) {
+    try {
+      const rows = ghJSON([
+        'repo', 'list', owner, '--limit', String(FLAGSHIP_LIMIT), '--no-archived', '--source',
+        '--visibility', 'public', '--json',
+        'name,owner,description,stargazerCount,primaryLanguage,url',
+      ]);
+      if (rows.length >= FLAGSHIP_LIMIT) {
+        throw new Error(`gh repo list ${owner} hit the ${FLAGSHIP_LIMIT} cap`);
+      }
+      all.push(...rows);
+    } catch (err) {
+      console.warn(`! ${owner} repo list failed, keeping its previous entries: ${err.message}`);
+      carried.push(...previous.filter((f) => f.owner === owner));
+    }
+  }
+  const seen = new Map();
+  for (const r of all) {
+    const other = seen.get(r.name);
+    if (other) console.warn(`! ${other}/${r.name} and ${r.owner.login}/${r.name} share a name; taglines and languages are keyed by name`);
+    seen.set(r.name, r.owner.login);
+  }
+  allOwnRepoNames = new Set([...all.map((r) => r.name), ...carried.map((f) => f.name)]);
 
   const repos = all
     .filter((r) => r.stargazerCount > 0)
@@ -106,9 +129,9 @@ function fetchFlagships() {
   // real version. Carrying the last known value forward means a repo that genuinely deletes
   // its releases keeps a stale version until someone notices — the cheaper of the two
   // wrong answers, and the same trade the PR/issue guards below make.
-  const knownVersion = new Map((profile.flagships ?? []).map((f) => [f.name, f.version]));
+  const knownVersion = new Map(previous.map((f) => [`${f.owner}/${f.name}`, f.version]));
 
-  return repos.map((r) => {
+  const built = repos.map((r) => {
     let version = null;
     try {
       const tag = gh([
@@ -116,7 +139,7 @@ function fetchFlagships() {
       ]).trim();
       if (tag) version = normalizeVersion(tag);
     } catch {
-      version = knownVersion.get(r.name) ?? null;
+      version = knownVersion.get(`${r.owner.login}/${r.name}`) ?? null;
     }
     return {
       name: r.name,
@@ -131,6 +154,8 @@ function fetchFlagships() {
       url: r.url,
     };
   });
+  return [...built, ...carried]
+    .sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
 }
 
 // Keep the previous list rather than blanking the section if gh returns nothing.
