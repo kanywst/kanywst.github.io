@@ -58,6 +58,7 @@ export const DOMAIN_BY_REPO = {
   'goauthentik/authentik': 'Identity',
   'ory/polis': 'Identity',
   'supabase/auth': 'Identity',
+  'ferriskey/ferriskey': 'Identity',
   'glauth/glauth': 'Identity',
   'lldap/lldap': 'Identity',
   'Infisical/infisical': 'Identity',
