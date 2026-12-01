@@ -164,6 +164,20 @@
       "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-93hm-8q29-c8cr"
     },
     {
+      "owner": "ferriskey",
+      "repo": "ferriskey",
+      "ghsa": "GHSA-jg3w-w3jj-3fj9",
+      "severity": "high",
+      "cvss": {
+        "score": 7.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+      },
+      "published": "2026-11-04",
+      "title": "manage_clients can reveal the secret of a manage_realm service account client",
+      "domain": "Identity",
+      "url": "https://github.com/ferriskey/ferriskey/security/advisories/GHSA-jg3w-w3jj-3fj9"
+    },
+    {
       "owner": "falcosecurity",
       "repo": "plugins",
       "ghsa": "GHSA-jhjp-4c2q-xmx4",
