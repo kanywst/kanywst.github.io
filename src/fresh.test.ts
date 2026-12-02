@@ -95,6 +95,20 @@ describe('foldSnapshot (scripts/history.mjs)', () => {
     expect(out.firstSeen['https://github.com/dyokto/x']).toBe('2026-08-19');
   });
 
+  it('prefers a real date over the bootstrap sentinel, and repairs a newer entry', () => {
+    const before = {
+      firstSeen: {
+        'https://github.com/0-draft/y': BOOTSTRAP_DATE,
+        'https://github.com/kanywst/y': '2026-08-19',
+        'https://github.com/dyokto/y': '2026-12-02',
+        pr0: '2026-08-01',
+      },
+      stars: {},
+    };
+    const moved = { flagships: [{ name: 'y', stars: 1, url: 'https://github.com/dyokto/y' }], contributions: [{ url: 'pr0' }] };
+    expect(foldSnapshot(before, moved, NOW).firstSeen['https://github.com/dyokto/y']).toBe('2026-08-19');
+  });
+
   it('seeds an empty ledger with the bootstrap date so nothing starts out new', () => {
     const out = foldSnapshot({ firstSeen: {}, stars: {} }, snap([{ name: 'a', stars: 1 }], ['pr1']), NOW);
     expect(out.firstSeen).toEqual({ [u('a')]: BOOTSTRAP_DATE, pr1: BOOTSTRAP_DATE });

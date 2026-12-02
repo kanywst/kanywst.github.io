@@ -75,9 +75,11 @@ function movedFrom(firstSeen, url) {
   if (!m || !MOVED_OWNERS.includes(m[1])) return undefined;
   const dates = MOVED_OWNERS.filter((o) => o !== m[1])
     .map((o) => firstSeen[`https://github.com/${o}/${m[2]}`])
-    .filter(Boolean)
-    .sort();
-  return dates[0];
+    .filter(Boolean);
+  // BOOTSTRAP_DATE means "already there when the ledger started", not a real date:
+  // prefer the earliest real date, and fall back to the sentinel only if that is all we have.
+  const real = dates.filter((d) => d !== BOOTSTRAP_DATE).sort();
+  return real[0] ?? (dates.length ? BOOTSTRAP_DATE : undefined);
 }
 
 /** Pure: fold one profile snapshot taken on `date` into the ledger. Returns a new ledger. */
@@ -85,7 +87,12 @@ export function foldSnapshot(history, profile, date) {
   const firstSeen = { ...history.firstSeen };
   const urls = trackedUrls(profile);
   const seed = Object.keys(firstSeen).length === 0 ? BOOTSTRAP_DATE : date;
-  for (const url of urls) firstSeen[url] ??= movedFrom(firstSeen, url) ?? seed;
+  for (const url of urls) {
+    const moved = movedFrom(firstSeen, url);
+    // a repo recorded under its new owner before this rule existed gets its older date back
+    if (moved && firstSeen[url] && moved < firstSeen[url]) firstSeen[url] = moved;
+    firstSeen[url] ??= moved ?? seed;
+  }
 
   const stars = Object.fromEntries(
     Object.entries(history.stars).map(([k, v]) => [k, v.map((e) => [...e])]),
