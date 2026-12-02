@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Not found</title>
+<meta name="robots" content="noindex">
+<script>
+  // Project sites that moved to the dyokto org keep working under their old paths.
+  var moved = ["visado", "omega", "y509"];
+  var first = location.pathname.split("/")[1];
+  if (moved.indexOf(first) !== -1) {
+    location.replace("https://dyokto.github.io" + location.pathname + location.search + location.hash);
+  }
+</script>
+<p>Nothing here. <a href="/">Back to kanywst.github.io</a>.</p>
+</html>
