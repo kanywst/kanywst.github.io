@@ -5,10 +5,13 @@
 <meta name="robots" content="noindex">
 <script>
   // Project sites that moved to the dyokto org keep working under their old paths.
-  var moved = ["visado", "omega", "y509"];
+  // omega's Pages site only serves the Helm index, so browsers go to the repository instead.
+  var moved = { visado: "https://dyokto.github.io", y509: "https://dyokto.github.io", omega: null };
   var first = location.pathname.split("/")[1];
-  if (moved.indexOf(first) !== -1) {
-    location.replace("https://dyokto.github.io" + location.pathname + location.search + location.hash);
+  if (Object.prototype.hasOwnProperty.call(moved, first)) {
+    location.replace(moved[first] === null
+      ? "https://github.com/dyokto/omega"
+      : moved[first] + location.pathname + location.search + location.hash);
   }
 </script>
 <p>Nothing here. <a href="/">Back to kanywst.github.io</a>.</p>
