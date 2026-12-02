@@ -25,6 +25,8 @@ try {
   const body = await res.text();
   // A truncated or emptied index must never replace a good one: require the omega chart,
   // the trailing `generated:` line helm writes last, and no fewer versions than we hold.
+  // If omega ever prunes a version on purpose, this keeps warning in the sync log; delete
+  // public/omega/index.yaml's stale entry by hand (or the file) and the next sync takes the new index.
   const versions = (text) => (text.match(/^\s+version: /gm) ?? []).length;
   const current = readFileSync(FILE, 'utf8');
   if (!body.startsWith('apiVersion:') || !/^entries:\n\s+omega:\n/m.test(body)) {
