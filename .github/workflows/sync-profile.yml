@@ -57,10 +57,12 @@ jobs:
           FORCE_PRS: ${{ inputs.force_prs && '1' || '' }}
           FORCE_WRITING: ${{ inputs.force_writing && '1' || '' }}
         run: |
+          # first, so a failing data sync below can't skip it; it never exits non-zero itself
+          node scripts/sync-moved-pages.mjs
           node scripts/sync-profile.mjs
           node scripts/sync-advisories.mjs
           node scripts/sync-devto.mjs
-          if git diff --quiet -- src/data/profile.json src/data/history.json; then
+          if git diff --quiet -- src/data/profile.json src/data/history.json public/omega/index.yaml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
