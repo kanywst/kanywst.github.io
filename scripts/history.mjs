@@ -67,12 +67,25 @@ export function loadHistory(file = HISTORY_FILE) {
   return { firstSeen: h.firstSeen ?? {}, stars: h.stars ?? {}, absent: h.absent ?? {} };
 }
 
+// Repos that moved between kt's owners (0-draft -> kanywst -> 28io -> dyokto) keep the date
+// they were first seen under any of those names, so a transfer does not mark them as new.
+const MOVED_OWNERS = ['kanywst', '0-draft', '28io', 'dyokto'];
+function movedFrom(firstSeen, url) {
+  const m = /^https:\/\/github\.com\/([^/]+)\/([^/]+)$/.exec(url);
+  if (!m || !MOVED_OWNERS.includes(m[1])) return undefined;
+  const dates = MOVED_OWNERS.filter((o) => o !== m[1])
+    .map((o) => firstSeen[`https://github.com/${o}/${m[2]}`])
+    .filter(Boolean)
+    .sort();
+  return dates[0];
+}
+
 /** Pure: fold one profile snapshot taken on `date` into the ledger. Returns a new ledger. */
 export function foldSnapshot(history, profile, date) {
   const firstSeen = { ...history.firstSeen };
   const urls = trackedUrls(profile);
   const seed = Object.keys(firstSeen).length === 0 ? BOOTSTRAP_DATE : date;
-  for (const url of urls) firstSeen[url] ??= seed;
+  for (const url of urls) firstSeen[url] ??= movedFrom(firstSeen, url) ?? seed;
 
   const stars = Object.fromEntries(
     Object.entries(history.stars).map(([k, v]) => [k, v.map((e) => [...e])]),

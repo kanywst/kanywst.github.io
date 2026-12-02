@@ -88,6 +88,13 @@ describe('foldSnapshot (scripts/history.mjs)', () => {
     contributions: prs.map((url) => ({ url })),
   });
 
+  it('keeps the first-seen date of a repo that moved to another of kt\'s owners', () => {
+    const before = { firstSeen: { 'https://github.com/kanywst/x': '2026-08-19', pr0: '2026-08-01' }, stars: {} };
+    const moved = { flagships: [{ name: 'x', stars: 1, url: 'https://github.com/dyokto/x' }], contributions: [{ url: 'pr0' }] };
+    const out = foldSnapshot(before, moved, NOW);
+    expect(out.firstSeen['https://github.com/dyokto/x']).toBe('2026-08-19');
+  });
+
   it('seeds an empty ledger with the bootstrap date so nothing starts out new', () => {
     const out = foldSnapshot({ firstSeen: {}, stars: {} }, snap([{ name: 'a', stars: 1 }], ['pr1']), NOW);
     expect(out.firstSeen).toEqual({ [u('a')]: BOOTSTRAP_DATE, pr1: BOOTSTRAP_DATE });
