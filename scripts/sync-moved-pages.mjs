@@ -23,11 +23,19 @@ try {
   const res = await fetch(SOURCE, { signal: AbortSignal.timeout(20_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const body = await res.text();
-  if (!body.startsWith('apiVersion:') || !body.includes('entries:')) {
-    throw new Error('response does not look like a Helm index');
+  // A truncated or emptied index must never replace a good one: require the omega chart,
+  // the trailing `generated:` line helm writes last, and no fewer versions than we hold.
+  const versions = (text) => (text.match(/^\s+version: /gm) ?? []).length;
+  const current = readFileSync(FILE, 'utf8');
+  if (!body.startsWith('apiVersion:') || !/^entries:\n\s+omega:\n/m.test(body)) {
+    throw new Error('response is not a Helm index with an omega chart');
+  }
+  if (!/^generated: /m.test(body)) throw new Error('index looks truncated (no generated: line)');
+  if (versions(body) < versions(current)) {
+    throw new Error(`index lists ${versions(body)} versions, fewer than the ${versions(current)} we hold`);
   }
   const next = HEADER + body;
-  if (readFileSync(FILE, 'utf8') !== next) {
+  if (current !== next) {
     writeFileSync(FILE, next);
     console.log('omega chart index refreshed');
   }
