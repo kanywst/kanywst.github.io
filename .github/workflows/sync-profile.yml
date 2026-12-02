@@ -60,7 +60,8 @@ jobs:
           node scripts/sync-profile.mjs
           node scripts/sync-advisories.mjs
           node scripts/sync-devto.mjs
-          if git diff --quiet -- src/data/profile.json src/data/history.json; then
+          node scripts/sync-moved-pages.mjs
+          if git diff --quiet -- src/data/profile.json src/data/history.json public/omega/index.yaml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"

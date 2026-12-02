@@ -1,5 +1,5 @@
 # Moved: the omega chart repository is now https://dyokto.github.io/omega/ (helm repo add omega https://dyokto.github.io/omega).
-# This is a frozen copy taken on 2026-12-02 so existing 'helm repo update' calls keep working. New chart versions are published only at the new URL.
+# This copy is refreshed from there by scripts/sync-moved-pages.mjs so old repo URLs keep working.
 apiVersion: v1
 entries:
   omega:
