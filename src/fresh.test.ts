@@ -95,6 +95,18 @@ describe('foldSnapshot (scripts/history.mjs)', () => {
     expect(out.firstSeen['https://github.com/dyokto/x']).toBe('2026-08-19');
   });
 
+  it('does not lend a date to a same-name repo when the old one still exists', () => {
+    const before = { firstSeen: { 'https://github.com/kanywst/z': '2026-08-19' }, stars: {} };
+    const both = {
+      flagships: [
+        { name: 'z', stars: 2, url: 'https://github.com/kanywst/z' },
+        { name: 'z', stars: 1, url: 'https://github.com/dyokto/z' },
+      ],
+      contributions: [],
+    };
+    expect(foldSnapshot(before, both, NOW).firstSeen['https://github.com/dyokto/z']).toBe(NOW);
+  });
+
   it('prefers a real date over the bootstrap sentinel, and repairs a newer entry', () => {
     const before = {
       firstSeen: {

@@ -70,11 +70,15 @@ export function loadHistory(file = HISTORY_FILE) {
 // Repos that moved between kt's owners (0-draft -> kanywst -> 28io -> dyokto) keep the date
 // they were first seen under any of those names, so a transfer does not mark them as new.
 const MOVED_OWNERS = ['kanywst', '0-draft', '28io', 'dyokto'];
-function movedFrom(firstSeen, url) {
+function movedFrom(firstSeen, url, current) {
   const m = /^https:\/\/github\.com\/([^/]+)\/([^/]+)$/.exec(url);
   if (!m || !MOVED_OWNERS.includes(m[1])) return undefined;
   const dates = MOVED_OWNERS.filter((o) => o !== m[1])
-    .map((o) => firstSeen[`https://github.com/${o}/${m[2]}`])
+    .map((o) => `https://github.com/${o}/${m[2]}`)
+    // only a name that is gone from its old owner moved; a same-name repo still listed
+    // under another owner is a different project and must not lend its date
+    .filter((old) => !current.has(old))
+    .map((old) => firstSeen[old])
     .filter(Boolean);
   // BOOTSTRAP_DATE means "already there when the ledger started", not a real date:
   // prefer the earliest real date, and fall back to the sentinel only if that is all we have.
@@ -87,8 +91,9 @@ export function foldSnapshot(history, profile, date) {
   const firstSeen = { ...history.firstSeen };
   const urls = trackedUrls(profile);
   const seed = Object.keys(firstSeen).length === 0 ? BOOTSTRAP_DATE : date;
+  const current = new Set(urls);
   for (const url of urls) {
-    const moved = movedFrom(firstSeen, url);
+    const moved = movedFrom(firstSeen, url, current);
     // a repo recorded under its new owner before this rule existed gets its older date back
     if (moved && firstSeen[url] && moved < firstSeen[url]) firstSeen[url] = moved;
     firstSeen[url] ??= moved ?? seed;
