@@ -1,0 +1,510 @@
+# Moved: the omega chart repository is now https://dyokto.github.io/omega/ (helm repo add omega https://dyokto.github.io/omega).
+# This is a frozen copy taken on 2026-12-02 so existing 'helm repo update' calls keep working. New chart versions are published only at the new URL.
+apiVersion: v1
+entries:
+  omega:
+  - apiVersion: v2
+    appVersion: 0.15.2
+    created: "2026-11-24T17:03:30.149298181Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 62e5111ea692d7977499453332bd0a55d231adb64836ac694b4e47c243aedf55
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.15.2/omega-0.15.2.tgz
+    version: 0.15.2
+  - apiVersion: v2
+    appVersion: 0.15.1
+    created: "2026-10-31T14:36:31.64868268Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: a3c7fc5012ea448512fac286309ccb14045216ac6f3364e949398d0d8f5cde37
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.15.1/omega-0.15.1.tgz
+    version: 0.15.1
+  - apiVersion: v2
+    appVersion: 0.15.0
+    created: "2026-10-21T14:30:11.311747892Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: bca69d36b629aa434e829a07d84b172f227a9a3b82d35f4cde798076749619fa
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.15.0/omega-0.15.0.tgz
+    version: 0.15.0
+  - apiVersion: v2
+    appVersion: 0.14.0
+    created: "2026-10-19T16:05:18.771646993Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 94562305026a6bc8a8408e108a05b0f3395ddbca710331438ca9651b24adb43a
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.14.0/omega-0.14.0.tgz
+    version: 0.14.0
+  - apiVersion: v2
+    appVersion: 0.13.0
+    created: "2026-10-18T14:30:01.998793874Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: ed8e43a23ef5a533d58af99595d5934b1d88f3c142887729a8ed5b7b842ce131
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.13.0/omega-0.13.0.tgz
+    version: 0.13.0
+  - apiVersion: v2
+    appVersion: 0.12.0
+    created: "2026-10-18T09:52:13.1410282Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 560793543b6c7ce52c515df20b55f246fc2690c8b5a57f24103447c91174a7af
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.12.0/omega-0.12.0.tgz
+    version: 0.12.0
+  - apiVersion: v2
+    appVersion: 0.11.0
+    created: "2026-10-16T14:44:09.363672278Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: a724c1d2a1c6e212cc56d66f19d68d6639a04e3290f42a0dc721b7847142d842
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.11.0/omega-0.11.0.tgz
+    version: 0.11.0
+  - apiVersion: v2
+    appVersion: 0.10.0
+    created: "2026-10-15T14:44:31.11114058Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 2e40d1c7ede59b7a553edc0edb957f12b9db1c0e4f6b481af7bedc7dbbab99ed
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.10.0/omega-0.10.0.tgz
+    version: 0.10.0
+  - apiVersion: v2
+    appVersion: 0.9.0
+    created: "2026-10-14T17:20:25.286388796Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 7e234f2aff01110365011f3a9f08a6b436a69675f7876ef7b58579a58aab6319
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.9.0/omega-0.9.0.tgz
+    version: 0.9.0
+  - apiVersion: v2
+    appVersion: 0.8.0
+    created: "2026-10-12T15:47:17.823539233Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 4721c3581bc16fbd81bd290321c71035ca72ca9bc6ac4d158569d9226304ea4b
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.8.0/omega-0.8.0.tgz
+    version: 0.8.0
+  - apiVersion: v2
+    appVersion: 0.7.0
+    created: "2026-10-12T10:31:39.212456091Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 5fb38a202aebd60235fdde77e48774737e1e5f51cffc410376ee99a13452b45d
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.7.0/omega-0.7.0.tgz
+    version: 0.7.0
+  - apiVersion: v2
+    appVersion: 0.6.0
+    created: "2026-10-07T11:21:36.576929268Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: f9a826afc208b9292129d81254120acfad3df1de66c8338b076667e91ba5984e
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.6.0/omega-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
+    appVersion: 0.5.0
+    created: "2026-09-15T17:02:23.163929088Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 4f62a712e511a0e796f9b82797be69c3e98f9e139c658390cfa51186dd0cd2d1
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.5.0/omega-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
+    appVersion: 0.4.0
+    created: "2026-08-23T11:47:43.488443641Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 7047da6e7aba03b4ef753fb5c8e40e8f856d3fa371d5433e2841cdd45f1effc0
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.4.0/omega-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: 0.3.1
+    created: "2026-08-18T13:53:22.11786082Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 36de35301fc148f5f5bdd29b7242f075a6a74e0275486120edca55837c7ef93b
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.3.1/omega-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
+    appVersion: 0.3.0
+    created: "2026-08-02T16:38:22.47166258Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 1c5dcba0714d3ac5b751642bbf587bd270ae945feaf9c5323c92fde86d09cfe1
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.3.0/omega-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 0.2.1
+    created: "2026-07-31T17:45:46.069871496Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 33a65a8269b0ab6256c3f50e910f736cb0de57583d1e3d2c352f601671c8910f
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.2.1/omega-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 0.2.0
+    created: "2026-07-01T15:50:28.712656887Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 99321b0a31d87a65943ff8b1c13a1b90b0ea5230fb94d789a237a045e6d87055
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.2.0/omega-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-06-28T07:48:23.779889958Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 6cda3930babaac530120351c6aae270dbac26a35c4739858caf2985faa80bed0
+    home: https://github.com/kanywst/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/kanywst/omega
+    type: application
+    urls:
+    - https://github.com/kanywst/omega/releases/download/omega-0.1.0/omega-0.1.0.tgz
+    version: 0.1.0
+  - apiVersion: v2
+    appVersion: 0.0.2
+    created: "2026-05-13T10:55:12.814553482Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: 3f4a149e69f0c1f36b7e98f572d9226318658d33d112f02784ed90db2643cce3
+    home: https://github.com/0-draft/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/0-draft/omega
+    type: application
+    urls:
+    - https://github.com/0-draft/omega/releases/download/omega-0.0.2/omega-0.0.2.tgz
+    version: 0.0.2
+  - apiVersion: v2
+    appVersion: 0.0.1
+    created: "2026-05-01T13:23:45.188293922Z"
+    description: 'Omega — SPIFFE-compatible Workload Identity + AuthZEN-compliant
+      Authorization + OIDC Federation + AI Agent Identity, single binary. '
+    digest: e5e79ffe5c71f1be2c178f7afe28e160d126087484aa373d8022c45f4c82c88f
+    home: https://github.com/0-draft/omega
+    keywords:
+    - spiffe
+    - authzen
+    - workload-identity
+    - cedar
+    - identity
+    kubeVersion: '>= 1.27.0-0'
+    maintainers:
+    - name: kanywst
+      url: https://github.com/kanywst
+    name: omega
+    sources:
+    - https://github.com/0-draft/omega
+    type: application
+    urls:
+    - https://github.com/0-draft/omega/releases/download/omega-0.0.1/omega-0.0.1.tgz
+    version: 0.0.1
+generated: "2026-11-24T17:03:30.149630983Z"
