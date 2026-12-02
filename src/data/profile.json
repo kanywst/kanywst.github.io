@@ -73,12 +73,12 @@
     },
     {
       "name": "omega",
-      "owner": "kanywst",
+      "owner": "dyokto",
       "lang": "Go",
       "version": "v0.15.2",
       "stars": 3,
       "tagline": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
-      "url": "https://github.com/kanywst/omega"
+      "url": "https://github.com/dyokto/omega"
     },
     {
       "name": "wimsey",
@@ -93,7 +93,7 @@
       "name": "howbad",
       "owner": "kanywst",
       "lang": "Go",
-      "version": "v0.4.0",
+      "version": "v0.5.0",
       "stars": 1,
       "tagline": "If a coding agent on your machine got prompt-injected right now, how bad would it be? Finds the credentials it could use and asks each provider what they can do.",
       "url": "https://github.com/kanywst/howbad"
@@ -1542,10 +1542,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-01",
+    "syncedAt": "2026-12-02",
     "mergedReach": {
       "repos": 38,
-      "stars": 288730
+      "stars": 288761
     }
   },
   "issues": [

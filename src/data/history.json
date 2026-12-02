@@ -163,7 +163,6 @@
     "https://github.com/0-draft/why-hackers-dont-get-caught": "2026-11-05",
     "https://github.com/0-draft/wtfe2": "2026-11-14",
     "https://github.com/0-draft/zanzibar-paper": "2026-11-12",
-    "https://github.com/dyokto/visado": "2026-11-19",
     "https://github.com/a2aproject/A2A/issues/2515": "2026-11-23",
     "https://github.com/a2aproject/A2A/pull/2516": "2026-11-23",
     "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1833": "2026-10-15",
@@ -209,6 +208,8 @@
     "https://github.com/dexidp/dex/pull/5150": "2026-11-12",
     "https://github.com/dexidp/dex/pull/5180": "2026-11-18",
     "https://github.com/dexidp/dex/pull/5181": "2026-11-18",
+    "https://github.com/dyokto/omega": "2026-12-02",
+    "https://github.com/dyokto/visado": "2026-11-19",
     "https://github.com/enix/x509-certificate-exporter/issues/172": "2026-06-20",
     "https://github.com/enix/x509-certificate-exporter/pull/451": "2026-06-20",
     "https://github.com/envoyproxy/gateway/pull/9743": "2026-08-14",
@@ -380,10 +381,6 @@
   "stars": {
     "a2acode": [
       [
-        "2026-10-08",
-        10
-      ],
-      [
         "2026-11-02",
         11
       ],
@@ -450,10 +447,6 @@
     ],
     "rapg": [
       [
-        "2026-09-09",
-        2
-      ],
-      [
         "2026-11-02",
         3
       ],
@@ -479,10 +472,6 @@
       ]
     ],
     "wtfi2": [
-      [
-        "2026-10-28",
-        98
-      ],
       [
         "2026-11-02",
         99
