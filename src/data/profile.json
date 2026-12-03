@@ -21,19 +21,19 @@
       "name": "wtfi2",
       "owner": "kanywst",
       "lang": "Rust",
-      "version": "v0.10.0",
+      "version": "v0.11.0",
       "stars": 109,
       "tagline": "Live, visual network-path diagnostic that pinpoints exactly where your Wi-Fi connection dies — and how to fix it. Rust + ratatui TUI.",
       "url": "https://github.com/kanywst/wtfi2"
     },
     {
       "name": "y509",
-      "owner": "kanywst",
+      "owner": "dyokto",
       "lang": "Go",
       "version": "v1.17.0",
       "stars": 42,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
-      "url": "https://github.com/kanywst/y509"
+      "url": "https://github.com/dyokto/y509"
     },
     {
       "name": "a2acode",
@@ -55,12 +55,12 @@
     },
     {
       "name": "opa-authzen-plugin",
-      "owner": "kanywst",
+      "owner": "dyokto",
       "lang": "Go",
       "version": "v0.12.1",
       "stars": 6,
       "tagline": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
-      "url": "https://github.com/kanywst/opa-authzen-plugin"
+      "url": "https://github.com/dyokto/opa-authzen-plugin"
     },
     {
       "name": "hammurabi",
@@ -82,12 +82,12 @@
     },
     {
       "name": "wimsey",
-      "owner": "kanywst",
+      "owner": "dyokto",
       "lang": "Rust",
       "version": "v0.10.1",
       "stars": 2,
       "tagline": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
-      "url": "https://github.com/kanywst/wimsey"
+      "url": "https://github.com/dyokto/wimsey"
     },
     {
       "name": "howbad",
@@ -100,12 +100,12 @@
     },
     {
       "name": "mcp-opa-authz",
-      "owner": "kanywst",
+      "owner": "dyokto",
       "lang": "Go",
       "version": "v0.7.0",
       "stars": 1,
       "tagline": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
-      "url": "https://github.com/kanywst/mcp-opa-authz"
+      "url": "https://github.com/dyokto/mcp-opa-authz"
     },
     {
       "name": "visado",
@@ -320,6 +320,16 @@
     ]
   },
   "contributions": [
+    {
+      "owner": "charm-and-friends",
+      "repo": "charm-in-the-wild",
+      "number": 169,
+      "state": "merged",
+      "domain": "Tooling",
+      "title": "Update y509 and whosent links",
+      "url": "https://github.com/charm-and-friends/charm-in-the-wild/pull/169",
+      "date": "2026-12-02"
+    },
     {
       "owner": "sebadob",
       "repo": "rauthy",
@@ -1051,6 +1061,66 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9683,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "bundle: do not preallocate by the tar header size when no size limit is set",
+      "url": "https://github.com/open-policy-agent/opa/pull/9683",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "Binject",
+      "repo": "awesome-go-security",
+      "number": 25,
+      "state": "open",
+      "domain": "Tooling",
+      "title": "Update y509 link",
+      "url": "https://github.com/Binject/awesome-go-security/pull/25",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "rothgar",
+      "repo": "awesome-tuis",
+      "number": 1067,
+      "state": "open",
+      "domain": "Tooling",
+      "title": "Update y509 URL",
+      "url": "https://github.com/rothgar/awesome-tuis/pull/1067",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "awesome-opa",
+      "number": 101,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "Update mcp-opa-authz link",
+      "url": "https://github.com/open-policy-agent/awesome-opa/pull/101",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "ietf-wg-wimse",
+      "repo": "draft-ietf-wimse-s2s-protocol",
+      "number": 426,
+      "state": "open",
+      "domain": "Workload Identity",
+      "title": "Update the wimsey implementation URL",
+      "url": "https://github.com/ietf-wg-wimse/draft-ietf-wimse-s2s-protocol/pull/426",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "keycloak",
+      "repo": "keycloak",
+      "number": 55751,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "Validate the audience before consuming the jti in the JWT Authorization Grant",
+      "url": "https://github.com/keycloak/keycloak/pull/55751",
+      "date": "2026-12-02"
+    },
+    {
       "owner": "a2aproject",
       "repo": "A2A",
       "number": 2516,
@@ -1542,13 +1612,43 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-02",
+    "syncedAt": "2026-12-03",
     "mergedReach": {
       "repos": 38,
-      "stars": 288761
+      "stars": 288897
     }
   },
   "issues": [
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9682,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "bundle: tarball loader panics on a huge declared file size when no size limit is set",
+      "url": "https://github.com/open-policy-agent/opa/issues/9682",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "higress-group",
+      "repo": "higress",
+      "number": 5498,
+      "state": "open",
+      "domain": "",
+      "title": "opa, oidc, ai-proxy and ai-quota panic on a malformed percent-escape in the path",
+      "url": "https://github.com/higress-group/higress/issues/5498",
+      "date": "2026-12-02"
+    },
+    {
+      "owner": "keycloak",
+      "repo": "keycloak",
+      "number": 55747,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "JWT Authorization Grant: assertion is consumed before the audience check",
+      "url": "https://github.com/keycloak/keycloak/issues/55747",
+      "date": "2026-12-02"
+    },
     {
       "owner": "strideynet",
       "repo": "wit-wpt-go",
