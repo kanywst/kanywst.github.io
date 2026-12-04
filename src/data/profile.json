@@ -30,7 +30,7 @@
       "name": "y509",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v1.17.0",
+      "version": "v1.19.0",
       "stars": 42,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
       "url": "https://github.com/dyokto/y509"
@@ -40,7 +40,7 @@
       "owner": "kanywst",
       "lang": "Python",
       "version": "v0.9.2",
-      "stars": 14,
+      "stars": 15,
       "tagline": "Serve any ACP coding agent — Claude Code, Gemini CLI, Codex — over the A2A protocol, keeping tool progress, file diffs and permission prompts intact.",
       "url": "https://github.com/kanywst/a2acode"
     },
@@ -57,7 +57,7 @@
       "name": "opa-authzen-plugin",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.12.1",
+      "version": "v0.13.0",
       "stars": 6,
       "tagline": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
       "url": "https://github.com/dyokto/opa-authzen-plugin"
@@ -66,7 +66,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.10.1",
+      "version": "v2.11.0",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -102,7 +102,7 @@
       "name": "mcp-opa-authz",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.7.0",
+      "version": "v0.8.0",
       "stars": 1,
       "tagline": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
       "url": "https://github.com/dyokto/mcp-opa-authz"
@@ -111,7 +111,7 @@
       "name": "visado",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.4.0",
+      "version": "v0.5.0",
       "stars": 1,
       "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
       "url": "https://github.com/dyokto/visado"
@@ -320,6 +320,36 @@
     ]
   },
   "contributions": [
+    {
+      "owner": "avelino",
+      "repo": "awesome-go",
+      "number": 6957,
+      "state": "merged",
+      "domain": "Tooling",
+      "title": "Update y509 link to dyokto/y509",
+      "url": "https://github.com/avelino/awesome-go/pull/6957",
+      "date": "2026-12-04"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9692,
+      "state": "merged",
+      "domain": "Authorization",
+      "title": "docs: add mcp-opa-authz to the OPA ecosystem",
+      "url": "https://github.com/open-policy-agent/opa/pull/9692",
+      "date": "2026-12-03"
+    },
+    {
+      "owner": "rothgar",
+      "repo": "awesome-tuis",
+      "number": 1067,
+      "state": "merged",
+      "domain": "Tooling",
+      "title": "Update y509 URL",
+      "url": "https://github.com/rothgar/awesome-tuis/pull/1067",
+      "date": "2026-12-03"
+    },
     {
       "owner": "charm-and-friends",
       "repo": "charm-in-the-wild",
@@ -1061,14 +1091,44 @@
       "date": "2020-05-26"
     },
     {
-      "owner": "open-policy-agent",
-      "repo": "opa",
-      "number": 9683,
+      "owner": "NixOS",
+      "repo": "nixpkgs",
+      "number": 597081,
+      "state": "open",
+      "domain": "Tooling",
+      "title": "y509: 1.15.0 -> 1.18.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/597081",
+      "date": "2026-12-03"
+    },
+    {
+      "owner": "openid",
+      "repo": "authzen",
+      "number": 817,
       "state": "open",
       "domain": "Authorization",
-      "title": "bundle: do not preallocate by the tar header size when no size limit is set",
-      "url": "https://github.com/open-policy-agent/opa/pull/9683",
-      "date": "2026-12-02"
+      "title": "COAZ-MCP: drop the inner $ from the completion/complete id expression",
+      "url": "https://github.com/openid/authzen/pull/817",
+      "date": "2026-12-03"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9691,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "inspect: set a bundle size limit",
+      "url": "https://github.com/open-policy-agent/opa/pull/9691",
+      "date": "2026-12-03"
+    },
+    {
+      "owner": "docker",
+      "repo": "mcp-registry",
+      "number": 8129,
+      "state": "open",
+      "domain": "",
+      "title": "Add opa-authz MCP server",
+      "url": "https://github.com/docker/mcp-registry/pull/8129",
+      "date": "2026-12-03"
     },
     {
       "owner": "Binject",
@@ -1078,16 +1138,6 @@
       "domain": "Tooling",
       "title": "Update y509 link",
       "url": "https://github.com/Binject/awesome-go-security/pull/25",
-      "date": "2026-12-02"
-    },
-    {
-      "owner": "rothgar",
-      "repo": "awesome-tuis",
-      "number": 1067,
-      "state": "open",
-      "domain": "Tooling",
-      "title": "Update y509 URL",
-      "url": "https://github.com/rothgar/awesome-tuis/pull/1067",
       "date": "2026-12-02"
     },
     {
@@ -1296,7 +1346,7 @@
       "number": 17583,
       "state": "open",
       "domain": "Tooling",
-      "title": "Add kanywst/mcp-opa-authz",
+      "title": "Add dyokto/mcp-opa-authz",
       "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/17583",
       "date": "2026-10-25"
     },
@@ -1379,6 +1429,26 @@
       "title": "Add missing READMEs for authzen, data_filter_azure, and wasm",
       "url": "https://github.com/open-policy-agent/contrib/pull/296",
       "date": "2026-03-29"
+    },
+    {
+      "owner": "chenrui333",
+      "repo": "homebrew-tap",
+      "number": 15364,
+      "state": "closed",
+      "domain": "",
+      "title": "y509 1.18.0",
+      "url": "https://github.com/chenrui333/homebrew-tap/pull/15364",
+      "date": "2026-12-04"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9683,
+      "state": "closed",
+      "domain": "Authorization",
+      "title": "bundle: do not preallocate by the tar header size when no size limit is set",
+      "url": "https://github.com/open-policy-agent/opa/pull/9683",
+      "date": "2026-12-03"
     },
     {
       "owner": "Infisical",
@@ -1612,13 +1682,33 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-03",
+    "syncedAt": "2026-12-04",
     "mergedReach": {
       "repos": 38,
-      "stars": 288897
+      "stars": 289046
     }
   },
   "issues": [
+    {
+      "owner": "cncf",
+      "repo": "sandbox",
+      "number": 560,
+      "state": "open",
+      "domain": "",
+      "title": "[Sandbox] Omega",
+      "url": "https://github.com/cncf/sandbox/issues/560",
+      "date": "2026-12-03"
+    },
+    {
+      "owner": "openid",
+      "repo": "authzen",
+      "number": 816,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "COAZ-MCP: default mapping for `completion/complete` does not parse as CEL",
+      "url": "https://github.com/openid/authzen/issues/816",
+      "date": "2026-12-03"
+    },
     {
       "owner": "open-policy-agent",
       "repo": "opa",
