@@ -31,7 +31,7 @@
       "owner": "dyokto",
       "lang": "Go",
       "version": "v1.19.0",
-      "stars": 42,
+      "stars": 43,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
       "url": "https://github.com/dyokto/y509"
     },
@@ -84,7 +84,7 @@
       "name": "wimsey",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.10.1",
+      "version": "v0.10.2",
       "stars": 2,
       "tagline": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
       "url": "https://github.com/dyokto/wimsey"
@@ -228,6 +228,12 @@
     "blurb": "Research & incubation org: source-checked visual explainers, reference implementations and deep dives across identity, authorization and security.",
     "repos": [
       {
+        "name": "ai-strata",
+        "lang": "Astro",
+        "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
+        "url": "https://github.com/0-draft/ai-strata"
+      },
+      {
         "name": "how-chat-apps-work",
         "lang": "TypeScript",
         "blurb": "How a chat message travels from send to read receipt, step by step: persistent connections, ACKs and idempotent retries, push notifications, E2EE, group fan-out. Interactive sequence diagrams in English and Japanese.",
@@ -268,12 +274,6 @@
         "lang": "Astro",
         "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
         "url": "https://github.com/0-draft/vpn-is-the-door"
-      },
-      {
-        "name": "goi",
-        "lang": "TypeScript",
-        "blurb": "A route map of Japanese words worth using: idioms, proverbs and four-character compounds, each with its meaning, origin, an example and sources. English and Japanese.",
-        "url": "https://github.com/0-draft/goi"
       },
       {
         "name": "php2shell-anatomy",
@@ -320,6 +320,26 @@
     ]
   },
   "contributions": [
+    {
+      "owner": "aaronpk",
+      "repo": "oauth.net",
+      "number": 423,
+      "state": "merged",
+      "domain": "",
+      "title": "Add a Transaction Tokens page",
+      "url": "https://github.com/aaronpk/oauth.net/pull/423",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "NixOS",
+      "repo": "nixpkgs",
+      "number": 597081,
+      "state": "merged",
+      "domain": "Tooling",
+      "title": "y509: 1.15.0 -> 1.18.0",
+      "url": "https://github.com/NixOS/nixpkgs/pull/597081",
+      "date": "2026-12-05"
+    },
     {
       "owner": "avelino",
       "repo": "awesome-go",
@@ -1091,14 +1111,34 @@
       "date": "2020-05-26"
     },
     {
-      "owner": "NixOS",
-      "repo": "nixpkgs",
-      "number": 597081,
+      "owner": "sebadob",
+      "repo": "rauthy",
+      "number": 2056,
+      "state": "open",
+      "domain": "OIDC",
+      "title": "fix(oidc): answer invalid_grant for unusable authorization codes",
+      "url": "https://github.com/sebadob/rauthy/pull/2056",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "bureado",
+      "repo": "awesome-agent-runtime-security",
+      "number": 81,
+      "state": "open",
+      "domain": "",
+      "title": "Add visado to the Transaction Tokens implementations",
+      "url": "https://github.com/bureado/awesome-agent-runtime-security/pull/81",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "abhisheknaiidu",
+      "repo": "awesome-github-profile-readme",
+      "number": 1935,
       "state": "open",
       "domain": "Tooling",
-      "title": "y509: 1.15.0 -> 1.18.0",
-      "url": "https://github.com/NixOS/nixpkgs/pull/597081",
-      "date": "2026-12-03"
+      "title": "Add Gitsona to Tools",
+      "url": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1935",
+      "date": "2026-12-05"
     },
     {
       "owner": "openid",
@@ -1431,6 +1471,16 @@
       "date": "2026-03-29"
     },
     {
+      "owner": "agentgateway",
+      "repo": "agentgateway",
+      "number": 4719,
+      "state": "closed",
+      "domain": "",
+      "title": "examples: add visado ext_authz with Transaction Tokens",
+      "url": "https://github.com/agentgateway/agentgateway/pull/4719",
+      "date": "2026-12-05"
+    },
+    {
       "owner": "chenrui333",
       "repo": "homebrew-tap",
       "number": 15364,
@@ -1682,13 +1732,63 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-04",
+    "syncedAt": "2026-12-05",
     "mergedReach": {
-      "repos": 38,
-      "stars": 289046
+      "repos": 39,
+      "stars": 289459
     }
   },
   "issues": [
+    {
+      "owner": "keycloak",
+      "repo": "keycloak",
+      "number": 55831,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "Client registration rejected by a client policy returns 403 insufficient_scope without the reason",
+      "url": "https://github.com/keycloak/keycloak/issues/55831",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "sebadob",
+      "repo": "rauthy",
+      "number": 2055,
+      "state": "open",
+      "domain": "OIDC",
+      "title": "Authorization code grant returns non-standard error codes instead of invalid_grant",
+      "url": "https://github.com/sebadob/rauthy/issues/2055",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "zitadel",
+      "repo": "zitadel",
+      "number": 13247,
+      "state": "open",
+      "domain": "Identity",
+      "title": "[Bug]: Confidential client can redeem a code issued without code_challenge while sending a code_verifier",
+      "url": "https://github.com/zitadel/zitadel/issues/13247",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "keycloak",
+      "repo": "keycloak",
+      "number": 55830,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "[CIMD] Nightly accepts a Client ID Metadata Document that offers only client_secret_* methods",
+      "url": "https://github.com/keycloak/keycloak/issues/55830",
+      "date": "2026-12-05"
+    },
+    {
+      "owner": "keycloak",
+      "repo": "keycloak",
+      "number": 55829,
+      "state": "open",
+      "domain": "Authorization",
+      "title": "[CIMD] Client ID Metadata Document with no supported grant_types is accepted",
+      "url": "https://github.com/keycloak/keycloak/issues/55829",
+      "date": "2026-12-05"
+    },
     {
       "owner": "cncf",
       "repo": "sandbox",
@@ -2381,6 +2481,66 @@
     }
   ],
   "writing": [
+    {
+      "title": "agentroi: are your AI coding subscriptions paying off?",
+      "url": "https://dev.to/kanywst/agentroi-are-your-ai-coding-subscriptions-paying-off-55k2",
+      "date": "2026-12-05",
+      "tags": [
+        "showdev",
+        "ai",
+        "go"
+      ],
+      "minutes": 4,
+      "description": "A Go CLI that reads the logs your coding agents already keep, prices them at API rates, and divides by what you pay each month."
+    },
+    {
+      "title": "Giving an AI agent GitHub and AWS access without giving it a key",
+      "url": "https://dev.to/kanywst/giving-an-ai-agent-github-and-aws-access-without-giving-it-a-key-2770",
+      "date": "2026-12-05",
+      "tags": [
+        "security",
+        "ai",
+        "github"
+      ],
+      "minutes": 6,
+      "description": "laissez is a CONNECT proxy that takes the agent's SPIFFE identity and attaches a GitHub token or AWS session it mints for that agent alone. The agent never holds a long-lived secret. What it does, the output of a real run, and what it does not cover yet."
+    },
+    {
+      "title": "Keycloak 26.8.2 fetches Client ID Metadata Documents from private addresses",
+      "url": "https://dev.to/kanywst/keycloak-2682-fetches-client-id-metadata-documents-from-private-addresses-5f5p",
+      "date": "2026-12-05",
+      "tags": [
+        "security",
+        "oauth",
+        "mcp"
+      ],
+      "minutes": 9,
+      "description": "I pointed the CIMD cases in mustbreak at Keycloak. 26.8.2 fetches a client_id URL on a private address, nightly refuses it. How the test tells a refusal from a broken setup, and the false pass I hit on the way."
+    },
+    {
+      "title": "saysno: Finding Out Why AWS or Entra Refused Your GitHub Actions OIDC Token",
+      "url": "https://dev.to/kanywst/saysno-finding-out-why-aws-or-entra-refused-your-github-actions-oidc-token-3mhp",
+      "date": "2026-12-05",
+      "tags": [
+        "showdev",
+        "aws",
+        "githubactions"
+      ],
+      "minutes": 6,
+      "description": "AWS says \"Not authorized to perform sts:AssumeRoleWithWebIdentity\" and nothing else. saysno takes the token and the trust policy, runs every check AWS or Entra makes, and prints which one failed. Real output, the GitHub immutable sub change, and the cases it refuses to guess."
+    },
+    {
+      "title": "Introducing Dyokto: nine authorization projects in one org, and what the move broke",
+      "url": "https://dev.to/kanywst/introducing-dyokto-nine-authorization-projects-in-one-org-and-what-the-move-broke-5713",
+      "date": "2026-12-03",
+      "tags": [
+        "opensource",
+        "security",
+        "authorization"
+      ],
+      "minutes": 5,
+      "description": "I moved nine authentication and authorization projects from my personal account into a new GitHub org. The redirect covers less than you would think."
+    },
     {
       "title": "One Chat Message, Followed From Send to Read",
       "url": "https://dev.to/kanywst/one-chat-message-followed-from-send-to-read-18kg",
