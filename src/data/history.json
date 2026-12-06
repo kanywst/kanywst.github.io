@@ -363,6 +363,7 @@
     "https://github.com/Permify/permify/issues/3004": "2026-06-20",
     "https://github.com/Permify/permify/pull/3005": "1970-01-01",
     "https://github.com/php-casbin/php-casbin/pull/174": "2026-07-16",
+    "https://github.com/PrefectHQ/fastmcp/issues/7088": "2026-12-06",
     "https://github.com/prometheus/prometheus/pull/18264": "2026-06-20",
     "https://github.com/prometheus/prometheus/pull/18265": "2026-06-20",
     "https://github.com/punkpeye/awesome-mcp-servers/pull/17583": "2026-10-26",
@@ -511,10 +512,6 @@
       ]
     ],
     "wtfi2": [
-      [
-        "2026-11-04",
-        105
-      ],
       [
         "2026-11-06",
         106
