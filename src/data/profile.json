@@ -75,7 +75,7 @@
       "name": "omega",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.15.2",
+      "version": "v0.17.0",
       "stars": 3,
       "tagline": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
       "url": "https://github.com/dyokto/omega"
@@ -111,7 +111,7 @@
       "name": "visado",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.5.0",
+      "version": "v0.5.1",
       "stars": 1,
       "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
       "url": "https://github.com/dyokto/visado"
@@ -320,6 +320,16 @@
     ]
   },
   "contributions": [
+    {
+      "owner": "sebadob",
+      "repo": "rauthy",
+      "number": 2056,
+      "state": "merged",
+      "domain": "OIDC",
+      "title": "fix(oidc): answer invalid_grant for unusable authorization codes",
+      "url": "https://github.com/sebadob/rauthy/pull/2056",
+      "date": "2026-12-05"
+    },
     {
       "owner": "aaronpk",
       "repo": "oauth.net",
@@ -1111,16 +1121,6 @@
       "date": "2020-05-26"
     },
     {
-      "owner": "sebadob",
-      "repo": "rauthy",
-      "number": 2056,
-      "state": "open",
-      "domain": "OIDC",
-      "title": "fix(oidc): answer invalid_grant for unusable authorization codes",
-      "url": "https://github.com/sebadob/rauthy/pull/2056",
-      "date": "2026-12-05"
-    },
-    {
       "owner": "bureado",
       "repo": "awesome-agent-runtime-security",
       "number": 81,
@@ -1732,13 +1732,23 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-05",
+    "syncedAt": "2026-12-06",
     "mergedReach": {
       "repos": 39,
-      "stars": 289459
+      "stars": 289539
     }
   },
   "issues": [
+    {
+      "owner": "PrefectHQ",
+      "repo": "fastmcp",
+      "number": 7088,
+      "state": "open",
+      "domain": "",
+      "title": "Proxy with auth forwards the client's token to the backend",
+      "url": "https://github.com/PrefectHQ/fastmcp/issues/7088",
+      "date": "2026-12-06"
+    },
     {
       "owner": "keycloak",
       "repo": "keycloak",
@@ -1747,16 +1757,6 @@
       "domain": "Authorization",
       "title": "Client registration rejected by a client policy returns 403 insufficient_scope without the reason",
       "url": "https://github.com/keycloak/keycloak/issues/55831",
-      "date": "2026-12-05"
-    },
-    {
-      "owner": "sebadob",
-      "repo": "rauthy",
-      "number": 2055,
-      "state": "open",
-      "domain": "OIDC",
-      "title": "Authorization code grant returns non-standard error codes instead of invalid_grant",
-      "url": "https://github.com/sebadob/rauthy/issues/2055",
       "date": "2026-12-05"
     },
     {
@@ -2138,6 +2138,16 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "sebadob",
+      "repo": "rauthy",
+      "number": 2055,
+      "state": "closed",
+      "domain": "OIDC",
+      "title": "Authorization code grant returns non-standard error codes instead of invalid_grant",
+      "url": "https://github.com/sebadob/rauthy/issues/2055",
+      "date": "2026-12-05"
     },
     {
       "owner": "tenuo-ai",
