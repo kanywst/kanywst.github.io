@@ -90,6 +90,15 @@
       "url": "https://github.com/dyokto/wimsey"
     },
     {
+      "name": "agentroi",
+      "owner": "kanywst",
+      "lang": "Go",
+      "version": "v0.3.0",
+      "stars": 1,
+      "tagline": "Are your AI coding-agent subscriptions paying off? Prices your local agent logs at API rates and divides by what you pay.",
+      "url": "https://github.com/kanywst/agentroi"
+    },
+    {
       "name": "howbad",
       "owner": "kanywst",
       "lang": "Go",
@@ -348,6 +357,16 @@
       "domain": "Authorization",
       "title": "Validate the audience before consuming the jti in the JWT Authorization Grant",
       "url": "https://github.com/keycloak/keycloak/pull/55751",
+      "date": "2026-12-07"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "awesome-opa",
+      "number": 94,
+      "state": "merged",
+      "domain": "Authorization",
+      "title": "Add zopa to WebAssembly (Wasm)",
+      "url": "https://github.com/open-policy-agent/awesome-opa/pull/94",
       "date": "2026-12-07"
     },
     {
@@ -1331,16 +1350,6 @@
       "date": "2026-11-04"
     },
     {
-      "owner": "open-policy-agent",
-      "repo": "awesome-opa",
-      "number": 94,
-      "state": "open",
-      "domain": "Authorization",
-      "title": "Add zopa to WebAssembly (Wasm)",
-      "url": "https://github.com/open-policy-agent/awesome-opa/pull/94",
-      "date": "2026-10-31"
-    },
-    {
       "owner": "apache",
       "repo": "apisix",
       "number": 14125,
@@ -1732,10 +1741,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-07",
+    "syncedAt": "2026-12-08",
     "mergedReach": {
       "repos": 40,
-      "stars": 327920
+      "stars": 328030
     }
   },
   "issues": [
