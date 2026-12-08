@@ -267,6 +267,7 @@
     "https://github.com/jhawlwut/apparitor/pull/76": "2026-09-09",
     "https://github.com/k8gb-io/k8gb/issues/2527": "2026-09-09",
     "https://github.com/kanywst/a2acode": "2026-09-07",
+    "https://github.com/kanywst/agentroi": "2026-12-08",
     "https://github.com/kanywst/awesome-authorization": "1970-01-01",
     "https://github.com/kanywst/brtc": "1970-01-01",
     "https://github.com/kanywst/hammurabi": "2026-09-07",
@@ -441,6 +442,12 @@
         15
       ]
     ],
+    "agentroi": [
+      [
+        "2026-12-08",
+        1
+      ]
+    ],
     "awesome-authorization": [
       [
         "2026-10-30",
@@ -487,16 +494,6 @@
       [
         "2026-12-01",
         6
-      ]
-    ],
-    "rapg": [
-      [
-        "2026-11-02",
-        3
-      ],
-      [
-        "2026-11-08",
-        0
       ]
     ],
     "visado": [
