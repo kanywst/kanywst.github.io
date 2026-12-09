@@ -111,7 +111,7 @@
       "name": "mcp-opa-authz",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.8.0",
+      "version": "v0.8.1",
       "stars": 1,
       "tagline": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
       "url": "https://github.com/dyokto/mcp-opa-authz"
@@ -237,10 +237,16 @@
     "blurb": "Research & incubation org: source-checked visual explainers, reference implementations and deep dives across identity, authorization and security.",
     "repos": [
       {
-        "name": "ai-strata",
+        "name": "hypebreak",
+        "lang": "TypeScript",
+        "blurb": "A satirical hacker game in your browser: break back into the company that replaced you with this year's hype. Era modes 1999-2026.",
+        "url": "https://github.com/0-draft/hypebreak"
+      },
+      {
+        "name": "ai-timeline",
         "lang": "Astro",
         "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
-        "url": "https://github.com/0-draft/ai-strata"
+        "url": "https://github.com/0-draft/ai-timeline"
       },
       {
         "name": "how-chat-apps-work",
@@ -249,10 +255,10 @@
         "url": "https://github.com/0-draft/how-chat-apps-work"
       },
       {
-        "name": "wtfe2",
+        "name": "engineering-comics",
         "lang": "TypeScript",
         "blurb": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
-        "url": "https://github.com/0-draft/wtfe2"
+        "url": "https://github.com/0-draft/engineering-comics"
       },
       {
         "name": "zanzibar-paper",
@@ -273,16 +279,16 @@
         "url": "https://github.com/0-draft/why-hackers-dont-get-caught"
       },
       {
-        "name": "ccretro",
+        "name": "claude-code-retro",
         "lang": "JavaScript",
         "blurb": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-        "url": "https://github.com/0-draft/ccretro"
+        "url": "https://github.com/0-draft/claude-code-retro"
       },
       {
-        "name": "vpn-is-the-door",
+        "name": "ransomware-via-vpn",
         "lang": "Astro",
         "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
-        "url": "https://github.com/0-draft/vpn-is-the-door"
+        "url": "https://github.com/0-draft/ransomware-via-vpn"
       },
       {
         "name": "php2shell-anatomy",
@@ -303,16 +309,16 @@
         "url": "https://github.com/0-draft/aws-connectivity"
       },
       {
-        "name": "s3-atlas",
+        "name": "aws-s3",
         "lang": "TypeScript",
         "blurb": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-        "url": "https://github.com/0-draft/s3-atlas"
+        "url": "https://github.com/0-draft/aws-s3"
       },
       {
-        "name": "casino",
+        "name": "readme-casino",
         "lang": "Python",
         "blurb": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
-        "url": "https://github.com/0-draft/casino"
+        "url": "https://github.com/0-draft/readme-casino"
       },
       {
         "name": "authz-playground",
@@ -1170,6 +1176,16 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "oauth-wg",
+      "repo": "oauth-delegate-sd-jwt",
+      "number": 19,
+      "state": "open",
+      "domain": "Identity",
+      "title": "Compute the final sd_hash over the whole dSD-JWT",
+      "url": "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/19",
+      "date": "2026-12-09"
+    },
+    {
       "owner": "bureado",
       "repo": "awesome-agent-runtime-security",
       "number": 81,
@@ -1741,23 +1757,13 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-08",
+    "syncedAt": "2026-12-09",
     "mergedReach": {
       "repos": 40,
-      "stars": 328030
+      "stars": 328174
     }
   },
   "issues": [
-    {
-      "owner": "PrefectHQ",
-      "repo": "fastmcp",
-      "number": 7088,
-      "state": "open",
-      "domain": "",
-      "title": "Proxy with auth forwards the client's token to the backend",
-      "url": "https://github.com/PrefectHQ/fastmcp/issues/7088",
-      "date": "2026-12-06"
-    },
     {
       "owner": "keycloak",
       "repo": "keycloak",
@@ -2127,6 +2133,16 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "PrefectHQ",
+      "repo": "fastmcp",
+      "number": 7088,
+      "state": "closed",
+      "domain": "",
+      "title": "Proxy with auth forwards the client's token to the backend",
+      "url": "https://github.com/PrefectHQ/fastmcp/issues/7088",
+      "date": "2026-12-09"
     },
     {
       "owner": "openid",
@@ -3697,8 +3713,8 @@
         "authentication",
         "authorization"
       ],
-      "minutes": 2,
-      "description": "\"ID and password are enough\"—there was a time when I thought so, too. From forgotten passwords and social logins to SAML, RBAC, and ReBAC. This post explains the background and implementation of \"I just wanted a login form.\""
+      "minutes": 3,
+      "description": "\"ID and password are enough\"—there was a time when I thought so, too. From forgotten passwords and social logins to SAML, RBAC, ReBAC, and AI agents. This post explains the background and implementation of \"I just wanted a login form.\""
     },
     {
       "title": "What Exactly is \"Authentication\": From the Limits of Passwords to FIDO2, Passkeys, and IdP Architecture",

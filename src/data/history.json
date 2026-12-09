@@ -153,17 +153,24 @@
     "https://dev.to/kanywst/zero-trust-2026-has-the-trust-boundary-vanished-ai-id-jag-and-confidential-computing-5d13": "2026-01-29",
     "https://dev.to/kanywst/zookies-without-truetime-how-spicedb-openfga-and-the-rest-order-their-writes-1m0o": "2026-11-14",
     "https://github.com/0-draft/ai-strata": "2026-12-05",
+    "https://github.com/0-draft/ai-timeline": "2026-12-05",
     "https://github.com/0-draft/authz-playground": "2026-09-12",
     "https://github.com/0-draft/aws-connectivity": "2026-10-09",
     "https://github.com/0-draft/aws-credentials": "2026-10-09",
+    "https://github.com/0-draft/aws-s3": "2026-10-02",
     "https://github.com/0-draft/casino": "2026-10-02",
     "https://github.com/0-draft/ccretro": "2026-11-01",
+    "https://github.com/0-draft/claude-code-retro": "2026-11-01",
     "https://github.com/0-draft/claude-english-coach": "2026-11-07",
+    "https://github.com/0-draft/engineering-comics": "2026-11-14",
     "https://github.com/0-draft/goi": "2026-10-24",
     "https://github.com/0-draft/how-chat-apps-work": "2026-11-17",
+    "https://github.com/0-draft/hypebreak": "2026-12-09",
     "https://github.com/0-draft/identity-deep-dive": "2026-04-25",
     "https://github.com/0-draft/omega": "1970-01-01",
     "https://github.com/0-draft/php2shell-anatomy": "2026-10-21",
+    "https://github.com/0-draft/ransomware-via-vpn": "2026-10-25",
+    "https://github.com/0-draft/readme-casino": "2026-10-02",
     "https://github.com/0-draft/s3-atlas": "2026-10-02",
     "https://github.com/0-draft/vpn-is-the-door": "2026-10-25",
     "https://github.com/0-draft/why-hackers-dont-get-caught": "2026-11-05",
@@ -325,6 +332,7 @@
     "https://github.com/NixOS/nixpkgs/pull/597081": "2026-12-04",
     "https://github.com/nMaroulis/awesome-agent-client-protocol/pull/12": "2026-11-16",
     "https://github.com/oauth-wg/oauth-delegate-sd-jwt/issues/16": "2026-11-18",
+    "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/19": "2026-12-09",
     "https://github.com/oauth-wg/oauth-transaction-tokens/issues/375": "2026-11-24",
     "https://github.com/oauth-wg/oauth-transaction-tokens/issues/376": "2026-11-24",
     "https://github.com/oauth-wg/oauth-transaction-tokens/issues/377": "2026-11-24",
@@ -527,10 +535,6 @@
       ]
     ],
     "y509": [
-      [
-        "2026-10-31",
-        40
-      ],
       [
         "2026-11-09",
         42
