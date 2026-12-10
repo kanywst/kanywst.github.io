@@ -16,7 +16,7 @@
 //              a re-entry or a rank climb for the week after.
 //
 // Most firstSeen dates are sync dates. Two kinds are seeded from the source instead (see
-// seedFirstSeen): a 0-draft repo's creation date and a dev.to article's publish date — for
+// seedFirstSeen): an org (dyokto / 0-draft) repo's creation date and a dev.to article's publish date — for
 // those, "first seen" means "created" / "published".
 //
 // Both ledgers are keyed by name/url, so a renamed repo starts over: new first-seen date,

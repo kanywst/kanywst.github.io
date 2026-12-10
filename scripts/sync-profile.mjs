@@ -183,7 +183,14 @@ function fetchOrgRepos(owner, { exclude, blurbs, langs }) {
     console.warn(`! gh repo list ${owner} hit the ${ORG_LIMIT} cap; keeping the previous list`);
     return null;
   }
-  const rows = orgRows(all, { exclude, blurbs, langs });
+  // An org whose starred repos also rank in selected work (dyokto) reads the same in both
+  // places: the selected-work tagline/language backs its card unless the org table overrides.
+  const shared = FLAGSHIP_OWNERS.includes(owner);
+  const rows = orgRows(all, {
+    exclude,
+    blurbs: shared ? { ...TAGLINE_BY_REPO, ...blurbs } : blurbs,
+    langs: shared ? { ...LANG_BY_REPO, ...langs } : langs,
+  });
   // a discovered list drops a repo silently in two ways; name both so a missing card is traceable
   const skipped = all.filter((r) => !exclude.has(r.name) && !rows.some((x) => x.name === r.name));
   if (skipped.length) {
@@ -392,7 +399,9 @@ const overrides = new Set([...Object.keys(TAGLINE_BY_REPO), ...Object.keys(LANG_
 // Checked against the full fetched list (not the filtered cards, so an excluded repo with an
 // override isn't a false alarm), and only when that fetch actually succeeded: against a
 // degraded result every override would look orphaned.
-for (const [owner, { all }] of orgFetched) {
+// only orgs whose list was written: a held (shrunk / empty) list is exactly the degraded result
+for (const owner of orgWritten) {
+  const { all } = orgFetched.get(owner);
   const names = new Set(all.map((r) => r.name));
   const { blurbs, langs } = ORGS[owner];
   const orphanedOrg = [...Object.keys(blurbs), ...Object.keys(langs)].filter((n) => !names.has(n));

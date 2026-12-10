@@ -990,7 +990,8 @@ export default function App() {
   const opened = useRef(false);
   // read once per mount: a badge flipping mid-visit at UTC midnight helps nobody
   const [now] = useState(todayUTC);
-  const freshCount = allTracked.filter((x) => isNew(x.url, now)).length;
+  // a starred dyokto repo sits in both selected work and its org section; count it once
+  const freshCount = new Set(allTracked.filter((x) => isNew(x.url, now)).map((x) => x.url)).size;
 
   // Drive the open/close state change through the View Transition API so the hero glides
   // from its centered (landing) position to the top, animated from the real measured

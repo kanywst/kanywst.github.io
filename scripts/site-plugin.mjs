@@ -29,6 +29,7 @@ const esc = (s) =>
 const stamp = (date) => `${date}T06:00:00Z`;
 
 export function feedEntries(profile, history) {
+  const inOrg = new Set((profile.orgs ?? []).flatMap((o) => o.repos.map((r) => r.url)));
   const kinds = [
     ...profile.contributions.map((c) => ({
       url: c.url,
@@ -48,7 +49,9 @@ export function feedEntries(profile, history) {
       category: 'security advisory',
       summary: a.domain,
     })),
-    ...profile.flagships.map((f) => ({
+    // a starred org repo is also an org card; it is announced once, as the card, whose date
+    // (its creation) is the right one — the flagship entry would repeat the same id
+    ...profile.flagships.filter((f) => !inOrg.has(f.url)).map((f) => ({
       url: f.url,
       // firstSeen is when it joined the list, which is not provably its first star
       title: `Added to selected work: ${f.name}`,
