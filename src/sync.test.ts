@@ -61,6 +61,24 @@ describe('upstreamRows', () => {
 });
 
 describe('orgRows', () => {
+  it('sorts by stars, newest first among ties', () => {
+    const out = orgRows(
+      [
+        { name: 'new0', description: 'd', createdAt: '2026-03-01', url: 'a', stargazerCount: 0 },
+        { name: 'old5', description: 'd', createdAt: '2025-01-01', url: 'b', stargazerCount: 5 },
+        { name: 'mid0', description: 'd', createdAt: '2026-02-01', url: 'c' },
+        { name: 'old9', description: 'd', createdAt: '2024-01-01', url: 'e', stargazerCount: 9 },
+      ],
+      { exclude: new Set(), blurbs: {}, langs: {} },
+    );
+    expect(out.map((r: { name: string; stars: number }) => [r.name, r.stars])).toEqual([
+      ['old9', 9],
+      ['old5', 5],
+      ['new0', 0],
+      ['mid0', 0],
+    ]);
+  });
+
   it('sorts newest first and drops excluded or undescribed repos, honouring overrides', () => {
     const out = orgRows(
       [
@@ -73,9 +91,9 @@ describe('orgRows', () => {
       { exclude: new Set(['.github']), blurbs: { curated: 'by hand' }, langs: { new: 'MDX' } },
     );
     expect(out).toEqual([
-      { name: 'new', lang: 'MDX', blurb: 'n', url: 'u2' },
-      { name: 'old', lang: 'Go', blurb: 'o', url: 'u1' },
-      { name: 'curated', lang: '', blurb: 'by hand', url: 'u5' },
+      { name: 'new', lang: 'MDX', stars: 0, blurb: 'n', url: 'u2' },
+      { name: 'old', lang: 'Go', stars: 0, blurb: 'o', url: 'u1' },
+      { name: 'curated', lang: '', stars: 0, blurb: 'by hand', url: 'u5' },
     ]);
   });
 });

@@ -73,6 +73,9 @@ describe('profile.json contract', () => {
       expect(org.blurb, org.name).toBeTruthy();
       expect(org.note, org.name).toBeTruthy();
       expect(org.repos.length, org.name).toBeGreaterThan(0);
+      // most stars first; the sync breaks ties newest first
+      const stars = org.repos.map((r) => r.stars);
+      expect(stars, org.name).toEqual([...stars].sort((a, b) => b - a));
       for (const r of org.repos) {
         expect(r.blurb, r.name).toBeTruthy();
         expect(r.url.startsWith(`${org.url}/`), r.url).toBe(true);
