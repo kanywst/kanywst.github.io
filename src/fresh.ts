@@ -78,7 +78,11 @@ export function movements(
     const gained = Math.max(0, r.stars - starsAt(h.stars[r.name], base));
     const prev = before.get(r.name);
     if (prev === undefined) {
-      out.set(r.name, isNew(r.url, now, h) ? { kind: 'new' } : { kind: 're', gained });
+      // "re" needs a star before the window, read from the star log itself. firstSeen can't
+      // say: an org repo's firstSeen is its creation date (seedFirstSeen), so an old dyokto
+      // repo earning its first star would read as a re-entry it never had.
+      const wasRanked = (h.stars[r.name] ?? []).some(([d, s]) => d <= base && s > 0);
+      out.set(r.name, wasRanked ? { kind: 're', gained } : { kind: 'new' });
     } else {
       out.set(r.name, { kind: 'move', climbed: prev - (i + 1), gained });
     }

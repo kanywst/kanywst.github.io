@@ -288,13 +288,13 @@
         {
           "name": "wimsey",
           "lang": "Rust",
-          "blurb": "A vendor-neutral WIMSE (Workload Identity in Multi System Environments) reference implementation in Rust — WIT, WPT, RFC 9421 HTTP signatures, and mTLS/WIC.",
+          "blurb": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
           "url": "https://github.com/dyokto/wimsey"
         },
         {
           "name": "spiffe-compliance-checker",
           "lang": "Go",
-          "blurb": "Static MUST-clause compliance checker for SPIFFE artifacts (SPIFFE-ID, X.509-SVID, JWT-SVID, WIT-SVID, trust bundle, bundle map). Text, JSON, or SARIF output — every failure cites the spec section.",
+          "blurb": "Static MUST-clause compliance checker for SPIFFE artifacts: SPIFFE-ID, X.509-SVID, JWT-SVID, trust bundle, each failure citing its spec section.",
           "url": "https://github.com/dyokto/spiffe-compliance-checker"
         },
         {
@@ -312,19 +312,19 @@
         {
           "name": "omega",
           "lang": "Go",
-          "blurb": "SPIFFE-compatible workload identity + OpenID AuthZEN 1.0 authorization in a single Apache-2.0 binary. Cedar PDP, SPIFFE federation, tamper-evident audit log, Kubernetes operator.",
+          "blurb": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
           "url": "https://github.com/dyokto/omega"
         },
         {
           "name": "opa-authzen-plugin",
           "lang": "Go",
-          "blurb": "OPA extended with the OpenID AuthZEN Authorization API 1.0",
+          "blurb": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
           "url": "https://github.com/dyokto/opa-authzen-plugin"
         },
         {
           "name": "y509",
           "lang": "Go",
-          "blurb": "TUI for X.509 certificate chains: verifies trust, and catches the missing intermediates and bad ordering that break curl but not browsers",
+          "blurb": "A terminal UI for viewing and analyzing X.509 certificate chains.",
           "url": "https://github.com/dyokto/y509"
         }
       ]
