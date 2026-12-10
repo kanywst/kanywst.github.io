@@ -38,7 +38,7 @@ const PREVIEW_ROWS = 6;
 // The top 3 by stars get the podium treatment; the rest stay compact rows.
 const PODIUM = 3;
 
-// Org sections are discovered newest-first and run to ~15 repos; two rows of three is the preview.
+// Org sections are discovered most-starred first and run to ~15 repos; two rows of three is the preview.
 const ORG_PREVIEW = 6;
 
 // GitHub's own language colors, so the dot reads as the language at a glance. Anything
@@ -648,7 +648,7 @@ export function Detail({
   const orgStart = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
   const orgViews = orgs.reduce<OrgView[]>((views, o) => {
     const expanded = orgExpanded.has(o.name);
-    // discovered newest-first, so the preview is the org's latest work
+    // discovered most-starred first (ties newest first), so the preview is the org's best-known work
     const shown = expanded ? o.repos : o.repos.slice(0, ORG_PREVIEW);
     const hasMore = !full && o.repos.length > ORG_PREVIEW;
     const head = views.at(-1)?.end ?? orgStart;
@@ -922,7 +922,10 @@ export function Detail({
               <li key={r.url} className="reveal" style={at(head + 2 + i)}>
                 <a className="org-card" href={r.url} target="_blank" rel="noreferrer">
                   <span className="org-card-top">
-                    <LangDot lang={r.lang} />
+                    <span className="org-card-meta">
+                      <LangDot lang={r.lang} />
+                      {r.stars > 0 && <span className="m-star org-card-stars">★{r.stars}</span>}
+                    </span>
                     <NewTag url={r.url} now={now} />
                   </span>
                   <span className="org-card-name">{r.name}</span>
