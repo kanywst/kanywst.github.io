@@ -28,7 +28,7 @@ npm run e2e                        # Playwright + axe against the production bui
 ## Architecture (the parts that span files)
 
 - **`src/data/profile.json`** — single source of truth, two kinds of data:
-  - *Curated* (hand-authored): `org.blurb` / `org.url`, `profile`. These encode judgment. `org.repos` is *discovered* by `sync-profile.mjs` (every public, non-fork, non-archived 0-draft repo with a description, newest first; the UI previews 6). Shape a card with `ORG_BLURB_BY_REPO` / keep one out with `ORG_EXCLUDE` in `scripts/taglines.mjs`.
+  - *Curated* (hand-authored): each `orgs[]` section's `name` / `url` / `note` / `blurb`, and `profile`. These encode judgment. `orgs[].repos` is *discovered* by `sync-profile.mjs` (every public, non-fork, non-archived repo of that org with a description, newest first; the UI previews 6). There are two org sections, dyokto (authn/authz products) then 0-draft (research). To add an org, add a section to `orgs[]` in profile.json *and* an entry to `ORGS` in `scripts/taglines.mjs` (its `blurbs` / `langs` / `exclude`); the contract test fails if the two disagree. dyokto's starred repos also rank in *selected work*; 0-draft's don't.
   - *Live* (regenerated, do NOT hand-edit): `flagships` (the whole array — see below),
     `contributions` (external PRs, all states merged/open/closed), `issues`, `advisories`,
     `meta.syncedAt`.
@@ -55,14 +55,7 @@ npm run e2e                        # Playwright + axe against the production bui
 - **`meta.mergedReach`** — `{ repos, stars }`: how many upstream projects have a merged kanywst PR and their combined stars, shown as one line in the PR section. Awesome lists and package registries (`LISTING` / `LISTING_REPOS` in `scripts/domains.mjs`; the sync names any 20k★+ merged repo not yet in `REACH_REVIEWED` there, so a new list or registry gets classified) are left out so a listing PR can't dwarf code. Deliberately an aggregate, never a per-PR weight. Dropped (the line hides) on a sync where the lookup fails, so it never disagrees with the PR list below it.
 - **`writing`** — dev.to articles, written by `scripts/sync-devto.mjs` (also in the daily workflow). Do NOT hand-edit. The section only renders once the array exists. Each article's first-seen date is its publish date.
 - **Build extras** — `scripts/site-plugin.mjs` (vite plugin) emits `feed.xml` (Atom, from `history.json`), `sitemap.xml`, `robots.txt`, JSON-LD, and hashes the `og.png` URL. `scripts/prerender.mjs` renders the landing into `#root` and every row of the detail into a `<noscript>` (`npm run build` runs both). Pure sync transforms live in `scripts/sync-lib.mjs` and are unit-tested in `src/sync.test.ts`.
-- **`src/App.tsx`** — renders everything from that JSON. A minimal hero is the landing;
-  pressing **Space** (collapsed only) reveals the detail; **Esc** / the footer button
-  collapse. Detail sections: *selected work* (star-ranked podium + rows) → *upstream pull
-  requests* (an org-avatar "contribution cloud" sized by PR count, plus a merged/open/closed
-  filter with closed hidden by default) → *issues filed* → *0-draft* (avatar + language-dotted
-  cards). The PR and issue lists render a `PREVIEW_ROWS` slice with a *show all* expander,
-  because they run to dozens of rows and would otherwise bury everything below them. The
-  cloud and lists are **derived** from `contributions`/`issues`, so new data needs no UI work.
+- **`src/App.tsx`** — renders everything from that JSON. A minimal hero is the landing; pressing **Space** (collapsed only) reveals the detail; **Esc** / the footer button collapse. Detail sections: *selected work* (star-ranked podium + rows) → *upstream pull requests* (an org-avatar "contribution cloud" sized by PR count, plus a merged/open/closed filter with closed hidden by default) → *issues filed* → *writing* → one section per org, *dyokto* then *0-draft* (avatar + language-dotted cards; `#dyokto` / `#0-draft` deep-link to them). The PR and issue lists render a `PREVIEW_ROWS` slice with a *show all* expander, because they run to dozens of rows and would otherwise bury everything below them. The cloud and lists are **derived** from `contributions`/`issues`, so new data needs no UI work.
 - **`scripts/sync-profile.mjs`** — refreshes the live half via `gh` and writes `profile.json`.
   `domain` tags come from the `DOMAIN_BY_REPO` table at the top of the script (keyed by
   `owner/repo`), so re-syncs never lose tags. Aborts rather than write stale metadata if the

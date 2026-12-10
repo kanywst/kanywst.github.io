@@ -4,7 +4,7 @@
 // cannot say what changed. history.json is the memory next to it:
 //
 //   firstSeen  url → the sync date an item first appeared (PR, issue, advisory, starred repo,
-//              0-draft repo).
+//              dyokto / 0-draft repo).
 //              Append-only on purpose: an item that drops out for a run (gh hiccup, a repo
 //              briefly at 0 stars) keeps its original date and does not come back as "new".
 //   stars      repo name → [[date, stars], ...], one entry per *change*, so a quiet repo
@@ -16,7 +16,7 @@
 //              a re-entry or a rank climb for the week after.
 //
 // Most firstSeen dates are sync dates. Two kinds are seeded from the source instead (see
-// seedFirstSeen): a 0-draft repo's creation date and a dev.to article's publish date — for
+// seedFirstSeen): an org (dyokto / 0-draft) repo's creation date and a dev.to article's publish date — for
 // those, "first seen" means "created" / "published".
 //
 // Both ledgers are keyed by name/url, so a renamed repo starts over: new first-seen date,
@@ -54,6 +54,8 @@ export function trackedUrls(profile) {
     ...(profile.contributions ?? []),
     ...(profile.issues ?? []),
     ...(profile.advisories ?? []),
+    ...(profile.orgs ?? []).flatMap((o) => o.repos ?? []),
+    // pre-orgs snapshots (one 0-draft section) still read by backfill-history.mjs
     ...(profile.org?.repos ?? []),
     ...(profile.writing ?? []),
   ]

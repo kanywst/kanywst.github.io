@@ -130,6 +130,22 @@ describe('App landing → detail', () => {
     expect(section.querySelectorAll('.row-meta-inline .cve')).toHaveLength(cveCount);
   });
 
+  it('renders one section per org, previewing its cards and expanding on demand', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: ' ' });
+
+    for (const org of profile.orgs) {
+      const section = screen.getByRole('heading', { name: org.name }).closest('section') as HTMLElement;
+      expect(section).toHaveAttribute('id', org.name);
+      const cards = () => section.querySelectorAll('.org-card').length;
+      expect(cards()).toBe(Math.min(org.repos.length, 6));
+      if (org.repos.length > 6) {
+        fireEvent.click(within(section).getByRole('button', { name: /show all/ }));
+        expect(cards()).toBe(org.repos.length);
+      }
+    }
+  });
+
   it('keeps the contribution cloud stable when the state filter changes', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: ' ' });
@@ -242,6 +258,14 @@ describe('deep links and focus', () => {
     const heading = screen.getByRole('heading', { name: /security advisories/ });
     expect(heading).toHaveFocus();
     expect(heading.closest('section')).toHaveAttribute('id', 'advisories');
+  });
+
+  it('opens straight to an org section by its name', () => {
+    window.history.replaceState(null, '', '/#dyokto');
+    render(<App />);
+    const heading = screen.getByRole('heading', { name: 'dyokto' });
+    expect(heading).toHaveFocus();
+    expect(heading.closest('section')).toHaveAttribute('id', 'dyokto');
   });
 
   it('ignores a hash that is not a section', () => {

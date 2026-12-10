@@ -14,7 +14,7 @@ const fixture = {
   issues: [],
   advisories: [],
   flagships: [],
-  org: { repos: [{ name: 'n', blurb: 'b', url: 'u3' }] },
+  orgs: [{ name: '0-draft', repos: [{ name: 'n', blurb: 'b', url: 'u3' }] }],
 };
 const ledger = { firstSeen: { u1: '2026-11-19', u2: '1970-01-01', u3: '2026-11-20' }, stars: {} };
 
@@ -34,6 +34,30 @@ describe('Atom feed', () => {
   it('builds from the real data without error', () => {
     const xml = atomFeed(profile, history);
     expect(new DOMParser().parseFromString(xml, 'application/xml').querySelector('parsererror')).toBeNull();
+  });
+});
+
+describe('Atom feed with org sections', () => {
+  const both = {
+    ...fixture,
+    contributions: [],
+    flagships: [{ name: 'y', url: 'https://github.com/dyokto/y', tagline: 't' }],
+    orgs: [
+      { name: 'dyokto', repos: [{ name: 'y', blurb: 'b', url: 'https://github.com/dyokto/y' }] },
+      { name: '0-draft', repos: [{ name: 'n', blurb: 'b', url: 'https://github.com/0-draft/n' }] },
+    ],
+  };
+  const dated = {
+    firstSeen: { 'https://github.com/dyokto/y': '2026-11-20', 'https://github.com/0-draft/n': '2026-11-19' },
+    stars: {},
+  };
+
+  it('titles each org entry with its org, and announces a starred org repo once', () => {
+    const entries = feedEntries(both, dated);
+    expect(entries.map((e: { title: string; category: string }) => [e.title, e.category])).toEqual([
+      ['dyokto: y', 'dyokto'],
+      ['0-draft: n', '0-draft'],
+    ]);
   });
 });
 
