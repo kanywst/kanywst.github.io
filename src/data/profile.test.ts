@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import profile from './profile.json';
 // @ts-expect-error — plain .mjs sync helper, no type declarations
-import { ORG_EXCLUDE } from '../../scripts/taglines.mjs';
+import { ORGS } from '../../scripts/taglines.mjs';
 
 // Guards the contract that scripts/sync-profile.mjs writes and App.tsx renders from.
 // If the sync output drifts (renamed field, bad PR state), these fail loudly.
@@ -11,7 +11,6 @@ describe('profile.json contract', () => {
     expect(profile.profile.name).toBeTruthy();
     expect(profile.profile.links.github).toMatch(/^https?:\/\//);
     expect(profile.profile.links.devto).toMatch(/^https?:\/\//);
-    expect(profile.profile.links.org).toMatch(/^https?:\/\//);
   });
 
   it('has flagships with the fields App renders', () => {
@@ -67,11 +66,18 @@ describe('profile.json contract', () => {
     }
   });
 
-  it('lists discovered 0-draft repos with a blurb and no excluded plumbing', () => {
-    expect(profile.org.repos.length).toBeGreaterThan(0);
-    for (const r of profile.org.repos) {
-      expect(r.blurb, r.name).toBeTruthy();
-      expect(ORG_EXCLUDE.has(r.name), r.name).toBe(false);
+  it('has one curated section per org in taglines.mjs, each with discovered repos', () => {
+    expect(profile.orgs.map((o) => o.name).sort()).toEqual(Object.keys(ORGS).sort());
+    for (const org of profile.orgs) {
+      expect(org.url, org.name).toBe(`https://github.com/${org.name}`);
+      expect(org.blurb, org.name).toBeTruthy();
+      expect(org.note, org.name).toBeTruthy();
+      expect(org.repos.length, org.name).toBeGreaterThan(0);
+      for (const r of org.repos) {
+        expect(r.blurb, r.name).toBeTruthy();
+        expect(r.url.startsWith(`${org.url}/`), r.url).toBe(true);
+        expect(ORGS[org.name].exclude.has(r.name), r.name).toBe(false);
+      }
     }
   });
 

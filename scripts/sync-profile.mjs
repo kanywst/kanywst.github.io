@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Refresh the live parts of src/data/profile.json (selected work, upstream PRs, issues)
-// while preserving the curated blurbs (0-draft, profile).
+// while preserving the curated blurbs (org sections, profile).
 //
 // Usage:  node scripts/sync-profile.mjs        # requires `gh` authenticated
 //
@@ -16,13 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { DOMAIN_BY_REPO, LISTING, LISTING_REPOS, REACH_REVIEWED } from './domains.mjs';
-import {
-  LANG_BY_REPO,
-  ORG_BLURB_BY_REPO,
-  ORG_EXCLUDE,
-  ORG_LANG_BY_REPO,
-  TAGLINE_BY_REPO,
-} from './taglines.mjs';
+import { LANG_BY_REPO, ORGS, TAGLINE_BY_REPO } from './taglines.mjs';
 import { recordHistory, seedFirstSeen } from './history.mjs';
 import { normalizeVersion, orgRows, upstreamRows } from './sync-lib.mjs';
 
@@ -33,7 +27,9 @@ const GH_TIMEOUT_MS = 20_000;
 const GH_MAX_BUFFER = 5 * 1024 * 1024;
 
 const OWN_OWNERS = ['kanywst', '0-draft', 'dyokto'];
-// owners whose starred repos are candidates for selected work (0-draft has its own section)
+// owners whose starred repos are candidates for selected work. dyokto also has its own
+// section (every repo, newest first); its starred ones rank here as well, since that is
+// where the ranked, flagship work lives. 0-draft is research and stays in its section only.
 const FLAGSHIP_OWNERS = ['kanywst', 'dyokto'];
 const FLAGSHIP_LIMIT = 300;
 const isOwn = (nameWithOwner) => OWN_OWNERS.includes(nameWithOwner.split('/')[0]);
@@ -163,35 +159,35 @@ const flagships = fetchFlagships();
 if (flagships.length) profile.flagships = flagships;
 else console.warn('! no starred repos returned; keeping the previous selected work');
 
-// --- 0-draft: every public, non-fork, non-archived repo, newest first ---
-// This list used to be hand-written and went stale: two of its three cards pointed at repos
-// that had since been archived. Discovering it the way selected work is discovered keeps it
-// honest; the org blurb and url above it stay curated.
+// --- org sections (dyokto, 0-draft): every public, non-fork, non-archived repo, newest first ---
+// The 0-draft list used to be hand-written and went stale: two of its three cards pointed at
+// repos that had since been archived. Discovering it the way selected work is discovered keeps
+// it honest; each org's blurb, url and note in profile.json stay curated.
 const ORG_LIMIT = 300;
 
-// Degrades instead of throwing: 0-draft being unavailable must not take the day's PR and
+// Degrades instead of throwing: one org being unavailable must not take the day's PR and
 // issue refresh down with it. Returns null on any failure (the cap included — a truncated
 // list is exactly what not to write), and the caller keeps the previous list.
-function fetchOrgRepos() {
+function fetchOrgRepos(owner, { exclude, blurbs, langs }) {
   let all;
   try {
     all = ghJSON([
-      'repo', 'list', '0-draft', '--limit', String(ORG_LIMIT), '--no-archived', '--source',
+      'repo', 'list', owner, '--limit', String(ORG_LIMIT), '--no-archived', '--source',
       '--visibility', 'public', '--json', 'name,description,primaryLanguage,url,createdAt',
     ]);
   } catch (err) {
-    console.warn(`! 0-draft repo list failed, keeping the previous list: ${err.message}`);
+    console.warn(`! ${owner} repo list failed, keeping the previous list: ${err.message}`);
     return null;
   }
   if (all.length >= ORG_LIMIT) {
-    console.warn(`! gh repo list 0-draft hit the ${ORG_LIMIT} cap; keeping the previous list`);
+    console.warn(`! gh repo list ${owner} hit the ${ORG_LIMIT} cap; keeping the previous list`);
     return null;
   }
-  const rows = orgRows(all, { exclude: ORG_EXCLUDE, blurbs: ORG_BLURB_BY_REPO, langs: ORG_LANG_BY_REPO });
+  const rows = orgRows(all, { exclude, blurbs, langs });
   // a discovered list drops a repo silently in two ways; name both so a missing card is traceable
-  const skipped = all.filter((r) => !ORG_EXCLUDE.has(r.name) && !rows.some((x) => x.name === r.name));
+  const skipped = all.filter((r) => !exclude.has(r.name) && !rows.some((x) => x.name === r.name));
   if (skipped.length) {
-    console.warn(`! ${skipped.length} 0-draft repo(s) have no description, so no card:`);
+    console.warn(`! ${skipped.length} ${owner} repo(s) have no description, so no card:`);
     for (const r of skipped) console.warn(`    ${r.name}`);
   }
   return { all, rows };
@@ -208,24 +204,40 @@ const hold = (name, why) => {
   if (process.env.GITHUB_ACTIONS) console.log(`::warning title=sync-profile::${msg}`);
 };
 
-const org = fetchOrgRepos();
-if (!org) hold('0-draft repos', 'repo list unavailable');
-let orgWritten = false;
-const prevOrg = profile.org.repos?.length ?? 0;
-// a sharp drop is far likelier a degraded fetch than half the org archived overnight; keep
-// the last good list and say so, the same trade the empty-PR guard makes
-// A real large drop (a batch archived, new ORG_EXCLUDE entries) would trip this every day, so
-// it says so on the run summary, and FORCE_ORG=1 (workflow_dispatch env or a local run)
-// writes the new list anyway.
-// Same 10-row floor as the PR guard: at a handful of cards, halving is ordinary.
-const orgShrank =
-  org && prevOrg >= 10 && org.rows.length < prevOrg / 2 && !process.env.FORCE_ORG;
-if (org && (!org.rows.length || orgShrank))
-  hold('0-draft repos', `fell from ${prevOrg} to ${org.rows.length} (FORCE_ORG=1 to accept)`);
-else if (org) {
-  profile.org.repos = org.rows;
-  orgWritten = true;
+// owner → { all, rows } for every org whose fetch succeeded, and whether its list was written
+const orgFetched = new Map();
+const orgWritten = new Set();
+for (const section of profile.orgs) {
+  const owner = section.name;
+  const tables = ORGS[owner];
+  if (!tables) {
+    console.warn(`! profile.json has an org section for ${owner} but taglines.mjs ORGS has no entry; keeping it as is`);
+    continue;
+  }
+  const org = fetchOrgRepos(owner, tables);
+  if (!org) {
+    hold(`${owner} repos`, 'repo list unavailable');
+    continue;
+  }
+  orgFetched.set(owner, org);
+  const prev = section.repos?.length ?? 0;
+  // a sharp drop is far likelier a degraded fetch than half the org archived overnight; keep
+  // the last good list and say so, the same trade the empty-PR guard makes
+  // A real large drop (a batch archived, new exclude entries) would trip this every day, so
+  // it says so on the run summary, and FORCE_ORG=1 (workflow_dispatch env or a local run)
+  // writes the new list anyway.
+  // Same 10-row floor as the PR guard: at a handful of cards, halving is ordinary.
+  const shrank = prev >= 10 && org.rows.length < prev / 2 && !process.env.FORCE_ORG;
+  if (!org.rows.length || shrank) {
+    hold(`${owner} repos`, `fell from ${prev} to ${org.rows.length} (FORCE_ORG=1 to accept)`);
+  } else {
+    section.repos = org.rows;
+    orgWritten.add(owner);
+  }
 }
+for (const owner of Object.keys(ORGS))
+  if (!profile.orgs.some((o) => o.name === owner))
+    console.warn(`! taglines.mjs ORGS has ${owner} but profile.json has no orgs[] section for it`);
 
 // --- external PRs (all states; UI filters closed) and issues ---
 // a failed search (gh error, or the 1000-result cap) is held like any other guard
@@ -241,7 +253,7 @@ const prs = tryExternal('prs', 'upstream PRs');
 const issues = tryExternal('issues', 'upstream issues');
 // kanywst always has external PRs now; an empty result means gh hiccuped
 if (prs && !prs.length) hold('upstream PRs', 'search returned none');
-// Same shrink guard as the 0-draft and writing lists: a degraded search that returns a
+// Same shrink guard as the org and writing lists: a degraded search that returns a
 // fraction of the PRs would otherwise be committed, and shrink the chips, cloud and reach
 // figure with it. FORCE_PRS=1 accepts a real large drop. It keeps the previous list and
 // carries on rather than throwing, so advisories and dev.to (later steps of the same run)
@@ -348,10 +360,11 @@ if (kept.length) {
 
 writeFileSync(FILE, JSON.stringify(profile, null, 2) + '\n');
 // first-seen dates + star log behind the "new" / "+N ★" marks (src/data/history.json)
-// a 0-draft repo is new from the day it was created, not the day discovery first saw it
-if (orgWritten) {
-  const created = new Map(org.all.map((r) => [r.url, r.createdAt.slice(0, 10)]));
-  seedFirstSeen(Object.fromEntries(org.rows.map((r) => [r.url, created.get(r.url)])));
+// an org repo is new from the day it was created, not the day discovery first saw it
+for (const owner of orgWritten) {
+  const { all, rows } = orgFetched.get(owner);
+  const created = new Map(all.map((r) => [r.url, r.createdAt.slice(0, 10)]));
+  seedFirstSeen(Object.fromEntries(rows.map((r) => [r.url, created.get(r.url)])));
 }
 recordHistory(profile, profile.meta.syncedAt);
 
@@ -379,13 +392,12 @@ const overrides = new Set([...Object.keys(TAGLINE_BY_REPO), ...Object.keys(LANG_
 // Checked against the full fetched list (not the filtered cards, so an excluded repo with an
 // override isn't a false alarm), and only when that fetch actually succeeded: against a
 // degraded result every override would look orphaned.
-if (org) {
-  const names = new Set(org.all.map((r) => r.name));
-  const orphanedOrg = [...Object.keys(ORG_BLURB_BY_REPO), ...Object.keys(ORG_LANG_BY_REPO)].filter(
-    (n) => !names.has(n),
-  );
+for (const [owner, { all }] of orgFetched) {
+  const names = new Set(all.map((r) => r.name));
+  const { blurbs, langs } = ORGS[owner];
+  const orphanedOrg = [...Object.keys(blurbs), ...Object.keys(langs)].filter((n) => !names.has(n));
   if (orphanedOrg.length) {
-    console.warn(`! ${orphanedOrg.length} 0-draft override(s) in taglines.mjs name a repo that no longer exists:`);
+    console.warn(`! ${orphanedOrg.length} ${owner} override(s) in taglines.mjs name a repo that no longer exists:`);
     for (const n of orphanedOrg) console.warn(`    ${n} (renamed or archived — the curated text is dead)`);
   }
 }

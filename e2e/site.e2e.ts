@@ -45,8 +45,8 @@ test('without JS the prerendered copy carries every section and row', async ({ b
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto('/');
-  // 5 sections, 6 once the dev.to sync has filled `writing`
-  expect(await page.getByRole('heading', { level: 2 }).count()).toBeGreaterThanOrEqual(5);
+  // 6 sections (two of them orgs), 7 once the dev.to sync has filled `writing`
+  expect(await page.getByRole('heading', { level: 2 }).count()).toBeGreaterThanOrEqual(6);
   await expect(page.locator('.noscript-detail .filter, .noscript-detail .more')).toHaveCount(0);
   await expect(page.locator('.hint')).toBeHidden();
   await ctx.close();

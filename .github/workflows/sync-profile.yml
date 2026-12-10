@@ -14,7 +14,7 @@ on:
         type: boolean
         default: false
       force_org:
-        description: 'Accept a 0-draft repo list that shrank by more than half'
+        description: 'Accept an org (dyokto, 0-draft) repo list that shrank by more than half'
         type: boolean
         default: false
       force_prs:

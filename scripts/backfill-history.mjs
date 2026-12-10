@@ -51,7 +51,7 @@ for (const [sha, date] of commits) {
   replayed++;
 }
 
-// Seeded dates (0-draft creation, article publication) aren't recoverable from profile.json's
+// Seeded dates (org repo creation, article publication) aren't recoverable from profile.json's
 // history, and replaying would re-date those items to the day they first appeared in a commit.
 // Keep the earlier of the two for every item the current ledger already knows.
 const existing = loadHistory();
