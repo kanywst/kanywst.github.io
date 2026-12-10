@@ -351,11 +351,11 @@
       "blurb": "Research & incubation org: source-checked visual explainers, reference implementations and deep dives across identity, authorization and security.",
       "repos": [
         {
-          "name": "authz-playground",
+          "name": "authz-side-by-side",
           "lang": "TypeScript",
           "stars": 1,
-          "blurb": "Give Cedar, OPA/Rego, Casbin and ReBAC the same authorization rules, then watch where their answers diverge. Runs entirely in the browser.",
-          "url": "https://github.com/0-draft/authz-playground"
+          "blurb": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
+          "url": "https://github.com/0-draft/authz-side-by-side"
         },
         {
           "name": "hypebreak",
