@@ -51,7 +51,7 @@ export function upstreamRows(rows, { isOwn, exclude, domains }) {
     .map(({ _date, ...rest }) => rest);
 }
 
-/** gh repo list rows → 0-draft cards: newest first, excluded and blurb-less repos dropped. */
+/** gh repo list rows → org section cards: newest first, excluded and blurb-less repos dropped. */
 export function orgRows(all, { exclude, blurbs, langs }) {
   return all
     .filter((r) => !exclude.has(r.name))

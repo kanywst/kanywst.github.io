@@ -2,7 +2,7 @@ name: Links
 
 # Weekly dead-link check over everything the page links to. The build's no-JS copy
 # (scripts/prerender.mjs) carries every row, so dist/index.html holds every PR, issue,
-# advisory, repo and 0-draft link in one file. That copy sits inside <noscript>, which lychee
+# advisory, repo and org (dyokto, 0-draft) link in one file. That copy sits inside <noscript>, which lychee
 # does not read, so the tags are stripped into dist/links.html and that file is checked.
 # Nothing else notices when an upstream repo is renamed or deleted, or a hand-written URL in
 # profile.json rots. A red run is the alert.

@@ -4,7 +4,7 @@
 //                og.png URLs — X / Slack / Discord cache a preview by URL, so a fixed
 //                /og.png kept showing last month's counts long after make-og.mjs redrew it.
 //   feed.xml     Atom feed of what was added, straight from history.json's first-seen dates:
-//                upstream PRs, issues, advisories, newly starred repos and 0-draft repos.
+//                upstream PRs, issues, advisories, newly starred repos and org (dyokto, 0-draft) repos.
 //                Entry ids are the item URLs, so a reader never re-notifies an old entry.
 //   sitemap.xml  + robots.txt pointing at it.
 //
@@ -61,12 +61,14 @@ export function feedEntries(profile, history) {
       category: 'article',
       summary: w.description,
     })),
-    ...profile.org.repos.map((r) => ({
-      url: r.url,
-      title: `0-draft: ${r.name}`,
-      category: '0-draft',
-      summary: r.blurb,
-    })),
+    ...(profile.orgs ?? []).flatMap((o) =>
+      o.repos.map((r) => ({
+        url: r.url,
+        title: `${o.name}: ${r.name}`,
+        category: o.name,
+        summary: r.blurb,
+      })),
+    ),
   ];
   return kinds
     .map((k) => ({ ...k, date: history.firstSeen[k.url] }))

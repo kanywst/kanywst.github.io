@@ -14,7 +14,7 @@ const fixture = {
   issues: [],
   advisories: [],
   flagships: [],
-  org: { repos: [{ name: 'n', blurb: 'b', url: 'u3' }] },
+  orgs: [{ name: '0-draft', repos: [{ name: 'n', blurb: 'b', url: 'u3' }] }],
 };
 const ledger = { firstSeen: { u1: '2026-11-19', u2: '1970-01-01', u3: '2026-11-20' }, stars: {} };
 
