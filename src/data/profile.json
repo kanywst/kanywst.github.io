@@ -119,7 +119,7 @@
       "name": "visado",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.5.1",
+      "version": "v0.6.0",
       "stars": 1,
       "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
       "url": "https://github.com/dyokto/visado"
@@ -466,6 +466,16 @@
     }
   ],
   "contributions": [
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9691,
+      "state": "merged",
+      "domain": "Authorization",
+      "title": "inspect: set a bundle size limit",
+      "url": "https://github.com/open-policy-agent/opa/pull/9691",
+      "date": "2026-12-10"
+    },
     {
       "owner": "openid",
       "repo": "authzen",
@@ -1337,16 +1347,6 @@
       "date": "2026-12-05"
     },
     {
-      "owner": "open-policy-agent",
-      "repo": "opa",
-      "number": 9691,
-      "state": "open",
-      "domain": "Authorization",
-      "title": "inspect: set a bundle size limit",
-      "url": "https://github.com/open-policy-agent/opa/pull/9691",
-      "date": "2026-12-03"
-    },
-    {
       "owner": "docker",
       "repo": "mcp-registry",
       "number": 8129,
@@ -1891,10 +1891,90 @@
     "syncedAt": "2026-12-10",
     "mergedReach": {
       "repos": 40,
-      "stars": 328251
+      "stars": 328278
     }
   },
   "issues": [
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7125,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/authzed/spicedb: GHSA-5784-6qcr-48fq",
+      "url": "https://github.com/golang/vulndb/issues/7125",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7124,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/kcp-dev/kcp: GHSA-xp5w-5hxg-r7wq",
+      "url": "https://github.com/golang/vulndb/issues/7124",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7123,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/teamhanko/hanko/backend/v3: GHSA-5q99-9mgg-pcwh",
+      "url": "https://github.com/golang/vulndb/issues/7123",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7122,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-v9vv-w45w-rppw",
+      "url": "https://github.com/golang/vulndb/issues/7122",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7121,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-7g9f-57qp-jhgx",
+      "url": "https://github.com/golang/vulndb/issues/7121",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7120,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-q522-4f3c-h4g8",
+      "url": "https://github.com/golang/vulndb/issues/7120",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7119,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-qcwp-vgvh-h3cm",
+      "url": "https://github.com/golang/vulndb/issues/7119",
+      "date": "2026-12-10"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7118,
+      "state": "open",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/projectcontour/contour: GHSA-g6qh-g3pq-5cpm",
+      "url": "https://github.com/golang/vulndb/issues/7118",
+      "date": "2026-12-10"
+    },
     {
       "owner": "keycloak",
       "repo": "keycloak",
@@ -1944,16 +2024,6 @@
       "title": "[Sandbox] Omega",
       "url": "https://github.com/cncf/sandbox/issues/560",
       "date": "2026-12-03"
-    },
-    {
-      "owner": "open-policy-agent",
-      "repo": "opa",
-      "number": 9682,
-      "state": "open",
-      "domain": "Authorization",
-      "title": "bundle: tarball loader panics on a huge declared file size when no size limit is set",
-      "url": "https://github.com/open-policy-agent/opa/issues/9682",
-      "date": "2026-12-02"
     },
     {
       "owner": "higress-group",
@@ -2264,6 +2334,16 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "open-policy-agent",
+      "repo": "opa",
+      "number": 9682,
+      "state": "closed",
+      "domain": "Authorization",
+      "title": "bundle: tarball loader panics on a huge declared file size when no size limit is set",
+      "url": "https://github.com/open-policy-agent/opa/issues/9682",
+      "date": "2026-12-10"
     },
     {
       "owner": "PrefectHQ",
