@@ -28,7 +28,7 @@ const GH_MAX_BUFFER = 5 * 1024 * 1024;
 
 const OWN_OWNERS = ['kanywst', '0-draft', 'dyokto'];
 // owners whose starred repos are candidates for selected work. dyokto also has its own
-// section (every repo, newest first); its starred ones rank here as well, since that is
+// section (every repo, most stars first); its starred ones rank here as well, since that is
 // where the ranked, flagship work lives. 0-draft is research and stays in its section only.
 const FLAGSHIP_OWNERS = ['kanywst', 'dyokto'];
 const FLAGSHIP_LIMIT = 300;
@@ -159,7 +159,7 @@ const flagships = fetchFlagships();
 if (flagships.length) profile.flagships = flagships;
 else console.warn('! no starred repos returned; keeping the previous selected work');
 
-// --- org sections (dyokto, 0-draft): every public, non-fork, non-archived repo, newest first ---
+// --- org sections (dyokto, 0-draft): every public, non-fork, non-archived repo, most stars first ---
 // The 0-draft list used to be hand-written and went stale: two of its three cards pointed at
 // repos that had since been archived. Discovering it the way selected work is discovered keeps
 // it honest; each org's blurb, url and note in profile.json stay curated.
@@ -173,7 +173,7 @@ function fetchOrgRepos(owner, { exclude, blurbs, langs }) {
   try {
     all = ghJSON([
       'repo', 'list', owner, '--limit', String(ORG_LIMIT), '--no-archived', '--source',
-      '--visibility', 'public', '--json', 'name,description,primaryLanguage,url,createdAt',
+      '--visibility', 'public', '--json', 'name,description,primaryLanguage,url,createdAt,stargazerCount',
     ]);
   } catch (err) {
     console.warn(`! ${owner} repo list failed, keeping the previous list: ${err.message}`);

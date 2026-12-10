@@ -32,7 +32,7 @@ export const LANG_BY_REPO = {
 
 // ---- org sections (dyokto, 0-draft) ----
 // sync-profile.mjs lists every public, non-fork, non-archived repo of each org in ORGS,
-// newest first. These tables only shape how one reads or keep one out. The section's own
+// most stars first (ties newest first). These tables only shape how one reads or keep one out. The section's own
 // blurb, url and note stay curated in profile.json (orgs[]).
 //
 // Per org:

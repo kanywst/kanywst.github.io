@@ -238,94 +238,109 @@
       "blurb": "Says who? Authentication and authorization software: AuthZEN and SPIFFE/WIMSE implementations, OAuth token exchange, and checks for AI-agent delegation.",
       "repos": [
         {
+          "name": "y509",
+          "lang": "Go",
+          "stars": 43,
+          "blurb": "A terminal UI for viewing and analyzing X.509 certificate chains.",
+          "url": "https://github.com/dyokto/y509"
+        },
+        {
+          "name": "opa-authzen-plugin",
+          "lang": "Go",
+          "stars": 6,
+          "blurb": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
+          "url": "https://github.com/dyokto/opa-authzen-plugin"
+        },
+        {
+          "name": "omega",
+          "lang": "Go",
+          "stars": 3,
+          "blurb": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
+          "url": "https://github.com/dyokto/omega"
+        },
+        {
+          "name": "wimsey",
+          "lang": "Rust",
+          "stars": 2,
+          "blurb": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
+          "url": "https://github.com/dyokto/wimsey"
+        },
+        {
+          "name": "visado",
+          "lang": "Rust",
+          "stars": 1,
+          "blurb": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
+          "url": "https://github.com/dyokto/visado"
+        },
+        {
+          "name": "mcp-opa-authz",
+          "lang": "Go",
+          "stars": 1,
+          "blurb": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
+          "url": "https://github.com/dyokto/mcp-opa-authz"
+        },
+        {
           "name": "trueque",
           "lang": "Go",
+          "stars": 0,
           "blurb": "OAuth 2.0 Token Exchange (RFC 8693) server in one Go binary: verify a token from an issuer you trust, decide, issue a narrowed token with the delegation chain in act. Pre-alpha.",
           "url": "https://github.com/dyokto/trueque"
         },
         {
           "name": "demo",
           "lang": "Go",
+          "stars": 0,
           "blurb": "One request through omega, portero, visado, laissez and mustbreak, in docker compose",
           "url": "https://github.com/dyokto/demo"
         },
         {
           "name": "portero",
           "lang": "Rust",
+          "stars": 0,
           "blurb": "Policy enforcement point for Envoy, Traefik, nginx and Caddy that asks any OpenID AuthZEN 1.0 PDP, with a decision cache.",
           "url": "https://github.com/dyokto/portero"
         },
         {
           "name": "saysno",
           "lang": "Go",
+          "stars": 0,
           "blurb": "Explains why AWS or Entra refused your federated OIDC token: every trust check, PASS or FAIL, and the fix.",
           "url": "https://github.com/dyokto/saysno"
         },
         {
           "name": "laissez",
           "lang": "Go",
+          "stars": 0,
           "blurb": "Egress credential broker for AI agents: SPIFFE workload identity in, short-lived scoped GitHub and AWS credentials out, everything else denied at CONNECT.",
           "url": "https://github.com/dyokto/laissez"
         },
         {
           "name": "mustbreak",
           "lang": "Go",
+          "stars": 0,
           "blurb": "Negative tests for OAuth, MCP authorization, ID-JAG and AuthZEN implementations",
           "url": "https://github.com/dyokto/mustbreak"
         },
         {
-          "name": "visado",
-          "lang": "Rust",
-          "blurb": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
-          "url": "https://github.com/dyokto/visado"
-        },
-        {
           "name": "whosent",
           "lang": "Go",
+          "stars": 0,
           "blurb": "Who sent this agent? A TUI for delegation chains: JWT token exchange (act), Biscuit, UCAN and macaroons. Shows the human at the root, how authority narrows hop by hop, and where trust breaks.",
           "url": "https://github.com/dyokto/whosent"
         },
         {
-          "name": "wimsey",
-          "lang": "Rust",
-          "blurb": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
-          "url": "https://github.com/dyokto/wimsey"
-        },
-        {
           "name": "spiffe-compliance-checker",
           "lang": "Go",
+          "stars": 0,
           "blurb": "Static MUST-clause compliance checker for SPIFFE artifacts: SPIFFE-ID, X.509-SVID, JWT-SVID, trust bundle, each failure citing its spec section.",
           "url": "https://github.com/dyokto/spiffe-compliance-checker"
         },
         {
-          "name": "mcp-opa-authz",
-          "lang": "Go",
-          "blurb": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
-          "url": "https://github.com/dyokto/mcp-opa-authz"
-        },
-        {
           "name": "zopa",
           "lang": "Zig",
+          "stars": 0,
           "blurb": "Rego-shaped authorization engine for proxy-wasm and the edge. ~75 KB wasm, written in Zig.",
           "url": "https://github.com/dyokto/zopa"
-        },
-        {
-          "name": "omega",
-          "lang": "Go",
-          "blurb": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
-          "url": "https://github.com/dyokto/omega"
-        },
-        {
-          "name": "opa-authzen-plugin",
-          "lang": "Go",
-          "blurb": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
-          "url": "https://github.com/dyokto/opa-authzen-plugin"
-        },
-        {
-          "name": "y509",
-          "lang": "Go",
-          "blurb": "A terminal UI for viewing and analyzing X.509 certificate chains.",
-          "url": "https://github.com/dyokto/y509"
         }
       ]
     },
@@ -336,98 +351,114 @@
       "blurb": "Research & incubation org: source-checked visual explainers, reference implementations and deep dives across identity, authorization and security.",
       "repos": [
         {
+          "name": "authz-playground",
+          "lang": "TypeScript",
+          "stars": 1,
+          "blurb": "Give Cedar, OPA/Rego, Casbin and ReBAC the same authorization rules, then watch where their answers diverge. Runs entirely in the browser.",
+          "url": "https://github.com/0-draft/authz-playground"
+        },
+        {
           "name": "hypebreak",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "A satirical hacker game in your browser: break back into the company that replaced you with this year's hype. Era modes 1999-2026.",
           "url": "https://github.com/0-draft/hypebreak"
         },
         {
           "name": "ai-timeline",
           "lang": "Astro",
+          "stars": 0,
           "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
           "url": "https://github.com/0-draft/ai-timeline"
         },
         {
           "name": "how-chat-apps-work",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "How a chat message travels from send to read receipt, step by step: persistent connections, ACKs and idempotent retries, push notifications, E2EE, group fan-out. Interactive sequence diagrams in English and Japanese.",
           "url": "https://github.com/0-draft/how-chat-apps-work"
         },
         {
           "name": "engineering-comics",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
           "url": "https://github.com/0-draft/engineering-comics"
         },
         {
           "name": "zanzibar-paper",
           "lang": "MDX",
+          "stars": 0,
           "blurb": "The Zanzibar paper (USENIX ATC '19) side by side with translations in 8 languages, paragraph by paragraph.",
           "url": "https://github.com/0-draft/zanzibar-paper"
         },
         {
           "name": "claude-english-coach",
           "lang": "HTML",
+          "stars": 0,
           "blurb": "A template repo for learning English with Claude Code: corrections, a mistake log, vocab and quizzes in plain Markdown.",
           "url": "https://github.com/0-draft/claude-english-coach"
         },
         {
           "name": "why-hackers-dont-get-caught",
           "lang": "Astro",
+          "stars": 0,
           "blurb": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
           "url": "https://github.com/0-draft/why-hackers-dont-get-caught"
         },
         {
           "name": "claude-code-retro",
           "lang": "JavaScript",
+          "stars": 0,
           "blurb": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
           "url": "https://github.com/0-draft/claude-code-retro"
         },
         {
           "name": "ransomware-via-vpn",
           "lang": "Astro",
+          "stars": 0,
           "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
           "url": "https://github.com/0-draft/ransomware-via-vpn"
         },
         {
           "name": "php2shell-anatomy",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
           "url": "https://github.com/0-draft/php2shell-anatomy"
         },
         {
           "name": "aws-credentials",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
           "url": "https://github.com/0-draft/aws-credentials"
         },
         {
           "name": "aws-connectivity",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
           "url": "https://github.com/0-draft/aws-connectivity"
         },
         {
           "name": "aws-s3",
           "lang": "TypeScript",
+          "stars": 0,
           "blurb": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
           "url": "https://github.com/0-draft/aws-s3"
         },
         {
           "name": "readme-casino",
           "lang": "Python",
+          "stars": 0,
           "blurb": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
           "url": "https://github.com/0-draft/readme-casino"
         },
         {
-          "name": "authz-playground",
-          "lang": "TypeScript",
-          "blurb": "Give Cedar, OPA/Rego, Casbin and ReBAC the same authorization rules, then watch where their answers diverge. Runs entirely in the browser.",
-          "url": "https://github.com/0-draft/authz-playground"
-        },
-        {
           "name": "identity-deep-dive",
           "lang": "Python",
+          "stars": 0,
           "blurb": "Collect and score deep-dive candidates across the OAuth, WIMSE and digital-credentials working groups.",
           "url": "https://github.com/0-draft/identity-deep-dive"
         }
@@ -1860,7 +1891,7 @@
     "syncedAt": "2026-12-10",
     "mergedReach": {
       "repos": 40,
-      "stars": 328250
+      "stars": 328251
     }
   },
   "issues": [
