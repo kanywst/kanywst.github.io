@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs sync helper, no type declarations
-import { BOOTSTRAP_DATE, foldSnapshot } from '../scripts/history.mjs';
+import { BOOTSTRAP_DATE, foldSnapshot, trackedUrls } from '../scripts/history.mjs';
 import { isNew, ledger, movements, ranksAt, starsAt, type Ledger } from './fresh';
 import profile from './data/profile.json';
 
@@ -70,6 +70,15 @@ describe('movements', () => {
     expect(m.get('c')).toEqual({ kind: 'new' });
   });
 
+  it('calls a first star new even when firstSeen is old (an org repo seeded with its creation date)', () => {
+    const hh: Ledger = {
+      firstSeen: { 'https://github.com/dyokto/zopa': '2026-05-07' },
+      stars: { zopa: [['2026-11-19', 1]] },
+    };
+    const m = movements([{ name: 'zopa', stars: 1, url: 'https://github.com/dyokto/zopa' }], NOW, hh);
+    expect(m.get('zopa')).toEqual({ kind: 'new' });
+  });
+
   it('counts a climb when a repo overtakes another', () => {
     const ranked = [
       { name: 'a', stars: 25, url: u('a') },
@@ -79,6 +88,15 @@ describe('movements', () => {
     const m = movements(ranked, NOW, hh);
     expect(m.get('a')).toEqual({ kind: 'move', climbed: 1, gained: 15 });
     expect(m.get('b')).toEqual({ kind: 'move', climbed: -1, gained: 0 });
+  });
+});
+
+describe('trackedUrls (scripts/history.mjs)', () => {
+  it('reads every org section, and the single 0-draft section of pre-orgs snapshots', () => {
+    const now = { orgs: [{ repos: [{ url: 'd1' }] }, { repos: [{ url: 'z1' }, { url: 'z2' }] }] };
+    expect(trackedUrls(now)).toEqual(['d1', 'z1', 'z2']);
+    // backfill-history.mjs replays old profile.json commits, which still carry `org`
+    expect(trackedUrls({ org: { repos: [{ url: 'old' }] } })).toEqual(['old']);
   });
 });
 

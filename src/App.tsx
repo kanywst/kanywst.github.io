@@ -11,7 +11,7 @@ import {
   type Movement,
 } from './fresh';
 
-const { profile: me, flagships, advisories, org, contributions, issues } = profile;
+const { profile: me, flagships, advisories, orgs, contributions, issues } = profile;
 
 type Article = {
   title: string;
@@ -38,7 +38,7 @@ const PREVIEW_ROWS = 6;
 // The top 3 by stars get the podium treatment; the rest stay compact rows.
 const PODIUM = 3;
 
-// 0-draft is discovered newest-first and runs to ~15 repos; two rows of three is the preview.
+// Org sections are discovered newest-first and run to ~15 repos; two rows of three is the preview.
 const ORG_PREVIEW = 6;
 
 // GitHub's own language colors, so the dot reads as the language at a glance. Anything
@@ -197,9 +197,11 @@ function Hero({ compact }: { compact: boolean }) {
           <a className="social-link text-link" href={me.links.devto} target="_blank" rel="noreferrer">
             dev.to
           </a>
-          <a className="social-link text-link" href={me.links.org} target="_blank" rel="noreferrer">
-            0-draft
-          </a>
+          {orgs.map((o) => (
+            <a key={o.name} className="social-link text-link" href={o.url} target="_blank" rel="noreferrer">
+              {o.name}
+            </a>
+          ))}
         </div>
       </div>
     </header>
@@ -567,6 +569,10 @@ function NewCount({
   );
 }
 
+type Org = (typeof orgs)[number];
+// one org section's slice of the stagger: `head` is its heading's index, `end` the next free one
+type OrgView = { org: Org; expanded: boolean; shown: Org['repos']; hasMore: boolean; head: number; end: number };
+
 // `full` is the static copy scripts/prerender.mjs puts in <noscript>: every row in every
 // state, and no filters or expanders, since nothing can press them there.
 export function Detail({
@@ -595,11 +601,17 @@ export function Detail({
     });
   const [newPrsOnly, setNewPrsOnly] = useState(false);
   const [newIssuesOnly, setNewIssuesOnly] = useState(false);
-  const [orgExpanded, setOrgExpanded] = useState(full);
+  const [orgExpanded, setOrgExpanded] = useState<Set<string>>(
+    () => new Set(full ? orgs.map((o) => o.name) : []),
+  );
+  const toggleOrg = (name: string) =>
+    setOrgExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(name)) next.delete(name);
+      else next.add(name);
+      return next;
+    });
   const [writingExpanded, setWritingExpanded] = useState(full);
-  // discovered newest-first, so the preview is the org's latest work
-  const shownOrg = orgExpanded ? org.repos : org.repos.slice(0, ORG_PREVIEW);
-  const hasOrgMore = !full && org.repos.length > ORG_PREVIEW;
   const statePrs = contributions.filter((c) => active.has(c.state));
   const visiblePrs = newPrsOnly ? statePrs.filter((c) => isNew(c.url, now)) : statePrs;
   const visibleIssues = newIssuesOnly ? issues.filter((x) => isNew(x.url, now)) : issues;
@@ -632,11 +644,18 @@ export function Detail({
   const writingHead = issueMoreAt + (hasIssueMore ? 1 : 0);
   const writingRowsStart = writingHead + 1;
   const writingMoreAt = writingRowsStart + shownWriting.length;
-  const draftHead = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
-  const orgBlurbAt = draftHead + 1;
-  const orgReposStart = orgBlurbAt + 1;
-  const orgMoreAt = orgReposStart + shownOrg.length;
-  const footerAt = orgMoreAt + (hasOrgMore ? 1 : 0);
+  // each org section: head, blurb, cards, then the expander when there is more
+  const orgStart = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
+  const orgViews = orgs.reduce<OrgView[]>((views, o) => {
+    const expanded = orgExpanded.has(o.name);
+    // discovered newest-first, so the preview is the org's latest work
+    const shown = expanded ? o.repos : o.repos.slice(0, ORG_PREVIEW);
+    const hasMore = !full && o.repos.length > ORG_PREVIEW;
+    const head = views.at(-1)?.end ?? orgStart;
+    const end = head + 2 + shown.length + (hasMore ? 1 : 0);
+    return [...views, { org: o, expanded, shown, hasMore, head, end }];
+  }, []);
+  const footerAt = orgViews.at(-1)?.end ?? orgStart;
 
   return (
     <div className="detail">
@@ -867,55 +886,62 @@ export function Detail({
         </section>
       )}
 
-      <section className="sec sec--open" id="0-draft" aria-labelledby="0-draft-h">
-        <div className="sec-head reveal" style={at(draftHead)}>
-          <div className="label-row">
-            <h2 className="label" id="0-draft-h" tabIndex={-1}>
-              0-draft
-            </h2>
-            <NewCount items={org.repos} now={now} />
+      {orgViews.map(({ org, expanded, shown, hasMore, head }) => (
+        <section
+          key={org.name}
+          className="sec sec--open"
+          id={org.name}
+          aria-labelledby={`${org.name}-h`}
+        >
+          <div className="sec-head reveal" style={at(head)}>
+            <div className="label-row">
+              <h2 className="label" id={`${org.name}-h`} tabIndex={-1}>
+                {org.name}
+              </h2>
+              <NewCount items={org.repos} now={now} />
+            </div>
+            <a className="label-note link" href={org.url} target="_blank" rel="noreferrer">
+              {org.note}
+            </a>
           </div>
-          <a className="label-note link" href={org.url} target="_blank" rel="noreferrer">
-            research &amp; incubation
-          </a>
-        </div>
-        <div className="org-intro reveal" style={at(orgBlurbAt)}>
-          <a
-            className="org-badge"
-            href={org.url}
-            target="_blank"
-            rel="noreferrer"
-            tabIndex={-1}
-            aria-label="0-draft on GitHub"
-          >
-            <img src={avatar('0-draft')} alt="" width={56} height={56} />
-          </a>
-          <p className="org-blurb">{org.blurb}</p>
-        </div>
-        <ul className="org-grid">
-          {shownOrg.map((r, i) => (
-            <li key={r.url} className="reveal" style={at(orgReposStart + i)}>
-              <a className="org-card" href={r.url} target="_blank" rel="noreferrer">
-                <span className="org-card-top">
-                  <LangDot lang={r.lang} />
-                  <NewTag url={r.url} now={now} />
-                </span>
-                <span className="org-card-name">{r.name}</span>
-                <span className="org-card-desc">{r.blurb}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {hasOrgMore && (
-          <MoreButton
-            expanded={orgExpanded}
-            total={org.repos.length}
-            noun="0-draft repos"
-            onClick={() => setOrgExpanded((v) => !v)}
-            style={at(orgMoreAt)}
-          />
-        )}
-      </section>
+          <div className="org-intro reveal" style={at(head + 1)}>
+            <a
+              className="org-badge"
+              href={org.url}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={-1}
+              aria-label={`${org.name} on GitHub`}
+            >
+              <img src={avatar(org.name)} alt="" width={56} height={56} />
+            </a>
+            <p className="org-blurb">{org.blurb}</p>
+          </div>
+          <ul className="org-grid">
+            {shown.map((r, i) => (
+              <li key={r.url} className="reveal" style={at(head + 2 + i)}>
+                <a className="org-card" href={r.url} target="_blank" rel="noreferrer">
+                  <span className="org-card-top">
+                    <LangDot lang={r.lang} />
+                    <NewTag url={r.url} now={now} />
+                  </span>
+                  <span className="org-card-name">{r.name}</span>
+                  <span className="org-card-desc">{r.blurb}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {hasMore && (
+            <MoreButton
+              expanded={expanded}
+              total={org.repos.length}
+              noun={`${org.name} repos`}
+              onClick={() => toggleOrg(org.name)}
+              style={at(head + 2 + shown.length)}
+            />
+          )}
+        </section>
+      ))}
 
       <footer className="foot reveal" style={at(footerAt)}>
         <span>
@@ -944,11 +970,11 @@ const allTracked = [
   ...contributions,
   ...issues,
   ...writing,
-  ...org.repos,
+  ...orgs.flatMap((o) => o.repos),
 ];
 
 // Sections a link can open straight to: kanywst.github.io/#advisories skips the landing.
-const SECTIONS = ['work', 'advisories', 'pull-requests', 'issues', 'writing', '0-draft'];
+const SECTIONS = ['work', 'advisories', 'pull-requests', 'issues', 'writing', ...orgs.map((o) => o.name)];
 const hashSection = () => {
   // prerendered in Node (scripts/prerender.mjs), where there is no URL to read
   if (typeof window === 'undefined') return null;
@@ -964,7 +990,8 @@ export default function App() {
   const opened = useRef(false);
   // read once per mount: a badge flipping mid-visit at UTC midnight helps nobody
   const [now] = useState(todayUTC);
-  const freshCount = allTracked.filter((x) => isNew(x.url, now)).length;
+  // a starred dyokto repo sits in both selected work and its org section; count it once
+  const freshCount = new Set(allTracked.filter((x) => isNew(x.url, now)).map((x) => x.url)).size;
 
   // Drive the open/close state change through the View Transition API so the hero glides
   // from its centered (landing) position to the top, animated from the real measured
@@ -1058,7 +1085,7 @@ export default function App() {
         <div
           className="landing"
           onClick={(e) => {
-            // don't toggle when a nested link (GitHub / dev.to / 0-draft) is clicked
+            // don't toggle when a nested link (GitHub / dev.to / an org) is clicked
             if ((e.target as HTMLElement).closest('a, button')) return;
             toggle();
           }}
