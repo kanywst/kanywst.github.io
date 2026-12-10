@@ -28,7 +28,7 @@ npm run e2e                        # Playwright + axe against the production bui
 ## Architecture (the parts that span files)
 
 - **`src/data/profile.json`** — single source of truth, two kinds of data:
-  - *Curated* (hand-authored): each `orgs[]` section's `name` / `url` / `note` / `blurb`, and `profile`. These encode judgment. `orgs[].repos` is *discovered* by `sync-profile.mjs` (every public, non-fork, non-archived repo of that org with a description, newest first; the UI previews 6). There are two org sections, dyokto (authn/authz products) then 0-draft (research). To add an org, add a section to `orgs[]` in profile.json *and* an entry to `ORGS` in `scripts/taglines.mjs` (its `blurbs` / `langs` / `exclude`); the contract test fails if the two disagree. dyokto's starred repos also rank in *selected work*; 0-draft's don't.
+  - *Curated* (hand-authored): each `orgs[]` section's `name` / `url` / `note` / `blurb`, and `profile`. These encode judgment. `orgs[].repos` is *discovered* by `sync-profile.mjs` (every public, non-fork, non-archived repo of that org with a description, most stars first and newest first among ties; cards show ★N when starred; the UI previews 6). There are two org sections, dyokto (authn/authz products) then 0-draft (research). To add an org, add a section to `orgs[]` in profile.json *and* an entry to `ORGS` in `scripts/taglines.mjs` (its `blurbs` / `langs` / `exclude`); the contract test fails if the two disagree. dyokto's starred repos also rank in *selected work*; 0-draft's don't.
   - *Live* (regenerated, do NOT hand-edit): `flagships` (the whole array — see below),
     `contributions` (external PRs, all states merged/open/closed), `issues`, `advisories`,
     `meta.syncedAt`.

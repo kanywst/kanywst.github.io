@@ -51,16 +51,22 @@ export function upstreamRows(rows, { isOwn, exclude, domains }) {
     .map(({ _date, ...rest }) => rest);
 }
 
-/** gh repo list rows → org section cards: newest first, excluded and blurb-less repos dropped. */
+/** gh repo list rows → org section cards: most stars first (ties newest first), excluded and blurb-less repos dropped. */
 export function orgRows(all, { exclude, blurbs, langs }) {
   return all
     .filter((r) => !exclude.has(r.name))
     // a repo with no description has nothing to put on a card yet
     .filter((r) => blurbs[r.name] ?? r.description)
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.name.localeCompare(b.name))
+    .sort(
+      (a, b) =>
+        (b.stargazerCount ?? 0) - (a.stargazerCount ?? 0) ||
+        b.createdAt.localeCompare(a.createdAt) ||
+        a.name.localeCompare(b.name),
+    )
     .map((r) => ({
       name: r.name,
       lang: langs[r.name] ?? r.primaryLanguage?.name ?? '',
+      stars: r.stargazerCount ?? 0,
       blurb: blurbs[r.name] ?? r.description,
       url: r.url,
     }));

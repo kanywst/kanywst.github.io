@@ -1152,6 +1152,18 @@ a {
   overflow: hidden;
 }
 
+.org-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* same step as .lang beside it; em tracking must be re-declared at a new size */
+.org-card-stars {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
 .org-card-top {
   display: flex;
   align-items: center;
