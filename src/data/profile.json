@@ -65,7 +65,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.11.0",
+      "version": "v2.11.1",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -98,13 +98,13 @@
       "url": "https://github.com/kanywst/agentroi"
     },
     {
-      "name": "howbad",
+      "name": "github-repo-traffic",
       "owner": "kanywst",
-      "lang": "Go",
-      "version": "v0.5.0",
+      "lang": "JavaScript",
+      "version": null,
       "stars": 1,
-      "tagline": "If a coding agent on your machine got prompt-injected right now, how bad would it be? Finds the credentials it could use and asks each provider what they can do.",
-      "url": "https://github.com/kanywst/howbad"
+      "tagline": "Dashboard for GitHub traffic across your repos and orgs, with history kept past the 14-day limit",
+      "url": "https://github.com/kanywst/github-repo-traffic"
     },
     {
       "name": "mcp-opa-authz",
@@ -280,6 +280,34 @@
           "url": "https://github.com/dyokto/mcp-opa-authz"
         },
         {
+          "name": "backstage-plugin-omega",
+          "lang": "TypeScript",
+          "stars": 0,
+          "blurb": "Backstage plugins that show an entity's omega workload identity and the Cedar policies that name it",
+          "url": "https://github.com/dyokto/backstage-plugin-omega"
+        },
+        {
+          "name": "omega-java",
+          "lang": "Java",
+          "stars": 0,
+          "blurb": "Java client for omega: AuthZEN 1.0 access decisions and SPIFFE X.509-SVIDs from omega agent",
+          "url": "https://github.com/dyokto/omega-java"
+        },
+        {
+          "name": "omega-python",
+          "lang": "Python",
+          "stars": 0,
+          "blurb": "Python client for omega: OpenID AuthZEN 1.0 decisions and SPIFFE workload identity",
+          "url": "https://github.com/dyokto/omega-python"
+        },
+        {
+          "name": "omega-integrations",
+          "lang": "",
+          "stars": 0,
+          "blurb": "Reference manifests and small adapters that connect Omega to service meshes, gateways and other Kubernetes tools.",
+          "url": "https://github.com/dyokto/omega-integrations"
+        },
+        {
           "name": "trueque",
           "lang": "Go",
           "stars": 0,
@@ -356,6 +384,13 @@
           "stars": 1,
           "blurb": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
           "url": "https://github.com/0-draft/authz-side-by-side"
+        },
+        {
+          "name": "ai-methods.sh",
+          "lang": "Astro",
+          "stars": 0,
+          "blurb": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
+          "url": "https://github.com/0-draft/ai-methods.sh"
         },
         {
           "name": "hypebreak",
@@ -1888,13 +1923,23 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-13",
+    "syncedAt": "2026-12-15",
     "mergedReach": {
       "repos": 40,
-      "stars": 328508
+      "stars": 328613
     }
   },
   "issues": [
+    {
+      "owner": "modelcontextprotocol",
+      "repo": "conformance",
+      "number": 630,
+      "state": "open",
+      "domain": "",
+      "title": "Authorization server: check that dynamic client registration refuses a plain-http redirect URI on a remote host",
+      "url": "https://github.com/modelcontextprotocol/conformance/issues/630",
+      "date": "2026-12-14"
+    },
     {
       "owner": "golang",
       "repo": "vulndb",
