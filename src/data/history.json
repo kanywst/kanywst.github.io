@@ -152,6 +152,7 @@
     "https://dev.to/kanywst/zanzibar-implementations-compared-late-2026-spicedb-openfga-permify-keto-topaz-warrant-43nf": "2026-11-14",
     "https://dev.to/kanywst/zero-trust-2026-has-the-trust-boundary-vanished-ai-id-jag-and-confidential-computing-5d13": "2026-01-29",
     "https://dev.to/kanywst/zookies-without-truetime-how-spicedb-openfga-and-the-rest-order-their-writes-1m0o": "2026-11-14",
+    "https://github.com/0-draft/ai-methods.sh": "2026-12-14",
     "https://github.com/0-draft/ai-strata": "2026-12-05",
     "https://github.com/0-draft/ai-timeline": "2026-12-05",
     "https://github.com/0-draft/authz-playground": "2026-09-12",
@@ -232,11 +233,15 @@
     "https://github.com/dexidp/dex/pull/5180": "2026-11-18",
     "https://github.com/dexidp/dex/pull/5181": "2026-11-18",
     "https://github.com/docker/mcp-registry/pull/8129": "2026-12-04",
+    "https://github.com/dyokto/backstage-plugin-omega": "2026-12-14",
     "https://github.com/dyokto/demo": "2026-12-05",
     "https://github.com/dyokto/laissez": "2026-12-03",
     "https://github.com/dyokto/mcp-opa-authz": "2026-10-05",
     "https://github.com/dyokto/mustbreak": "2026-12-02",
     "https://github.com/dyokto/omega": "2026-08-19",
+    "https://github.com/dyokto/omega-integrations": "2026-12-14",
+    "https://github.com/dyokto/omega-java": "2026-12-14",
+    "https://github.com/dyokto/omega-python": "2026-12-14",
     "https://github.com/dyokto/opa-authzen-plugin": "1970-01-01",
     "https://github.com/dyokto/portero": "2026-12-03",
     "https://github.com/dyokto/saysno": "2026-12-03",
@@ -295,6 +300,7 @@
     "https://github.com/kanywst/agentroi": "2026-12-08",
     "https://github.com/kanywst/awesome-authorization": "1970-01-01",
     "https://github.com/kanywst/brtc": "1970-01-01",
+    "https://github.com/kanywst/github-repo-traffic": "2026-12-15",
     "https://github.com/kanywst/hammurabi": "2026-09-07",
     "https://github.com/kanywst/howbad": "2026-11-05",
     "https://github.com/kanywst/mandatum": "2026-09-20",
@@ -343,6 +349,7 @@
     "https://github.com/mark3labs/mcp-go/pull/1166": "2026-11-04",
     "https://github.com/mark3labs/mcp-go/pull/1167": "2026-11-04",
     "https://github.com/microsoft/winget-pkgs/pull/431389": "2026-09-09",
+    "https://github.com/modelcontextprotocol/conformance/issues/630": "2026-12-15",
     "https://github.com/modelcontextprotocol/go-sdk/pull/1388": "2026-10-12",
     "https://github.com/naghim/Awesome-Japanese-Study-Materials/pull/26": "2026-11-08",
     "https://github.com/NixOS/nixpkgs/pull/559182": "2026-09-03",
@@ -448,10 +455,6 @@
   "stars": {
     "a2acode": [
       [
-        "2026-11-11",
-        12
-      ],
-      [
         "2026-11-15",
         13
       ],
@@ -474,6 +477,12 @@
       [
         "2026-10-30",
         11
+      ]
+    ],
+    "github-repo-traffic": [
+      [
+        "2026-12-15",
+        1
       ]
     ],
     "hammurabi": [
@@ -543,5 +552,7 @@
       ]
     ]
   },
-  "absent": {}
+  "absent": {
+    "howbad": "2026-12-15"
+  }
 }
