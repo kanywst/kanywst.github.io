@@ -21,7 +21,7 @@
       "owner": "kanywst",
       "lang": "Rust",
       "version": "v0.11.0",
-      "stars": 110,
+      "stars": 111,
       "tagline": "Live, visual network-path diagnostic that pinpoints exactly where your Wi-Fi connection dies — and how to fix it. Rust + ratatui TUI.",
       "url": "https://github.com/kanywst/wtfi2"
     },
@@ -74,7 +74,7 @@
       "name": "omega",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.17.0",
+      "version": "v0.17.1",
       "stars": 3,
       "tagline": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
       "url": "https://github.com/dyokto/omega"
@@ -280,34 +280,6 @@
           "url": "https://github.com/dyokto/mcp-opa-authz"
         },
         {
-          "name": "backstage-plugin-omega",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "Backstage plugins that show an entity's omega workload identity and the Cedar policies that name it",
-          "url": "https://github.com/dyokto/backstage-plugin-omega"
-        },
-        {
-          "name": "omega-java",
-          "lang": "Java",
-          "stars": 0,
-          "blurb": "Java client for omega: AuthZEN 1.0 access decisions and SPIFFE X.509-SVIDs from omega agent",
-          "url": "https://github.com/dyokto/omega-java"
-        },
-        {
-          "name": "omega-python",
-          "lang": "Python",
-          "stars": 0,
-          "blurb": "Python client for omega: OpenID AuthZEN 1.0 decisions and SPIFFE workload identity",
-          "url": "https://github.com/dyokto/omega-python"
-        },
-        {
-          "name": "omega-integrations",
-          "lang": "Shell",
-          "stars": 0,
-          "blurb": "Reference manifests and small adapters that connect Omega to service meshes, gateways and other Kubernetes tools.",
-          "url": "https://github.com/dyokto/omega-integrations"
-        },
-        {
           "name": "trueque",
           "lang": "Go",
           "stars": 0,
@@ -325,7 +297,7 @@
           "name": "portero",
           "lang": "Rust",
           "stars": 0,
-          "blurb": "Policy enforcement point for Envoy, Traefik, nginx and Caddy that asks any OpenID AuthZEN 1.0 PDP, with a decision cache.",
+          "blurb": "Pointing Traefik, nginx or Caddy at an AuthZEN PDP lets every request through, because a deny comes back as 200. portero turns the decision into a 403, and speaks Envoy ext_authz too.",
           "url": "https://github.com/dyokto/portero"
         },
         {
@@ -367,7 +339,7 @@
           "name": "zopa",
           "lang": "Zig",
           "stars": 0,
-          "blurb": "Rego-shaped authorization engine for proxy-wasm and the edge. ~75 KB wasm, written in Zig.",
+          "blurb": "Enforce Rego-style policy inside an Envoy wasm filter instead of running a 40 MB OPA next to every proxy. About 75 KB, written in Zig.",
           "url": "https://github.com/dyokto/zopa"
         }
       ]
@@ -1926,7 +1898,7 @@
     "syncedAt": "2026-12-16",
     "mergedReach": {
       "repos": 40,
-      "stars": 328736
+      "stars": 328813
     }
   },
   "issues": [
