@@ -21,7 +21,7 @@
       "owner": "kanywst",
       "lang": "Rust",
       "version": "v0.11.0",
-      "stars": 109,
+      "stars": 110,
       "tagline": "Live, visual network-path diagnostic that pinpoints exactly where your Wi-Fi connection dies — and how to fix it. Rust + ratatui TUI.",
       "url": "https://github.com/kanywst/wtfi2"
     },
@@ -65,7 +65,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.11.1",
+      "version": "v2.11.3",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -302,7 +302,7 @@
         },
         {
           "name": "omega-integrations",
-          "lang": "",
+          "lang": "Shell",
           "stars": 0,
           "blurb": "Reference manifests and small adapters that connect Omega to service meshes, gateways and other Kubernetes tools.",
           "url": "https://github.com/dyokto/omega-integrations"
@@ -1923,10 +1923,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-15",
+    "syncedAt": "2026-12-16",
     "mergedReach": {
       "repos": 40,
-      "stars": 328613
+      "stars": 328736
     }
   },
   "issues": [
