@@ -30,7 +30,7 @@
       "owner": "dyokto",
       "lang": "Go",
       "version": "v1.19.0",
-      "stars": 43,
+      "stars": 44,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
       "url": "https://github.com/dyokto/y509"
     },
@@ -240,7 +240,7 @@
         {
           "name": "y509",
           "lang": "Go",
-          "stars": 43,
+          "stars": 44,
           "blurb": "A terminal UI for viewing and analyzing X.509 certificate chains.",
           "url": "https://github.com/dyokto/y509"
         },
@@ -1354,16 +1354,6 @@
       "date": "2026-12-05"
     },
     {
-      "owner": "docker",
-      "repo": "mcp-registry",
-      "number": 8129,
-      "state": "open",
-      "domain": "",
-      "title": "Add opa-authz MCP server",
-      "url": "https://github.com/docker/mcp-registry/pull/8129",
-      "date": "2026-12-03"
-    },
-    {
       "owner": "Binject",
       "repo": "awesome-go-security",
       "number": 25,
@@ -1895,10 +1885,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-16",
+    "syncedAt": "2026-12-17",
     "mergedReach": {
       "repos": 40,
-      "stars": 328813
+      "stars": 328876
     }
   },
   "issues": [
@@ -1911,86 +1901,6 @@
       "title": "Authorization server: check that dynamic client registration refuses a plain-http redirect URI on a remote host",
       "url": "https://github.com/modelcontextprotocol/conformance/issues/630",
       "date": "2026-12-14"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7125,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/authzed/spicedb: GHSA-5784-6qcr-48fq",
-      "url": "https://github.com/golang/vulndb/issues/7125",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7124,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/kcp-dev/kcp: GHSA-xp5w-5hxg-r7wq",
-      "url": "https://github.com/golang/vulndb/issues/7124",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7123,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/teamhanko/hanko/backend/v3: GHSA-5q99-9mgg-pcwh",
-      "url": "https://github.com/golang/vulndb/issues/7123",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7122,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-v9vv-w45w-rppw",
-      "url": "https://github.com/golang/vulndb/issues/7122",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7121,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-7g9f-57qp-jhgx",
-      "url": "https://github.com/golang/vulndb/issues/7121",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7120,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-q522-4f3c-h4g8",
-      "url": "https://github.com/golang/vulndb/issues/7120",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7119,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-qcwp-vgvh-h3cm",
-      "url": "https://github.com/golang/vulndb/issues/7119",
-      "date": "2026-12-10"
-    },
-    {
-      "owner": "golang",
-      "repo": "vulndb",
-      "number": 7118,
-      "state": "open",
-      "domain": "Supply Chain",
-      "title": "x/vulndb: potential Go vuln in github.com/projectcontour/contour: GHSA-g6qh-g3pq-5cpm",
-      "url": "https://github.com/golang/vulndb/issues/7118",
-      "date": "2026-12-10"
     },
     {
       "owner": "keycloak",
@@ -2351,6 +2261,86 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7125,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/authzed/spicedb: GHSA-5784-6qcr-48fq",
+      "url": "https://github.com/golang/vulndb/issues/7125",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7124,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/kcp-dev/kcp: GHSA-xp5w-5hxg-r7wq",
+      "url": "https://github.com/golang/vulndb/issues/7124",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7123,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/teamhanko/hanko/backend/v3: GHSA-5q99-9mgg-pcwh",
+      "url": "https://github.com/golang/vulndb/issues/7123",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7122,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-v9vv-w45w-rppw",
+      "url": "https://github.com/golang/vulndb/issues/7122",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7121,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/zalando/skipper: GHSA-7g9f-57qp-jhgx",
+      "url": "https://github.com/golang/vulndb/issues/7121",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7120,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-q522-4f3c-h4g8",
+      "url": "https://github.com/golang/vulndb/issues/7120",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7119,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/envoyproxy/ai-gateway: GHSA-qcwp-vgvh-h3cm",
+      "url": "https://github.com/golang/vulndb/issues/7119",
+      "date": "2026-12-16"
+    },
+    {
+      "owner": "golang",
+      "repo": "vulndb",
+      "number": 7118,
+      "state": "closed",
+      "domain": "Supply Chain",
+      "title": "x/vulndb: potential Go vuln in github.com/projectcontour/contour: GHSA-g6qh-g3pq-5cpm",
+      "url": "https://github.com/golang/vulndb/issues/7118",
+      "date": "2026-12-16"
     },
     {
       "owner": "open-policy-agent",
