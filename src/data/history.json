@@ -48,6 +48,7 @@
     "https://dev.to/kanywst/hacking-github-from-tag-rewrites-to-dangling-commits-where-the-git-protocol-trusts-you-without-2o4h": "2026-04-30",
     "https://dev.to/kanywst/hello-world-managing-devto-articles-with-gitops-5594": "2026-01-08",
     "https://dev.to/kanywst/howbad-what-a-prompt-injected-coding-agent-could-do-with-the-credentials-on-your-machine-49pd": "2026-11-14",
+    "https://dev.to/kanywst/hypebreak-a-fake-terminal-hacker-game-where-your-replacement-is-this-years-hype-2k39": "2026-12-16",
     "https://dev.to/kanywst/i-already-had-a-vhs-tape-for-every-readme-gif-matinee-turns-it-into-a-narrated-video-2k06": "2026-11-14",
     "https://dev.to/kanywst/i-built-an-opa-plugin-that-turns-it-into-an-authzen-compatible-pdp-i81": "2026-04-01",
     "https://dev.to/kanywst/i-built-chainscope-reading-supply-chain-attacks-across-6-surfaces-one-slide-at-a-time-28mc": "2026-04-29",
@@ -114,6 +115,7 @@
     "https://dev.to/kanywst/slsa-provenance-hands-on-generate-with-github-actions-verify-with-slsa-verifier-56ka": "2026-04-29",
     "https://dev.to/kanywst/spiffe-compliance-deep-dive-5e29": "2026-05-31",
     "https://dev.to/kanywst/spiffespire-deep-dive-a5p": "2026-02-14",
+    "https://dev.to/kanywst/spotify-was-a-misheard-word-161-tech-name-origins-each-with-its-sources-3amk": "2026-12-17",
     "https://dev.to/kanywst/stardust-the-dashboard-that-transforms-github-trends-from-search-to-monitoring-5732": "2026-02-01",
     "https://dev.to/kanywst/supply-chain-security-a-deep-dive-into-sbom-and-code-signing-2n1l": "2026-01-11",
     "https://dev.to/kanywst/thanos-deep-dive-breaking-through-prometheuss-limitations-a5e": "2026-01-26",
@@ -131,6 +133,7 @@
     "https://dev.to/kanywst/what-coding-agents-leave-in-public-git-repos-nm1": "2026-11-04",
     "https://dev.to/kanywst/what-exactly-is-authentication-from-the-limits-of-passwords-to-fido2-passkeys-and-idp-5494": "2026-03-01",
     "https://dev.to/kanywst/what-xds-actually-ships-your-control-plane-sends-protobuf-not-yaml-2oje": "2026-06-09",
+    "https://dev.to/kanywst/which-ai-clients-can-sign-in-to-an-mcp-server-and-since-when-pin": "2026-12-16",
     "https://dev.to/kanywst/whosent-a-tui-that-shows-who-sent-the-agent-1899": "2026-11-14",
     "https://dev.to/kanywst/why-aws-iam-is-so-hard-58bp": "2026-06-06",
     "https://dev.to/kanywst/why-can-we-use-shorter-keys-key-length-vs-security-bits-the-real-story-1gl3": "2026-04-19",
@@ -349,12 +352,14 @@
     "https://github.com/mark3labs/mcp-go/pull/1166": "2026-11-04",
     "https://github.com/mark3labs/mcp-go/pull/1167": "2026-11-04",
     "https://github.com/microsoft/winget-pkgs/pull/431389": "2026-09-09",
+    "https://github.com/microsoft/winget-pkgs/pull/509776": "2026-12-18",
     "https://github.com/modelcontextprotocol/conformance/issues/630": "2026-12-15",
     "https://github.com/modelcontextprotocol/go-sdk/pull/1388": "2026-10-12",
     "https://github.com/naghim/Awesome-Japanese-Study-Materials/pull/26": "2026-11-08",
     "https://github.com/NixOS/nixpkgs/pull/559182": "2026-09-03",
     "https://github.com/NixOS/nixpkgs/pull/561552": "2026-09-09",
     "https://github.com/NixOS/nixpkgs/pull/597081": "2026-12-04",
+    "https://github.com/NixOS/rfc39-record/pull/56": "2026-12-18",
     "https://github.com/nMaroulis/awesome-agent-client-protocol/pull/12": "2026-11-16",
     "https://github.com/oauth-wg/oauth-delegate-sd-jwt/issues/16": "2026-11-18",
     "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/19": "2026-12-09",
@@ -454,10 +459,6 @@
   },
   "stars": {
     "a2acode": [
-      [
-        "2026-11-15",
-        13
-      ],
       [
         "2026-11-18",
         14
