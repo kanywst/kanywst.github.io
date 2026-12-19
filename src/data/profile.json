@@ -29,7 +29,7 @@
       "name": "y509",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v1.19.0",
+      "version": "v1.20.0",
       "stars": 44,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
       "url": "https://github.com/dyokto/y509"
@@ -1898,10 +1898,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-18",
+    "syncedAt": "2026-12-19",
     "mergedReach": {
       "repos": 41,
-      "stars": 328968
+      "stars": 329059
     }
   },
   "issues": [
