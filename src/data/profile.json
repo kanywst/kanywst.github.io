@@ -358,6 +358,13 @@
           "url": "https://github.com/0-draft/authz-side-by-side"
         },
         {
+          "name": "aws-notes",
+          "lang": "HTML",
+          "stars": 0,
+          "blurb": "Private field notes for AWS networking, compute, and cost decisions",
+          "url": "https://github.com/0-draft/aws-notes"
+        },
+        {
           "name": "ai-methods.sh",
           "lang": "Astro",
           "stars": 0,
@@ -1898,10 +1905,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-20",
+    "syncedAt": "2026-12-21",
     "mergedReach": {
       "repos": 41,
-      "stars": 329161
+      "stars": 329254
     }
   },
   "issues": [
