@@ -56,7 +56,7 @@
       "name": "opa-authzen-plugin",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.13.0",
+      "version": "v0.14.0",
       "stars": 6,
       "tagline": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
       "url": "https://github.com/dyokto/opa-authzen-plugin"
@@ -351,6 +351,13 @@
       "blurb": "Research & incubation org: source-checked visual explainers, reference implementations and deep dives across identity, authorization and security.",
       "repos": [
         {
+          "name": "ai-timeline",
+          "lang": "Astro",
+          "stars": 1,
+          "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
+          "url": "https://github.com/0-draft/ai-timeline"
+        },
+        {
           "name": "authz-side-by-side",
           "lang": "TypeScript",
           "stars": 1,
@@ -370,13 +377,6 @@
           "stars": 0,
           "blurb": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
           "url": "https://github.com/0-draft/ai-methods.sh"
-        },
-        {
-          "name": "ai-timeline",
-          "lang": "Astro",
-          "stars": 0,
-          "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
-          "url": "https://github.com/0-draft/ai-timeline"
         },
         {
           "name": "how-chat-apps-work",
@@ -1905,10 +1905,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-21",
+    "syncedAt": "2026-12-22",
     "mergedReach": {
       "repos": 41,
-      "stars": 329254
+      "stars": 329432
     }
   },
   "issues": [
