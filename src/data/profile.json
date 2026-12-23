@@ -523,7 +523,7 @@
       "repo": "oauth.net",
       "number": 423,
       "state": "merged",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "Add a Transaction Tokens page",
       "url": "https://github.com/aaronpk/oauth.net/pull/423",
       "date": "2026-12-05"
@@ -1883,7 +1883,7 @@
     "syncedAt": "2026-12-23",
     "mergedReach": {
       "repos": 40,
-      "stars": 329561
+      "stars": 329564
     }
   },
   "issues": [
@@ -1992,7 +1992,7 @@
       "repo": "authgent",
       "number": 21,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "Txn-Token issued with scope \" \" when the request scope is whitespace",
       "url": "https://github.com/authgent/authgent/issues/21",
       "date": "2026-11-24"
@@ -2002,7 +2002,7 @@
       "repo": "kontxt",
       "number": 27,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "sdk/verify: Verify accepts a TxToken without exp",
       "url": "https://github.com/aramase/kontxt/issues/27",
       "date": "2026-11-24"
@@ -2012,7 +2012,7 @@
       "repo": "atlas-go",
       "number": 2,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "VerifyTransactionToken rejects a Txn-Token without iss",
       "url": "https://github.com/Atlas-Authorization/atlas-go/issues/2",
       "date": "2026-11-24"
@@ -2022,7 +2022,7 @@
       "repo": "atlas-go",
       "number": 1,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "VerifyTransactionToken rejects alg \"Ed25519\"",
       "url": "https://github.com/Atlas-Authorization/atlas-go/issues/1",
       "date": "2026-11-24"
@@ -2032,7 +2032,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 377,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "typ: is application/txntoken+jwt accepted?",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/377",
       "date": "2026-11-24"
@@ -2042,7 +2042,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 376,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "aud as an array",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/376",
       "date": "2026-11-24"
@@ -2052,7 +2052,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 375,
       "state": "open",
-      "domain": "OIDC",
+      "domain": "Identity",
       "title": "No mandatory-to-implement signing algorithm",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/375",
       "date": "2026-11-24"

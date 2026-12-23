@@ -124,11 +124,11 @@ export const DOMAIN_BY_REPO = {
   'attenu-io/attenu-guard': 'Authorization',
   'kyverno/kyverno-authz': 'Authorization',
   'a2aproject/A2A': 'Tooling',
-  'aaronpk/oauth.net': 'OIDC',
+  'aaronpk/oauth.net': 'Identity',
   'agentgateway/agentgateway': 'Authorization',
-  'aramase/kontxt': 'OIDC',
-  'Atlas-Authorization/atlas-go': 'OIDC',
-  'authgent/authgent': 'OIDC',
+  'aramase/kontxt': 'Identity',
+  'Atlas-Authorization/atlas-go': 'Identity',
+  'authgent/authgent': 'Identity',
   'bureado/awesome-agent-runtime-security': 'Tooling',
   'chenrui333/homebrew-tap': 'Tooling',
   'cncf/sandbox': 'Cloud Native',
@@ -137,7 +137,7 @@ export const DOMAIN_BY_REPO = {
   'higress-group/higress': 'Cloud Native',
   'modelcontextprotocol/conformance': 'OIDC',
   'NixOS/rfc39-record': 'Tooling',
-  'oauth-wg/oauth-transaction-tokens': 'OIDC',
+  'oauth-wg/oauth-transaction-tokens': 'Identity',
   'PrefectHQ/fastmcp': 'OIDC',
   'strideynet/wit-wpt-go': 'Workload Identity',
   'tenuo-ai/tenuo': 'Authorization',
@@ -153,10 +153,12 @@ export const LISTING_REPOS = new Set([
   'golang/vulndb',
   'pwn2winctf/2020submissions',
   'trackawesomelist/trackawesomelist-source',
+  // package tap and invitation ledger: a merged PR there is an entry, not code
   'chenrui333/homebrew-tap',
   'NixOS/rfc39-record',
 ]);
 
 // Large (20k★+) repos already checked to be code, not a list or registry, so the merged-reach
 // figure may count them. The sync names any 20k★+ merged repo missing from here.
+// keycloak/keycloak is the server itself, and the merged PR there changes its Java code.
 export const REACH_REVIEWED = new Set(['google-gemini/gemini-cli', 'istio/istio', 'keycloak/keycloak']);
