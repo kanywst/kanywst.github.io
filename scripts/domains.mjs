@@ -123,6 +123,24 @@ export const DOMAIN_BY_REPO = {
   'stacklok/toolhive': 'OIDC',
   'attenu-io/attenu-guard': 'Authorization',
   'kyverno/kyverno-authz': 'Authorization',
+  'a2aproject/A2A': 'Tooling',
+  'aaronpk/oauth.net': 'OIDC',
+  'agentgateway/agentgateway': 'Authorization',
+  'aramase/kontxt': 'OIDC',
+  'Atlas-Authorization/atlas-go': 'OIDC',
+  'authgent/authgent': 'OIDC',
+  'bureado/awesome-agent-runtime-security': 'Tooling',
+  'chenrui333/homebrew-tap': 'Tooling',
+  'cncf/sandbox': 'Cloud Native',
+  'cofide/wimse-s2s-httpsig-poc': 'Workload Identity',
+  'dorsha/awesome-cross-app-access': 'Tooling',
+  'higress-group/higress': 'Cloud Native',
+  'modelcontextprotocol/conformance': 'OIDC',
+  'NixOS/rfc39-record': 'Tooling',
+  'oauth-wg/oauth-transaction-tokens': 'OIDC',
+  'PrefectHQ/fastmcp': 'OIDC',
+  'strideynet/wit-wpt-go': 'Workload Identity',
+  'tenuo-ai/tenuo': 'Authorization',
 };
 
 // Lists and registries are left out of the figure: an entry in awesome-go or a winget
@@ -135,8 +153,10 @@ export const LISTING_REPOS = new Set([
   'golang/vulndb',
   'pwn2winctf/2020submissions',
   'trackawesomelist/trackawesomelist-source',
+  'chenrui333/homebrew-tap',
+  'NixOS/rfc39-record',
 ]);
 
 // Large (20k★+) repos already checked to be code, not a list or registry, so the merged-reach
 // figure may count them. The sync names any 20k★+ merged repo missing from here.
-export const REACH_REVIEWED = new Set(['google-gemini/gemini-cli', 'istio/istio']);
+export const REACH_REVIEWED = new Set(['google-gemini/gemini-cli', 'istio/istio', 'keycloak/keycloak']);
