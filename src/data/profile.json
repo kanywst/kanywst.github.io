@@ -92,7 +92,7 @@
       "name": "agentroi",
       "owner": "kanywst",
       "lang": "Go",
-      "version": "v0.3.0",
+      "version": "v0.3.1",
       "stars": 1,
       "tagline": "Are your AI coding-agent subscriptions paying off? Prices your local agent logs at API rates and divides by what you pay.",
       "url": "https://github.com/kanywst/agentroi"
@@ -1344,6 +1344,16 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "dorsha",
+      "repo": "awesome-cross-app-access",
+      "number": 22,
+      "state": "open",
+      "domain": "",
+      "title": "Add mustbreak to sandboxes and debugging tools",
+      "url": "https://github.com/dorsha/awesome-cross-app-access/pull/22",
+      "date": "2026-12-22"
+    },
+    {
       "owner": "oauth-wg",
       "repo": "oauth-delegate-sd-jwt",
       "number": 19,
@@ -1361,16 +1371,6 @@
       "domain": "",
       "title": "Add visado to the Transaction Tokens implementations",
       "url": "https://github.com/bureado/awesome-agent-runtime-security/pull/81",
-      "date": "2026-12-05"
-    },
-    {
-      "owner": "abhisheknaiidu",
-      "repo": "awesome-github-profile-readme",
-      "number": 1935,
-      "state": "open",
-      "domain": "Tooling",
-      "title": "Add Gitsona to Tools",
-      "url": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1935",
       "date": "2026-12-05"
     },
     {
@@ -1644,6 +1644,16 @@
       "date": "2026-03-29"
     },
     {
+      "owner": "abhisheknaiidu",
+      "repo": "awesome-github-profile-readme",
+      "number": 1935,
+      "state": "closed",
+      "domain": "Tooling",
+      "title": "Add Gitsona to Tools",
+      "url": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1935",
+      "date": "2026-12-22"
+    },
+    {
       "owner": "agentgateway",
       "repo": "agentgateway",
       "number": 4719,
@@ -1905,10 +1915,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-22",
+    "syncedAt": "2026-12-23",
     "mergedReach": {
       "repos": 41,
-      "stars": 329432
+      "stars": 329556
     }
   },
   "issues": [
