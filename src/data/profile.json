@@ -65,7 +65,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.11.3",
+      "version": "v2.13.0",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -365,6 +365,13 @@
           "url": "https://github.com/0-draft/authz-side-by-side"
         },
         {
+          "name": "draw-without-gemini",
+          "lang": "Python",
+          "stars": 0,
+          "blurb": "Making logos and illustrations after cancelling Gemini: free tiers, APIs, local models and two small scripts (EN/JA)",
+          "url": "https://github.com/0-draft/draw-without-gemini"
+        },
+        {
           "name": "aws-notes",
           "lang": "HTML",
           "stars": 0,
@@ -379,39 +386,11 @@
           "url": "https://github.com/0-draft/ai-methods.sh"
         },
         {
-          "name": "how-chat-apps-work",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "How a chat message travels from send to read receipt, step by step: persistent connections, ACKs and idempotent retries, push notifications, E2EE, group fan-out. Interactive sequence diagrams in English and Japanese.",
-          "url": "https://github.com/0-draft/how-chat-apps-work"
-        },
-        {
           "name": "engineering-comics",
           "lang": "TypeScript",
           "stars": 0,
           "blurb": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
           "url": "https://github.com/0-draft/engineering-comics"
-        },
-        {
-          "name": "zanzibar-paper",
-          "lang": "MDX",
-          "stars": 0,
-          "blurb": "The Zanzibar paper (USENIX ATC '19) side by side with translations in 8 languages, paragraph by paragraph.",
-          "url": "https://github.com/0-draft/zanzibar-paper"
-        },
-        {
-          "name": "claude-english-coach",
-          "lang": "HTML",
-          "stars": 0,
-          "blurb": "A template repo for learning English with Claude Code: corrections, a mistake log, vocab and quizzes in plain Markdown.",
-          "url": "https://github.com/0-draft/claude-english-coach"
-        },
-        {
-          "name": "why-hackers-dont-get-caught",
-          "lang": "Astro",
-          "stars": 0,
-          "blurb": "Why hackers don't get caught: how attackers hide, layer by layer, why so many named attackers stay out of reach, and the one layer that gave away those who were caught. Visual explainer, EN/JA, every claim sourced.",
-          "url": "https://github.com/0-draft/why-hackers-dont-get-caught"
         },
         {
           "name": "claude-code-retro",
@@ -426,13 +405,6 @@
           "stars": 0,
           "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
           "url": "https://github.com/0-draft/ransomware-via-vpn"
-        },
-        {
-          "name": "php2shell-anatomy",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "Defensive awareness site dissecting the php2shell PHP zero-day (CVE-2026-109618 / CVE-2026-109619): why it's critical, who's affected, and how to patch in time.",
-          "url": "https://github.com/0-draft/php2shell-anatomy"
         },
         {
           "name": "aws-credentials",
@@ -456,13 +428,6 @@
           "url": "https://github.com/0-draft/aws-s3"
         },
         {
-          "name": "readme-casino",
-          "lang": "Python",
-          "stars": 0,
-          "blurb": "Blackjack and baccarat played by whoever turns up. Every decision or bet is a GitHub issue and both tables are the README.",
-          "url": "https://github.com/0-draft/readme-casino"
-        },
-        {
           "name": "identity-deep-dive",
           "lang": "Python",
           "stars": 0,
@@ -478,7 +443,7 @@
       "repo": "rfc39-record",
       "number": 56,
       "state": "merged",
-      "domain": "",
+      "domain": "Tooling",
       "title": "Remove invitation ID 45947799",
       "url": "https://github.com/NixOS/rfc39-record/pull/56",
       "date": "2026-12-18"
@@ -558,7 +523,7 @@
       "repo": "oauth.net",
       "number": 423,
       "state": "merged",
-      "domain": "",
+      "domain": "Identity",
       "title": "Add a Transaction Tokens page",
       "url": "https://github.com/aaronpk/oauth.net/pull/423",
       "date": "2026-12-05"
@@ -1348,7 +1313,7 @@
       "repo": "awesome-cross-app-access",
       "number": 22,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "Add mustbreak to sandboxes and debugging tools",
       "url": "https://github.com/dorsha/awesome-cross-app-access/pull/22",
       "date": "2026-12-22"
@@ -1368,7 +1333,7 @@
       "repo": "awesome-agent-runtime-security",
       "number": 81,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "Add visado to the Transaction Tokens implementations",
       "url": "https://github.com/bureado/awesome-agent-runtime-security/pull/81",
       "date": "2026-12-05"
@@ -1398,7 +1363,7 @@
       "repo": "A2A",
       "number": 2516,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "docs: add a2acode to the A2A integrations list",
       "url": "https://github.com/a2aproject/A2A/pull/2516",
       "date": "2026-11-23"
@@ -1658,7 +1623,7 @@
       "repo": "agentgateway",
       "number": 4719,
       "state": "closed",
-      "domain": "",
+      "domain": "Authorization",
       "title": "examples: add visado ext_authz with Transaction Tokens",
       "url": "https://github.com/agentgateway/agentgateway/pull/4719",
       "date": "2026-12-05"
@@ -1668,7 +1633,7 @@
       "repo": "homebrew-tap",
       "number": 15364,
       "state": "closed",
-      "domain": "",
+      "domain": "Tooling",
       "title": "y509 1.18.0",
       "url": "https://github.com/chenrui333/homebrew-tap/pull/15364",
       "date": "2026-12-04"
@@ -1917,8 +1882,8 @@
   "meta": {
     "syncedAt": "2026-12-23",
     "mergedReach": {
-      "repos": 41,
-      "stars": 329556
+      "repos": 40,
+      "stars": 329564
     }
   },
   "issues": [
@@ -1927,7 +1892,7 @@
       "repo": "conformance",
       "number": 630,
       "state": "open",
-      "domain": "",
+      "domain": "OIDC",
       "title": "Authorization server: check that dynamic client registration refuses a plain-http redirect URI on a remote host",
       "url": "https://github.com/modelcontextprotocol/conformance/issues/630",
       "date": "2026-12-14"
@@ -1977,7 +1942,7 @@
       "repo": "sandbox",
       "number": 560,
       "state": "open",
-      "domain": "",
+      "domain": "Cloud Native",
       "title": "[Sandbox] Omega",
       "url": "https://github.com/cncf/sandbox/issues/560",
       "date": "2026-12-03"
@@ -1987,7 +1952,7 @@
       "repo": "higress",
       "number": 5498,
       "state": "open",
-      "domain": "",
+      "domain": "Cloud Native",
       "title": "opa, oidc, ai-proxy and ai-quota panic on a malformed percent-escape in the path",
       "url": "https://github.com/higress-group/higress/issues/5498",
       "date": "2026-12-02"
@@ -1997,7 +1962,7 @@
       "repo": "wit-wpt-go",
       "number": 1,
       "state": "open",
-      "domain": "",
+      "domain": "Workload Identity",
       "title": "ValidateWPT does not check exp on the WIT or the WPT",
       "url": "https://github.com/strideynet/wit-wpt-go/issues/1",
       "date": "2026-11-24"
@@ -2007,7 +1972,7 @@
       "repo": "wimse-s2s-httpsig-poc",
       "number": 22,
       "state": "open",
-      "domain": "",
+      "domain": "Workload Identity",
       "title": "Server does not verify the WIT signature",
       "url": "https://github.com/cofide/wimse-s2s-httpsig-poc/issues/22",
       "date": "2026-11-24"
@@ -2027,7 +1992,7 @@
       "repo": "authgent",
       "number": 21,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "Txn-Token issued with scope \" \" when the request scope is whitespace",
       "url": "https://github.com/authgent/authgent/issues/21",
       "date": "2026-11-24"
@@ -2037,7 +2002,7 @@
       "repo": "kontxt",
       "number": 27,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "sdk/verify: Verify accepts a TxToken without exp",
       "url": "https://github.com/aramase/kontxt/issues/27",
       "date": "2026-11-24"
@@ -2047,7 +2012,7 @@
       "repo": "atlas-go",
       "number": 2,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "VerifyTransactionToken rejects a Txn-Token without iss",
       "url": "https://github.com/Atlas-Authorization/atlas-go/issues/2",
       "date": "2026-11-24"
@@ -2057,7 +2022,7 @@
       "repo": "atlas-go",
       "number": 1,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "VerifyTransactionToken rejects alg \"Ed25519\"",
       "url": "https://github.com/Atlas-Authorization/atlas-go/issues/1",
       "date": "2026-11-24"
@@ -2067,7 +2032,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 377,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "typ: is application/txntoken+jwt accepted?",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/377",
       "date": "2026-11-24"
@@ -2077,7 +2042,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 376,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "aud as an array",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/376",
       "date": "2026-11-24"
@@ -2087,7 +2052,7 @@
       "repo": "oauth-transaction-tokens",
       "number": 375,
       "state": "open",
-      "domain": "",
+      "domain": "Identity",
       "title": "No mandatory-to-implement signing algorithm",
       "url": "https://github.com/oauth-wg/oauth-transaction-tokens/issues/375",
       "date": "2026-11-24"
@@ -2097,7 +2062,7 @@
       "repo": "A2A",
       "number": 2515,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "[Feat]: Add a2acode to the A2A integrations list",
       "url": "https://github.com/a2aproject/A2A/issues/2515",
       "date": "2026-11-23"
@@ -2387,7 +2352,7 @@
       "repo": "fastmcp",
       "number": 7088,
       "state": "closed",
-      "domain": "",
+      "domain": "OIDC",
       "title": "Proxy with auth forwards the client's token to the backend",
       "url": "https://github.com/PrefectHQ/fastmcp/issues/7088",
       "date": "2026-12-09"
@@ -2427,7 +2392,7 @@
       "repo": "tenuo",
       "number": 1151,
       "state": "closed",
-      "domain": "",
+      "domain": "Authorization",
       "title": "Interop report: visado, full run against the -02 JWS vectors",
       "url": "https://github.com/tenuo-ai/tenuo/issues/1151",
       "date": "2026-11-30"
