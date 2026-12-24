@@ -74,7 +74,7 @@
       "name": "omega",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.17.1",
+      "version": "v0.18.0",
       "stars": 3,
       "tagline": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
       "url": "https://github.com/dyokto/omega"
@@ -119,7 +119,7 @@
       "name": "visado",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.6.1",
+      "version": "v0.6.2",
       "stars": 1,
       "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
       "url": "https://github.com/dyokto/visado"
@@ -373,7 +373,7 @@
         },
         {
           "name": "aws-notes",
-          "lang": "HTML",
+          "lang": "JavaScript",
           "stars": 0,
           "blurb": "Private field notes for AWS networking, compute, and cost decisions",
           "url": "https://github.com/0-draft/aws-notes"
@@ -1309,6 +1309,16 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "digitorus",
+      "repo": "pkcs7",
+      "number": 29,
+      "state": "open",
+      "domain": "",
+      "title": "verify: read every segment of constructed content",
+      "url": "https://github.com/digitorus/pkcs7/pull/29",
+      "date": "2026-12-23"
+    },
+    {
       "owner": "dorsha",
       "repo": "awesome-cross-app-access",
       "number": 22,
@@ -1396,16 +1406,6 @@
       "domain": "Authorization",
       "title": "vectors-02: fix root bound in reject_child_raises_del_max_depth description",
       "url": "https://github.com/attenu-io/attenu-guard/pull/49",
-      "date": "2026-11-18"
-    },
-    {
-      "owner": "openid",
-      "repo": "OpenID4VP",
-      "number": 813,
-      "state": "open",
-      "domain": "Identity",
-      "title": "Add missing 1.0 errata Document History entries",
-      "url": "https://github.com/openid/OpenID4VP/pull/813",
       "date": "2026-11-18"
     },
     {
@@ -1607,6 +1607,16 @@
       "title": "Add missing READMEs for authzen, data_filter_azure, and wasm",
       "url": "https://github.com/open-policy-agent/contrib/pull/296",
       "date": "2026-03-29"
+    },
+    {
+      "owner": "openid",
+      "repo": "OpenID4VP",
+      "number": 813,
+      "state": "closed",
+      "domain": "Identity",
+      "title": "Add missing 1.0 errata Document History entries",
+      "url": "https://github.com/openid/OpenID4VP/pull/813",
+      "date": "2026-12-23"
     },
     {
       "owner": "abhisheknaiidu",
@@ -1880,10 +1890,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-23",
+    "syncedAt": "2026-12-24",
     "mergedReach": {
       "repos": 40,
-      "stars": 329564
+      "stars": 329817
     }
   },
   "issues": [
@@ -2729,6 +2739,18 @@
     }
   ],
   "writing": [
+    {
+      "title": "Where 267 Japanese Founders Worked Before",
+      "url": "https://dev.to/kanywst/where-267-japanese-founders-worked-before-9e9",
+      "date": "2026-12-23",
+      "tags": [
+        "showdev",
+        "startup",
+        "dataset"
+      ],
+      "minutes": 2,
+      "description": "A map of 267 founders in Japan and the 60 companies they left, with a source for each one."
+    },
     {
       "title": "Spotify Was a Misheard Word: 161 Tech Name Origins, Each With Its Sources",
       "url": "https://dev.to/kanywst/spotify-was-a-misheard-word-161-tech-name-origins-each-with-its-sources-3amk",
