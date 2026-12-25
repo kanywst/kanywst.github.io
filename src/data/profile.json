@@ -439,6 +439,16 @@
   ],
   "contributions": [
     {
+      "owner": "attenu-io",
+      "repo": "attenu-guard",
+      "number": 49,
+      "state": "merged",
+      "domain": "Authorization",
+      "title": "vectors-02: fix root bound in reject_child_raises_del_max_depth description",
+      "url": "https://github.com/attenu-io/attenu-guard/pull/49",
+      "date": "2026-12-25"
+    },
+    {
       "owner": "NixOS",
       "repo": "rfc39-record",
       "number": 56,
@@ -1399,16 +1409,6 @@
       "date": "2026-11-19"
     },
     {
-      "owner": "attenu-io",
-      "repo": "attenu-guard",
-      "number": 49,
-      "state": "open",
-      "domain": "Authorization",
-      "title": "vectors-02: fix root bound in reject_child_raises_del_max_depth description",
-      "url": "https://github.com/attenu-io/attenu-guard/pull/49",
-      "date": "2026-11-18"
-    },
-    {
       "owner": "kyverno",
       "repo": "kyverno-authz",
       "number": 260,
@@ -1890,10 +1890,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-24",
+    "syncedAt": "2026-12-25",
     "mergedReach": {
-      "repos": 40,
-      "stars": 329817
+      "repos": 41,
+      "stars": 329912
     }
   },
   "issues": [
