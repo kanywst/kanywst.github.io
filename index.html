@@ -69,6 +69,10 @@
          landing's "space · more" hint would point at a control that does nothing. !important
          because the bundled stylesheet that sets .hint is linked after this. -->
     <noscript><style>.hint { display: none !important; }</style></noscript>
+    <!-- page views, counted without cookies. All kanywst / 0-draft sites share one GoatCounter
+         account, so the host goes into the path. localhost is not counted. -->
+    <script>window.goatcounter = { path: (p) => location.host + p };</script>
+    <script data-goatcounter="https://kanywst.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <div id="root"></div>
