@@ -234,32 +234,38 @@
     {
       "name": "Hammurabi",
       "url": "https://kanywst.github.io/hammurabi/",
-      "blurb": "Engineering laws, each with its counter-force and a primary source."
+      "blurb": "Engineering laws, each with its counter-force and a primary source.",
+      "mark": "/sites/hammurabi.svg"
     },
     {
       "name": "Business Laws",
       "url": "https://kanywst.github.io/business-laws/",
-      "blurb": "Business and market laws, graded by how good the evidence is."
+      "blurb": "Business and market laws, graded by how good the evidence is.",
+      "mark": "/sites/business-laws.svg"
     },
     {
       "name": "whosaid",
       "url": "https://kanywst.github.io/whosaid/",
-      "blurb": "Quotes worth keeping, each traced to its source."
+      "blurb": "Quotes worth keeping, each traced to its source.",
+      "mark": "/sites/whosaid.svg"
     },
     {
       "name": "codename",
       "url": "https://kanywst.github.io/codename/",
-      "blurb": "Where company, product and release names come from."
+      "blurb": "Where company, product and release names come from.",
+      "mark": "/sites/codename.svg"
     },
     {
-      "name": "Japan's PayPal Mafia",
-      "url": "https://kanywst.github.io/mafia-jp/",
-      "blurb": "Which Japanese internet companies produced which founders."
+      "name": "PayPals of Japan",
+      "url": "https://kanywst.github.io/paypals-of-japan/",
+      "blurb": "Which Japanese internet companies produced which founders.",
+      "mark": "/sites/paypals-of-japan.svg"
     },
     {
       "name": "The Birth of Websites",
       "url": "https://kanywst.github.io/thebirthofwebsites/",
-      "blurb": "A timeline of IT history: companies, services, languages and systems."
+      "blurb": "A timeline of IT history: companies, services, languages and systems.",
+      "mark": "/sites/thebirthofwebsites.svg"
     }
   ],
   "orgs": [
