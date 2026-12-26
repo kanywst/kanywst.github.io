@@ -85,10 +85,12 @@ describe('profile.json contract', () => {
   });
 
   it('indexes the reference sites by their live Pages address', () => {
+    const marks = Object.keys(import.meta.glob('../../public/sites/*.svg'));
     expect(profile.sites.length).toBeGreaterThan(0);
     for (const s of profile.sites) {
       expect(s.name).toBeTruthy();
       expect(s.blurb, s.name).toBeTruthy();
+      expect(marks, s.name).toContain(`../../public${s.mark}`);
       expect(s.url, s.name).toMatch(/^https:\/\/kanywst\.github\.io\/[\w-]+\/$/);
     }
     expect(new Set(profile.sites.map((s) => s.url)).size).toBe(profile.sites.length);

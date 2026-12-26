@@ -1122,6 +1122,14 @@ a {
   }
 }
 
+/* each reference site's own mark; the six keep their own colours on purpose */
+.site-mark {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 5px;
+  object-fit: contain;
+}
+
 .org-card .lang {
   font-size: 11px;
   letter-spacing: 0.04em;
