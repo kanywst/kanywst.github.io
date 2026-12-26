@@ -898,6 +898,7 @@ export function Detail({
           {sites.map((s, i) => (
             <li key={s.url} className="reveal" style={at(sitesHead + 1 + i)}>
               <a className="org-card" href={s.url} target="_blank" rel="noreferrer">
+                <img className="site-mark" src={s.mark} alt="" width={48} height={48} loading="lazy" />
                 <span className="org-card-name">{s.name}</span>
                 <span className="org-card-desc">{s.blurb}</span>
               </a>

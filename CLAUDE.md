@@ -29,7 +29,7 @@ npm run e2e                        # Playwright + axe against the production bui
 
 - **`src/data/profile.json`** — single source of truth, two kinds of data:
   - *Curated* (hand-authored): each `orgs[]` section's `name` / `url` / `note` / `blurb`, and `profile`. These encode judgment. `orgs[].repos` is *discovered* by `sync-profile.mjs` (every public, non-fork, non-archived repo of that org with a description, most stars first and newest first among ties; cards show ★N when starred; the UI previews 6). There are two org sections, dyokto (authn/authz products) then 0-draft (research). To add an org, add a section to `orgs[]` in profile.json *and* an entry to `ORGS` in `scripts/taglines.mjs` (its `blurbs` / `langs` / `exclude`); the contract test fails if the two disagree. dyokto's starred repos also rank in *selected work*; 0-draft's don't.
-  - *Curated*: `sites`, the *reference sites* section (knowledge sites that stand on their own, linked by Pages URL, not repo). Add one by hand; the syncs leave it alone.
+  - *Curated*: `sites`, the *reference sites* section (knowledge sites that stand on their own, linked by Pages URL, not repo; `mark` is a copy of the site's own logo in `public/sites/`). Add one by hand; the syncs leave it alone.
   - *Live* (regenerated, do NOT hand-edit): `flagships` (the whole array — see below),
     `contributions` (external PRs, all states merged/open/closed), `issues`, `advisories`,
     `meta.syncedAt`.
