@@ -230,6 +230,38 @@
       "url": "https://github.com/authzed/spicedb/security/advisories/GHSA-5784-6qcr-48fq"
     }
   ],
+  "sites": [
+    {
+      "name": "Hammurabi",
+      "url": "https://kanywst.github.io/hammurabi/",
+      "blurb": "Engineering laws, each with its counter-force and a primary source."
+    },
+    {
+      "name": "Business Laws",
+      "url": "https://kanywst.github.io/business-laws/",
+      "blurb": "Business and market laws, graded by how good the evidence is."
+    },
+    {
+      "name": "whosaid",
+      "url": "https://kanywst.github.io/whosaid/",
+      "blurb": "Quotes worth keeping, each traced to its source."
+    },
+    {
+      "name": "codename",
+      "url": "https://kanywst.github.io/codename/",
+      "blurb": "Where company, product and release names come from."
+    },
+    {
+      "name": "Japan's PayPal Mafia",
+      "url": "https://kanywst.github.io/mafia-jp/",
+      "blurb": "Which Japanese internet companies produced which founders."
+    },
+    {
+      "name": "The Birth of Websites",
+      "url": "https://kanywst.github.io/thebirthofwebsites/",
+      "blurb": "A timeline of IT history: companies, services, languages and systems."
+    }
+  ],
   "orgs": [
     {
       "name": "dyokto",

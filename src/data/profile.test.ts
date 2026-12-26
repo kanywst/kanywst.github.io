@@ -84,6 +84,16 @@ describe('profile.json contract', () => {
     }
   });
 
+  it('indexes the reference sites by their live Pages address', () => {
+    expect(profile.sites.length).toBeGreaterThan(0);
+    for (const s of profile.sites) {
+      expect(s.name).toBeTruthy();
+      expect(s.blurb, s.name).toBeTruthy();
+      expect(s.url, s.name).toMatch(/^https:\/\/kanywst\.github\.io\/[\w-]+\/$/);
+    }
+    expect(new Set(profile.sites.map((s) => s.url)).size).toBe(profile.sites.length);
+  });
+
   it('summarises merged reach as counts, if present', () => {
     const r = (profile.meta as { mergedReach?: { repos: number; stars: number } }).mergedReach;
     if (!r) return;

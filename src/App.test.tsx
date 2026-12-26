@@ -130,6 +130,17 @@ describe('App landing → detail', () => {
     expect(section.querySelectorAll('.row-meta-inline .cve')).toHaveLength(cveCount);
   });
 
+  it('links every reference site', () => {
+    render(<App />);
+    fireEvent.keyDown(window, { key: ' ' });
+
+    const section = screen
+      .getByRole('heading', { name: 'reference sites' })
+      .closest('section') as HTMLElement;
+    const hrefs = [...section.querySelectorAll('.org-card')].map((a) => a.getAttribute('href'));
+    expect(hrefs).toEqual(profile.sites.map((s) => s.url));
+  });
+
   it('renders one section per org, previewing its cards and expanding on demand', () => {
     render(<App />);
     fireEvent.keyDown(window, { key: ' ' });
