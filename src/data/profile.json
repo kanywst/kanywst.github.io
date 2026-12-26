@@ -360,25 +360,11 @@
           "url": "https://github.com/dyokto/mustbreak"
         },
         {
-          "name": "whosent",
-          "lang": "Go",
-          "stars": 0,
-          "blurb": "Who sent this agent? A TUI for delegation chains: JWT token exchange (act), Biscuit, UCAN and macaroons. Shows the human at the root, how authority narrows hop by hop, and where trust breaks.",
-          "url": "https://github.com/dyokto/whosent"
-        },
-        {
           "name": "spiffe-compliance-checker",
           "lang": "Go",
           "stars": 0,
           "blurb": "Static MUST-clause compliance checker for SPIFFE artifacts: SPIFFE-ID, X.509-SVID, JWT-SVID, trust bundle, each failure citing its spec section.",
           "url": "https://github.com/dyokto/spiffe-compliance-checker"
-        },
-        {
-          "name": "zopa",
-          "lang": "Zig",
-          "stars": 0,
-          "blurb": "Enforce Rego-style policy inside an Envoy wasm filter instead of running a 40 MB OPA next to every proxy. About 75 KB, written in Zig.",
-          "url": "https://github.com/dyokto/zopa"
         }
       ]
     },
@@ -411,9 +397,9 @@
         },
         {
           "name": "aws-notes",
-          "lang": "JavaScript",
+          "lang": "TypeScript",
           "stars": 0,
-          "blurb": "Private field notes for AWS networking, compute, and cost decisions",
+          "blurb": "AWS notes and four interactive guides: credentials, connectivity, S3 and the bill. Organized around decisions and who is responsible for what. English and Japanese.",
           "url": "https://github.com/0-draft/aws-notes"
         },
         {
@@ -431,39 +417,11 @@
           "url": "https://github.com/0-draft/engineering-comics"
         },
         {
-          "name": "claude-code-retro",
-          "lang": "JavaScript",
-          "stars": 0,
-          "blurb": "A retrospective of your Claude Code usage as a local web page — period comparison, follow-through on last month's suggestions, and a /ccretro skill that turns them into skills, hooks and CLAUDE.md",
-          "url": "https://github.com/0-draft/claude-code-retro"
-        },
-        {
           "name": "ransomware-via-vpn",
           "lang": "Astro",
           "stars": 0,
           "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
           "url": "https://github.com/0-draft/ransomware-via-vpn"
-        },
-        {
-          "name": "aws-credentials",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "AWS credentials, drawn: how they are issued (every STS endpoint, all 11 APIs, every credential path) and how requests are signed with them (SigV4, SigV4a, presigned URLs). Interactive, bilingual (EN/JA).",
-          "url": "https://github.com/0-draft/aws-credentials"
-        },
-        {
-          "name": "aws-connectivity",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "Every way from a corporate network into AWS, drawn as a road map (VPN, Direct Connect, SD-WAN, hubs, PrivateLink, hybrid DNS), plus a Direct Connect deep dive with labs. Bilingual (EN/JA).",
-          "url": "https://github.com/0-draft/aws-connectivity"
-        },
-        {
-          "name": "aws-s3",
-          "lang": "TypeScript",
-          "stars": 0,
-          "blurb": "Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).",
-          "url": "https://github.com/0-draft/aws-s3"
         },
         {
           "name": "identity-deep-dive",
@@ -1358,6 +1316,16 @@
     },
     {
       "owner": "digitorus",
+      "repo": "timestamp",
+      "number": 25,
+      "state": "open",
+      "domain": "",
+      "title": "Fix CreateRequest dropping data returned with io.EOF",
+      "url": "https://github.com/digitorus/timestamp/pull/25",
+      "date": "2026-12-26"
+    },
+    {
+      "owner": "digitorus",
       "repo": "pkcs7",
       "number": 29,
       "state": "open",
@@ -1931,7 +1899,7 @@
     "syncedAt": "2026-12-26",
     "mergedReach": {
       "repos": 41,
-      "stars": 330025
+      "stars": 330033
     }
   },
   "issues": [
