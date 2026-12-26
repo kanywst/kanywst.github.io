@@ -244,10 +244,10 @@
       "mark": "/sites/business-laws.svg"
     },
     {
-      "name": "whosaid",
-      "url": "https://kanywst.github.io/whosaid/",
+      "name": "Verified Quotes",
+      "url": "https://kanywst.github.io/verified-quotes/",
       "blurb": "Quotes worth keeping, each traced to its source.",
-      "mark": "/sites/whosaid.svg"
+      "mark": "/sites/verified-quotes.svg"
     },
     {
       "name": "codename",
