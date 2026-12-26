@@ -14,7 +14,6 @@ export const TAGLINE_BY_REPO = {
     'Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.',
   'opa-authzen-plugin': 'Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.',
   y509: 'A terminal UI for viewing and analyzing X.509 certificate chains.',
-  brtc: 'Cost calculator for offline password brute-force: time + USD per GPU profile, with a CI gatekeeper.',
   'awesome-authorization':
     'Curated authorization & access-control tools, frameworks, standards, and resources.',
   'spiffe-compliance-checker':
