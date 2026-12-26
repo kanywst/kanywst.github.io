@@ -11,7 +11,7 @@ import {
   type Movement,
 } from './fresh';
 
-const { profile: me, flagships, advisories, orgs, contributions, issues } = profile;
+const { profile: me, flagships, advisories, orgs, sites, contributions, issues } = profile;
 
 type Article = {
   title: string;
@@ -644,8 +644,9 @@ export function Detail({
   const writingHead = issueMoreAt + (hasIssueMore ? 1 : 0);
   const writingRowsStart = writingHead + 1;
   const writingMoreAt = writingRowsStart + shownWriting.length;
+  const sitesHead = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
   // each org section: head, blurb, cards, then the expander when there is more
-  const orgStart = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
+  const orgStart = sitesHead + 1 + sites.length;
   const orgViews = orgs.reduce<OrgView[]>((views, o) => {
     const expanded = orgExpanded.has(o.name);
     // discovered most-starred first (ties newest first), so the preview is the org's best-known work
@@ -886,6 +887,25 @@ export function Detail({
         </section>
       )}
 
+      <section className="sec sec--open" id="sites" aria-labelledby="sites-h">
+        <div className="sec-head reveal" style={at(sitesHead)}>
+          <h2 className="label" id="sites-h" tabIndex={-1}>
+            reference sites
+          </h2>
+          <span className="label-note">look things up, sources included</span>
+        </div>
+        <ul className="org-grid">
+          {sites.map((s, i) => (
+            <li key={s.url} className="reveal" style={at(sitesHead + 1 + i)}>
+              <a className="org-card" href={s.url} target="_blank" rel="noreferrer">
+                <span className="org-card-name">{s.name}</span>
+                <span className="org-card-desc">{s.blurb}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {orgViews.map(({ org, expanded, shown, hasMore, head }) => (
         <section
           key={org.name}
@@ -977,7 +997,7 @@ const allTracked = [
 ];
 
 // Sections a link can open straight to: kanywst.github.io/#advisories skips the landing.
-const SECTIONS = ['work', 'advisories', 'pull-requests', 'issues', 'writing', ...orgs.map((o) => o.name)];
+const SECTIONS = ['work', 'advisories', 'pull-requests', 'issues', 'writing', 'sites', ...orgs.map((o) => o.name)];
 const hashSection = () => {
   // prerendered in Node (scripts/prerender.mjs), where there is no URL to read
   if (typeof window === 'undefined') return null;
