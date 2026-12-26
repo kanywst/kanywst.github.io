@@ -9,8 +9,9 @@
   var moved = { visado: "https://dyokto.github.io", y509: "https://dyokto.github.io", omega: null };
   var first = location.pathname.split("/")[1];
   // Renamed, not moved: the rest of the path is the same under the new name.
-  if (first === "mafia-jp") {
-    location.replace(location.pathname.replace("/mafia-jp", "/paypals-of-japan") + location.search + location.hash);
+  var renamed = { "mafia-jp": "paypals-of-japan", whosaid: "verified-quotes" };
+  if (Object.prototype.hasOwnProperty.call(renamed, first)) {
+    location.replace(location.pathname.replace("/" + first, "/" + renamed[first]) + location.search + location.hash);
   }
   if (Object.prototype.hasOwnProperty.call(moved, first)) {
     location.replace(moved[first] === null
