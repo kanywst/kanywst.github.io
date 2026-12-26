@@ -283,7 +283,7 @@
           "name": "trueque",
           "lang": "Go",
           "stars": 0,
-          "blurb": "OAuth 2.0 Token Exchange (RFC 8693) server in one Go binary: verify a token from an issuer you trust, decide, issue a narrowed token with the delegation chain in act. Pre-alpha.",
+          "blurb": "OAuth 2.0 Token Exchange (RFC 8693) server in one Go binary: verify a token from an issuer you trust, decide, issue a narrowed token with the delegation chain in act.",
           "url": "https://github.com/dyokto/trueque"
         },
         {
@@ -1890,10 +1890,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-25",
+    "syncedAt": "2026-12-26",
     "mergedReach": {
       "repos": 41,
-      "stars": 329912
+      "stars": 330025
     }
   },
   "issues": [
@@ -2218,16 +2218,6 @@
       "date": "2026-09-08"
     },
     {
-      "owner": "k8gb-io",
-      "repo": "k8gb",
-      "number": 2527,
-      "state": "open",
-      "domain": "Cloud Native",
-      "title": "[BUG] Local playground serves no DNS on arm64: edge BIND image is amd64-only and segfaults under emulation",
-      "url": "https://github.com/k8gb-io/k8gb/issues/2527",
-      "date": "2026-09-08"
-    },
-    {
       "owner": "openid",
       "repo": "authzen",
       "number": 641,
@@ -2266,6 +2256,16 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "k8gb-io",
+      "repo": "k8gb",
+      "number": 2527,
+      "state": "closed",
+      "domain": "Cloud Native",
+      "title": "[BUG] Local playground serves no DNS on arm64: edge BIND image is amd64-only and segfaults under emulation",
+      "url": "https://github.com/k8gb-io/k8gb/issues/2527",
+      "date": "2026-12-26"
     },
     {
       "owner": "golang",
