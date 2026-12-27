@@ -74,7 +74,7 @@
       "name": "omega",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.18.0",
+      "version": "v0.19.1",
       "stars": 3,
       "tagline": "SPIFFE workload identity + OpenID AuthZEN 1.0 authorization in a single binary: Cedar PDP, federation, tamper-evident audit log, Kubernetes operator.",
       "url": "https://github.com/dyokto/omega"
@@ -1896,10 +1896,10 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-26",
+    "syncedAt": "2026-12-27",
     "mergedReach": {
       "repos": 41,
-      "stars": 330033
+      "stars": 330104
     }
   },
   "issues": [
@@ -2745,6 +2745,18 @@
     }
   ],
   "writing": [
+    {
+      "title": "I Looked Up Where Six Web Design Rules Come From",
+      "url": "https://dev.to/kanywst/i-looked-up-where-six-web-design-rules-come-from-19p2",
+      "date": "2026-12-25",
+      "tags": [
+        "showdev",
+        "webdev",
+        "design"
+      ],
+      "minutes": 2,
+      "description": "Miller's 7±2, the 400 ms Doherty threshold, three clicks and three more, next to what their sources say."
+    },
     {
       "title": "Where 267 Japanese Founders Worked Before",
       "url": "https://dev.to/kanywst/where-267-japanese-founders-worked-before-9e9",
