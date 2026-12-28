@@ -2068,8 +2068,10 @@
     "syncedAt": "2026-12-28",
     "mergedReach": {
       "repos": 42,
-      "stars": 330350
-    }
+      "stars": 330349
+    },
+    "advisoriesSyncedAt": "2026-12-28",
+    "writingSyncedAt": "2026-12-28"
   },
   "issues": [
     {
