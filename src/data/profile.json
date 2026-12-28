@@ -38,7 +38,7 @@
       "name": "a2acode",
       "owner": "kanywst",
       "lang": "Python",
-      "version": "v0.10.0",
+      "version": "v0.10.1",
       "stars": 15,
       "tagline": "Serve any ACP coding agent — Claude Code, Gemini CLI, Codex — over the A2A protocol, keeping tool progress, file diffs and permission prompts intact.",
       "url": "https://github.com/kanywst/a2acode"
@@ -127,6 +127,21 @@
   ],
   "advisories": [
     {
+      "owner": "goauthentik",
+      "repo": "authentik",
+      "ghsa": "GHSA-cqj8-fxxf-9pg7",
+      "cve": "CVE-2026-94612",
+      "severity": "high",
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+      },
+      "published": "2026-09-09",
+      "title": "Authentication bypass in SAML Sources via assertion confusion and replay",
+      "domain": "Identity",
+      "url": "https://github.com/goauthentik/authentik/security/advisories/GHSA-cqj8-fxxf-9pg7"
+    },
+    {
       "owner": "kubewarden",
       "repo": "policies",
       "ghsa": "GHSA-8p62-9vh2-272p",
@@ -172,6 +187,44 @@
       "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-93hm-8q29-c8cr"
     },
     {
+      "owner": "projectcontour",
+      "repo": "contour",
+      "ghsa": "GHSA-g6qh-g3pq-5cpm",
+      "severity": "high",
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:L"
+      },
+      "published": "2026-10-31",
+      "title": "Included HTTPProxy can receive requests outside its prefix by using regex",
+      "domain": "Cloud Native",
+      "url": "https://github.com/projectcontour/contour/security/advisories/GHSA-g6qh-g3pq-5cpm"
+    },
+    {
+      "owner": "theagentrouter",
+      "repo": "agent-router",
+      "ghsa": "GHSA-qcwp-vgvh-h3cm",
+      "severity": "high",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+      },
+      "published": "2026-10-07",
+      "title": "CEL evaluation errors in MCP authorization silently bypass Deny rules",
+      "domain": "AI Gateway",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-qcwp-vgvh-h3cm"
+    },
+    {
+      "owner": "theagentrouter",
+      "repo": "agent-router",
+      "ghsa": "GHSA-953h-535j-jg2v",
+      "severity": "high",
+      "published": "2026-10-07",
+      "title": "MCP session resume does not verify the embedded anti-hijacking subject",
+      "domain": "AI Gateway",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-953h-535j-jg2v"
+    },
+    {
       "owner": "ferriskey",
       "repo": "ferriskey",
       "ghsa": "GHSA-jg3w-w3jj-3fj9",
@@ -198,6 +251,68 @@
       "title": "k8saudit rules miss privileged settings on init / ephemeral containers",
       "domain": "Runtime Security",
       "url": "https://github.com/falcosecurity/plugins/security/advisories/GHSA-jhjp-4c2q-xmx4"
+    },
+    {
+      "owner": "teamhanko",
+      "repo": "hanko",
+      "ghsa": "GHSA-5q99-9mgg-pcwh",
+      "severity": "medium",
+      "published": "2026-11-19",
+      "title": "Captured IdP-initiated SAML assertion can be replayed by changing the unsigned Response ID",
+      "domain": "Identity",
+      "url": "https://github.com/teamhanko/hanko/security/advisories/GHSA-5q99-9mgg-pcwh"
+    },
+    {
+      "owner": "kgateway-dev",
+      "repo": "kgateway",
+      "ghsa": "GHSA-pq3m-fxpf-hx83",
+      "severity": "medium",
+      "cvss": {
+        "score": 5.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+      },
+      "published": "2026-12-17",
+      "title": "Delegated child TrafficPolicy can disable the parent's authentication under DeepMergePreferParent",
+      "domain": "Cloud Native",
+      "url": "https://github.com/kgateway-dev/kgateway/security/advisories/GHSA-pq3m-fxpf-hx83"
+    },
+    {
+      "owner": "bank-vaults",
+      "repo": "secrets-webhook",
+      "ghsa": "GHSA-hm59-7739-f2wf",
+      "severity": "medium",
+      "published": "2026-12-21",
+      "title": "Image registry lookup during admission is not covered by the object address checks",
+      "domain": "Cloud Native",
+      "url": "https://github.com/bank-vaults/secrets-webhook/security/advisories/GHSA-hm59-7739-f2wf"
+    },
+    {
+      "owner": "theagentrouter",
+      "repo": "agent-router",
+      "ghsa": "GHSA-q522-4f3c-h4g8",
+      "severity": "medium",
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+      },
+      "published": "2026-10-07",
+      "title": "MCP authorization installs scope and claim rules without enforcing JWT validation",
+      "domain": "AI Gateway",
+      "url": "https://github.com/theagentrouter/agent-router/security/advisories/GHSA-q522-4f3c-h4g8"
+    },
+    {
+      "owner": "bank-vaults",
+      "repo": "vault-secrets-webhook",
+      "ghsa": "GHSA-j7wx-fmwm-j5hc",
+      "severity": "medium",
+      "cvss": {
+        "score": 6.4,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:L"
+      },
+      "published": "2026-12-21",
+      "title": "SSRF through the Pod image reference in the webhook image-config fetch",
+      "domain": "Cloud Native",
+      "url": "https://github.com/bank-vaults/vault-secrets-webhook/security/advisories/GHSA-j7wx-fmwm-j5hc"
     },
     {
       "owner": "zalando",
@@ -228,6 +343,40 @@
       "title": "in_cidr caveat does not match IPv4-mapped IPv6 addresses",
       "domain": "Authorization",
       "url": "https://github.com/authzed/spicedb/security/advisories/GHSA-5784-6qcr-48fq"
+    },
+    {
+      "owner": "kcp-dev",
+      "repo": "kcp",
+      "ghsa": "GHSA-xp5w-5hxg-r7wq",
+      "severity": "low",
+      "published": "2026-11-09",
+      "title": "Missing permission check on ClusterCachedResourceEndpointSlice allows reading another workspace's replicated objects",
+      "domain": "Cloud Native",
+      "url": "https://github.com/kcp-dev/kcp/security/advisories/GHSA-xp5w-5hxg-r7wq"
+    },
+    {
+      "owner": "higress-group",
+      "repo": "higress",
+      "ghsa": "GHSA-83f7-p8g7-q5c3",
+      "severity": "low",
+      "published": "2026-11-30",
+      "title": "hmac-auth-apisix uses a non-constant-time signature comparison and logs signature material",
+      "domain": "Cloud Native",
+      "url": "https://github.com/higress-group/higress/security/advisories/GHSA-83f7-p8g7-q5c3"
+    },
+    {
+      "owner": "oras-project",
+      "repo": "oras-go",
+      "ghsa": "GHSA-mm27-wq9c-mxxr",
+      "severity": "low",
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+      },
+      "published": "2026-10-18",
+      "title": "validateRealm only classifies IP-literal realm hosts, so a localhost realm still reaches loopback",
+      "domain": "Supply Chain",
+      "url": "https://github.com/oras-project/oras-go/security/advisories/GHSA-mm27-wq9c-mxxr"
     }
   ],
   "sites": [
@@ -439,7 +588,7 @@
       "repo": "timestamp",
       "number": 25,
       "state": "merged",
-      "domain": "",
+      "domain": "PKI",
       "title": "Fix CreateRequest dropping data returned with io.EOF",
       "url": "https://github.com/digitorus/timestamp/pull/25",
       "date": "2026-12-28"
@@ -1329,7 +1478,7 @@
       "repo": "mcp-toolbox",
       "number": 4946,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "fix(server/mcp): reject a mismatched MCP-Protocol-Version header",
       "url": "https://github.com/googleapis/mcp-toolbox/pull/4946",
       "date": "2026-12-27"
@@ -1339,7 +1488,7 @@
       "repo": "pkcs7",
       "number": 29,
       "state": "open",
-      "domain": "",
+      "domain": "PKI",
       "title": "verify: read every segment of constructed content",
       "url": "https://github.com/digitorus/pkcs7/pull/29",
       "date": "2026-12-23"
@@ -1629,7 +1778,7 @@
       "repo": "mcp-registry",
       "number": 8129,
       "state": "closed",
-      "domain": "",
+      "domain": "Tooling",
       "title": "Add opa-authz MCP server",
       "url": "https://github.com/docker/mcp-registry/pull/8129",
       "date": "2026-12-27"
@@ -1919,8 +2068,10 @@
     "syncedAt": "2026-12-28",
     "mergedReach": {
       "repos": 42,
-      "stars": 330315
-    }
+      "stars": 330349
+    },
+    "advisoriesSyncedAt": "2026-12-28",
+    "writingSyncedAt": "2026-12-28"
   },
   "issues": [
     {
@@ -1928,7 +2079,7 @@
       "repo": "mcp-toolbox",
       "number": 4945,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "Older MCP-Protocol-Version header on a 2026-07-28 request skips the header checks",
       "url": "https://github.com/googleapis/mcp-toolbox/issues/4945",
       "date": "2026-12-27"
