@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { DOMAIN_BY_REPO } from './domains.mjs';
-import { recordHistory } from './history.mjs';
+import { recordHistory, seedFirstSeen } from './history.mjs';
 import { advisoryFromApi } from './sync-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -41,18 +41,31 @@ const ADVISORY_SOURCES = [
   { repo: 'authzed/spicedb', ghsa: 'GHSA-5784-6qcr-48fq' },
   { repo: 'zitadel/zitadel', ghsa: 'GHSA-93hm-8q29-c8cr',
     title: 'SSRF in organization domain HTTP verification' },
+  { repo: 'projectcontour/contour', ghsa: 'GHSA-g6qh-g3pq-5cpm' },
+  { repo: 'kcp-dev/kcp', ghsa: 'GHSA-xp5w-5hxg-r7wq' },
+  { repo: 'higress-group/higress', ghsa: 'GHSA-83f7-p8g7-q5c3' },
+  { repo: 'teamhanko/hanko', ghsa: 'GHSA-5q99-9mgg-pcwh' },
+  { repo: 'kgateway-dev/kgateway', ghsa: 'GHSA-pq3m-fxpf-hx83' },
+  { repo: 'bank-vaults/secrets-webhook', ghsa: 'GHSA-hm59-7739-f2wf' },
+  // Closed into another report of the same bug; the published one credits kanywst:
+  { repo: 'goauthentik/authentik', ghsa: 'GHSA-cqj8-fxxf-9pg7' },
+  { repo: 'theagentrouter/agent-router', ghsa: 'GHSA-qcwp-vgvh-h3cm',
+    title: 'CEL evaluation errors in MCP authorization silently bypass Deny rules' },
+  { repo: 'theagentrouter/agent-router', ghsa: 'GHSA-953h-535j-jg2v',
+    title: 'MCP session resume does not verify the embedded anti-hijacking subject' },
+  { repo: 'theagentrouter/agent-router', ghsa: 'GHSA-q522-4f3c-h4g8',
+    title: 'MCP authorization installs scope and claim rules without enforcing JWT validation' },
+  { repo: 'bank-vaults/vault-secrets-webhook', ghsa: 'GHSA-j7wx-fmwm-j5hc',
+    title: 'SSRF through the Pod image reference in the webhook image-config fetch' },
+  { repo: 'oras-project/oras-go', ghsa: 'GHSA-mm27-wq9c-mxxr',
+    title: 'validateRealm only classifies IP-literal realm hosts, so a localhost realm still reaches loopback' },
   // Filed, not yet public; auto-appear once published:
-  { repo: 'envoyproxy/ai-gateway', ghsa: 'GHSA-6f73-grvh-9gvc' },
-  { repo: 'envoyproxy/ai-gateway', ghsa: 'GHSA-9c2x-f2fx-mc4q' },
-  { repo: 'envoyproxy/ai-gateway', ghsa: 'GHSA-chmc-g5r6-q8xc' },
-  { repo: 'oras-project/oras-go', ghsa: 'GHSA-6hq5-qrvm-qhcx' },
   { repo: 'zalando/skipper', ghsa: 'GHSA-7g9f-57qp-jhgx' },
   { repo: 'zalando/skipper', ghsa: 'GHSA-v9vv-w45w-rppw' },
   { repo: 'aquasecurity/trivy', ghsa: 'GHSA-mx8c-3cph-89vq' },
   { repo: 'coder/coder', ghsa: 'GHSA-j58h-457w-w698' },
   { repo: 'notaryproject/notation-go', ghsa: 'GHSA-8879-53fh-v6x7' },
   { repo: 'notaryproject/ratify', ghsa: 'GHSA-88jq-fv55-rqr7' },
-  { repo: 'goauthentik/authentik', ghsa: 'GHSA-hm5g-jff6-5qh8' },
   { repo: 'cerbos/cerbos', ghsa: 'GHSA-rm2r-9fq8-vvj4' },
   { repo: 'netbirdio/netbird', ghsa: 'GHSA-gvrx-7qv5-hmff' },
   { repo: 'ferriskey/ferriskey', ghsa: 'GHSA-jg3w-w3jj-3fj9' },
@@ -105,6 +118,8 @@ if (!advisories.length && profile.advisories?.length) {
 }
 profile.advisories = advisories;
 writeFileSync(FILE, JSON.stringify(profile, null, 2) + '\n');
+// An advisory added here late is not news: date it by its publication, not by this run.
+seedFirstSeen(Object.fromEntries(advisories.map((a) => [a.url, a.published])));
 recordHistory(profile);
 
 const cves = advisories.filter((a) => a.cve).length;
