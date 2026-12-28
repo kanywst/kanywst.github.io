@@ -74,6 +74,17 @@ function fetchExternal(kind /* 'prs' | 'issues' */) {
 
 const profile = JSON.parse(readFileSync(FILE, 'utf8'));
 
+// Sections a guard held back this run (kept from an earlier sync). Every guard below degrades
+// to "keep the previous data" instead of aborting, so the other sections and the later
+// advisories / dev.to steps still refresh; syncedAt only advances when nothing was held.
+const kept = [];
+const hold = (name, why) => {
+  kept.push(name);
+  const msg = `${name}: ${why}; keeping the previous list`;
+  console.warn(`! ${msg}`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=sync-profile::${msg}`);
+};
+
 // --- selected work: every own repo people actually starred, ranked by stars ---
 // Stars are the whole selection rule. No manual list, no `featured` flag: a repo that
 // earns its first star joins the showcase on the next sync and one that never does
@@ -101,7 +112,7 @@ function fetchFlagships() {
       }
       all.push(...rows);
     } catch (err) {
-      console.warn(`! ${owner} repo list failed, keeping its previous entries: ${err.message}`);
+      hold(`${owner} selected work`, err.message);
       carried.push(...previous.filter((f) => f.owner === owner));
     }
   }
@@ -157,7 +168,7 @@ function fetchFlagships() {
 // Keep the previous list rather than blanking the section if gh returns nothing.
 const flagships = fetchFlagships();
 if (flagships.length) profile.flagships = flagships;
-else console.warn('! no starred repos returned; keeping the previous selected work');
+else hold('selected work', 'no starred repos returned');
 
 // --- org sections (dyokto, 0-draft): every public, non-fork, non-archived repo, most stars first ---
 // The 0-draft list used to be hand-written and went stale: two of its three cards pointed at
@@ -199,17 +210,6 @@ function fetchOrgRepos(owner, { exclude, blurbs, langs }) {
   }
   return { all, rows };
 }
-
-// Sections a guard held back this run (kept from an earlier sync). Every guard below degrades
-// to "keep the previous data" instead of aborting, so the other sections and the later
-// advisories / dev.to steps still refresh; syncedAt only advances when nothing was held.
-const kept = [];
-const hold = (name, why) => {
-  kept.push(name);
-  const msg = `${name}: ${why}; keeping the previous list`;
-  console.warn(`! ${msg}`);
-  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=sync-profile::${msg}`);
-};
 
 // owner → { all, rows } for every org whose fetch succeeded, and whether its list was written
 const orgFetched = new Map();
@@ -333,11 +333,14 @@ function fetchMergedReach() {
   if (big.length)
     note(`merged reach counts unreviewed 20k★+ repos; add code repos to REACH_REVIEWED and lists/registries to LISTING_REPOS: ${big.join(', ')}`);
   if (!resolved) throw new Error('no repo resolved');
+  // left in the data for check-attention.mjs, which fails the daily run until it is reviewed
+  if (big.length) profile.meta.unreviewedReach = big;
   return { repos: resolved, stars };
 }
 
 try {
   profile.meta ??= {};
+  delete profile.meta.unreviewedReach;
   profile.meta.mergedReach = fetchMergedReach();
 } catch (err) {
   // dropped, not kept: a figure from an older PR list would sit above the fresh one and no
