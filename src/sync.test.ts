@@ -232,6 +232,10 @@ describe('attention', () => {
     expect(attention({ ...clean, meta: { ...meta, [key]: undefined } }, day)).toHaveLength(1);
   });
 
+  it('reports an empty profile instead of throwing', () => {
+    expect(attention({}, day)).toHaveLength(4);
+  });
+
   it('flags a hidden reach figure and an unreviewed big repo', () => {
     expect(attention({ ...clean, meta: { ...meta, mergedReach: undefined, unreviewedReach: ['x/y'] } }, day)).toHaveLength(2);
   });

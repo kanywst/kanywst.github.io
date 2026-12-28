@@ -177,12 +177,12 @@ const STALE_DAYS = 3;
 /** What a sync left for a person to fix, one line each. Empty means nothing to do. */
 export function attention(profile, today) {
   const out = [];
-  const untagged = [...profile.contributions, ...profile.issues, ...profile.advisories].filter((x) => !x.domain);
+  const { contributions = [], issues = [], advisories = [], meta = {} } = profile;
+  const untagged = [...contributions, ...issues, ...advisories].filter((x) => !x.domain);
   for (const slug of new Set(untagged.map((x) => `${x.owner}/${x.repo}`)))
     out.push(`${slug} has no domain tag: add it to DOMAIN_BY_REPO in scripts/domains.mjs`);
-  for (const a of profile.advisories.filter((x) => x.severity === 'unknown'))
+  for (const a of advisories.filter((x) => x.severity === 'unknown'))
     out.push(`${a.owner}/${a.repo} ${a.ghsa} has a severity the sync does not know`);
-  const { meta } = profile;
   // One held run is a hiccup; several in a row means that part of the page is going stale.
   const parts = { 'GitHub lists': meta.syncedAt, advisories: meta.advisoriesSyncedAt, writing: meta.writingSyncedAt };
   for (const [name, date] of Object.entries(parts)) {

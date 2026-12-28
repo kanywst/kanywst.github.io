@@ -60,14 +60,8 @@ const ADVISORY_SOURCES = [
     title: 'SSRF through the Pod image reference in the webhook image-config fetch' },
   { repo: 'oras-project/oras-go', ghsa: 'GHSA-mm27-wq9c-mxxr',
     title: 'validateRealm only classifies IP-literal realm hosts, so a localhost realm still reaches loopback' },
-  // Not public yet; shown once published:
   { repo: 'zalando/skipper', ghsa: 'GHSA-7g9f-57qp-jhgx' },
   { repo: 'zalando/skipper', ghsa: 'GHSA-v9vv-w45w-rppw' },
-  { repo: 'aquasecurity/trivy', ghsa: 'GHSA-mx8c-3cph-89vq' },
-  { repo: 'coder/coder', ghsa: 'GHSA-j58h-457w-w698' },
-  { repo: 'notaryproject/notation-go', ghsa: 'GHSA-8879-53fh-v6x7' },
-  { repo: 'notaryproject/ratify', ghsa: 'GHSA-88jq-fv55-rqr7' },
-  { repo: 'netbirdio/netbird', ghsa: 'GHSA-gvrx-7qv5-hmff' },
   { repo: 'ferriskey/ferriskey', ghsa: 'GHSA-jg3w-w3jj-3fj9' },
 ];
 
@@ -81,6 +75,7 @@ const known = new Set([
   ...Object.keys(DOMAIN_BY_REPO),
 ]);
 const watched = new Set(repoSlugs(process.env.ADVISORY_WATCH).filter((r) => !known.has(r)));
+const hasRows = new Set(previous.map((a) => `${a.owner}/${a.repo}`));
 const missing = new Set();
 
 /** A repo's published advisories, or null when the request failed twice. */
@@ -91,10 +86,11 @@ async function listPublished(repo) {
       const { stdout } = await run('gh', args, { timeout: GH_TIMEOUT_MS, maxBuffer: 50 * 1024 * 1024 });
       return JSON.parse(stdout).flat();
     } catch (err) {
-      // deleted, private or renamed away: nothing public to show
+      // deleted, private or renamed away. A repo with rows on the site keeps them, with a
+      // warning below, rather than losing them silently
       if (/HTTP 404/.test(String(err.stderr))) {
         missing.add(repo);
-        return [];
+        return hasRows.has(repo) ? null : [];
       }
       if (attempt === 2) return null;
     }
@@ -116,8 +112,12 @@ const warn = (msg) => {
   console.warn(`! ${msg}`);
   if (process.env.GITHUB_ACTIONS) console.log(`::warning title=sync-advisories::${msg}`);
 };
-const failed = scans.filter((s) => !s.found).length;
-if (failed) warn(`${failed} repo scan(s) failed; kept the rows those repos had`);
+const failed = scans.filter((s) => !s.found || missing.has(s.repo));
+if (failed.length) {
+  // only known repos are named; a watched one may be private
+  const names = failed.map((s) => s.repo).filter((r) => known.has(r)).slice(0, 5);
+  warn(`${failed.length} repo scan(s) failed; kept the rows those repos had${names.length ? ` (${names.join(', ')}…)` : ''}`);
+}
 const missingWatched = [...missing].filter((r) => watched.has(r)).length;
 if (missingWatched) warn(`${missingWatched} repo(s) in ADVISORY_WATCH not found, check the spelling`);
 
@@ -128,7 +128,7 @@ if (previous.length && advisories.length < previous.length / 2) {
   warn(`advisories fell from ${previous.length} to ${advisories.length}; keeping the previous list`);
 } else {
   profile.advisories = advisories;
-  if (failed <= total * 0.1) (profile.meta ??= {}).advisoriesSyncedAt = new Date().toISOString().slice(0, 10);
+  if (failed.length <= total * 0.1) (profile.meta ??= {}).advisoriesSyncedAt = new Date().toISOString().slice(0, 10);
 }
 writeFileSync(FILE, JSON.stringify(profile, null, 2) + '\n');
 // an advisory first noticed late is not news: date it by its publication, not by this run
