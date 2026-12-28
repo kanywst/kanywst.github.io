@@ -32,7 +32,7 @@ npm run e2e                        # Playwright + axe against the production bui
   - *Curated*: `sites`, the *reference sites* section (knowledge sites that stand on their own, linked by Pages URL, not repo; `mark` is a copy of the site's own logo in `public/sites/`). Add one by hand; the syncs leave it alone.
   - *Live* (regenerated, do NOT hand-edit): `flagships` (the whole array — see below),
     `contributions` (external PRs, all states merged/open/closed), `issues`, `advisories`,
-    `meta.syncedAt`.
+    `meta.syncedAt` / `advisoriesSyncedAt` / `writingSyncedAt` (moved only by a good sync; `check-attention.mjs` reads them).
 - **`flagships`** — the *selected work* section, and it is **discovered, not hand-picked**:
   `sync-profile.mjs` takes every public, non-fork, non-archived repo owned by `kanywst` or the
   `dyokto` org with **at least one star** and ranks them by star count. So the section maintains itself — a repo that earns

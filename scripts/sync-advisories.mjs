@@ -93,6 +93,7 @@ async function listPublished(repo) {
         return hasRows.has(repo) ? null : [];
       }
       if (attempt === 2) return null;
+      await new Promise((done) => setTimeout(done, 3_000)); // most failures here are throttling
     }
   }
 }

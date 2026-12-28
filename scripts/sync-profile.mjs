@@ -313,12 +313,12 @@ function fetchMergedReach() {
     chunk.forEach((slug, j) => {
       const r = data?.[`r${j}`];
       if (!r) return unresolved.push(slug);
+      // the listing exclusions are a hand-kept set: a big repo nobody has checked against them
+      // (not in REACH_REVIEWED) stays out of the figure and gets named, so a new list or
+      // registry can't inflate it
+      if (r.stargazerCount >= 20_000 && !REACH_REVIEWED.has(slug)) return big.push(slug);
       resolved++;
       stars += r.stargazerCount;
-      // the listing exclusions are a hand-kept set: a big repo nobody has checked against them
-      // (not in REACH_REVIEWED) gets named, so a new list or registry is noticed before it
-      // inflates the figure
-      if (r.stargazerCount >= 20_000 && !REACH_REVIEWED.has(slug)) big.push(slug);
     });
   }
   const note = (msg) => {
@@ -331,7 +331,7 @@ function fetchMergedReach() {
     throw new Error(`${unresolved.length}/${slugs.length} repos unresolved`);
   if (unresolved.length) note(`merged reach: no star count for ${unresolved.join(', ')} (left out)`);
   if (big.length)
-    note(`merged reach counts unreviewed 20k★+ repos; add code repos to REACH_REVIEWED and lists/registries to LISTING_REPOS: ${big.join(', ')}`);
+    note(`merged reach leaves out unreviewed 20k★+ repos; add code repos to REACH_REVIEWED and lists/registries to LISTING_REPOS: ${big.join(', ')}`);
   if (!resolved) throw new Error('no repo resolved');
   // left in the data for check-attention.mjs, which fails the daily run until it is reviewed
   if (big.length) profile.meta.unreviewedReach = big;
