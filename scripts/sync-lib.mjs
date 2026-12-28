@@ -124,3 +124,73 @@ export function advisoryFromApi(data, { repo, ghsa, title, cve }, domains) {
     url,
   };
 }
+
+/** Whether a repository advisory credits `login` (a pending or declined credit doesn't count). */
+export function creditedTo(data, login) {
+  return (data.credits_detailed ?? []).some(
+    (c) => c?.user?.login === login && (c.state ?? 'accepted') === 'accepted',
+  );
+}
+
+/** Every `owner/repo` or github.com link in a list, whatever separates them, as unique slugs. */
+export function repoSlugs(text) {
+  const re = /(?:(?:https?:\/\/)?(?:www\.)?github\.com[/:])?([\w-]+)\/([\w.-]+)(?:\/[^\s,;|"']*)?/g;
+  return [...new Set([...(text ?? '').matchAll(re)].map((m) => `${m[1]}/${m[2].replace(/\.git$/, '')}`))];
+}
+
+const SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 };
+
+/**
+ * One scan of the repos → advisories[] rows. `scans` is [{ repo, found }], `found` being that
+ * repo's published advisories, or null when the request failed: a failed repo keeps the rows it
+ * had. An advisory counts when `sources` lists it or it credits `login`.
+ */
+export function mergeAdvisories({ scans, sources, previous, login, domains }) {
+  const source = new Map(sources.map((s, i) => [s.ghsa, { ...s, order: i }]));
+  const rows = new Map();
+  const failed = new Set(scans.filter((s) => !s.found).map((s) => s.repo));
+  for (const a of previous) if (failed.has(`${a.owner}/${a.repo}`)) rows.set(a.ghsa, a);
+  const fresh = new Map();
+  for (const { repo, found } of scans) {
+    for (const data of found ?? []) {
+      const src = source.get(data.ghsa_id);
+      if (!src && !creditedTo(data, login)) continue;
+      const row = advisoryFromApi(data, { ...src, repo, ghsa: data.ghsa_id }, domains);
+      // a renamed repo is scanned under both names; whichever name carries the tag wins
+      if (row && !fresh.get(row.ghsa)?.domain) fresh.set(row.ghsa, row);
+    }
+  }
+  for (const [ghsa, row] of fresh) rows.set(ghsa, row);
+  const order = (a) => source.get(a.ghsa)?.order ?? Infinity;
+  // CVE-bearing first (the headline), then severity, then the order of the source list; the id
+  // breaks what is left, so parallel requests can't reshuffle rows from one sync to the next
+  return [...rows.values()].sort(
+    (a, b) =>
+      (a.cve ? 0 : 1) - (b.cve ? 0 : 1) ||
+      (SEVERITY_RANK[a.severity] ?? 9) - (SEVERITY_RANK[b.severity] ?? 9) ||
+      (order(a) === order(b) ? a.ghsa.localeCompare(b.ghsa) : order(a) - order(b)),
+  );
+}
+
+const STALE_DAYS = 3;
+
+/** What a sync left for a person to fix, one line each. Empty means nothing to do. */
+export function attention(profile, today) {
+  const out = [];
+  const { contributions = [], issues = [], advisories = [], meta = {} } = profile;
+  const untagged = [...contributions, ...issues, ...advisories].filter((x) => !x.domain);
+  for (const slug of new Set(untagged.map((x) => `${x.owner}/${x.repo}`)))
+    out.push(`${slug} has no domain tag: add it to DOMAIN_BY_REPO in scripts/domains.mjs`);
+  for (const a of advisories.filter((x) => x.severity === 'unknown'))
+    out.push(`${a.owner}/${a.repo} ${a.ghsa} has a severity the sync does not know`);
+  // One held run is a hiccup; several in a row means that part of the page is going stale.
+  const parts = { 'GitHub lists': meta.syncedAt, advisories: meta.advisoriesSyncedAt, writing: meta.writingSyncedAt };
+  for (const [name, date] of Object.entries(parts)) {
+    const age = (Date.parse(today) - Date.parse(date)) / 86_400_000;
+    if (!(age <= STALE_DAYS)) out.push(`${name} last synced ${date ?? 'never'}: every run since kept the old data, see its log`);
+  }
+  if (!meta.mergedReach) out.push('the merged-reach lookup failed, so its line is hidden');
+  for (const slug of meta.unreviewedReach ?? [])
+    out.push(`${slug} has 20k+ stars and is not reviewed: add it to REACH_REVIEWED or LISTING_REPOS in scripts/domains.mjs`);
+  return out;
+}

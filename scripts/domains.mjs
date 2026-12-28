@@ -48,6 +48,10 @@ export const DOMAIN_BY_REPO = {
   'netbirdio/netbird': 'Cloud Native',
   'envoyproxy/gateway': 'Cloud Native',
   'kgateway-dev/kgateway': 'Cloud Native',
+  'projectcontour/contour': 'Cloud Native',
+  'kcp-dev/kcp': 'Cloud Native',
+  'bank-vaults/secrets-webhook': 'Cloud Native',
+  'bank-vaults/vault-secrets-webhook': 'Cloud Native',
   'Kong/kong': 'Cloud Native',
   'loft-sh/vcluster': 'Cloud Native',
   'k8gb-io/k8gb': 'Cloud Native',
@@ -60,6 +64,7 @@ export const DOMAIN_BY_REPO = {
   'supabase/auth': 'Identity',
   'ferriskey/ferriskey': 'Identity',
   'glauth/glauth': 'Identity',
+  'teamhanko/hanko': 'Identity',
   'lldap/lldap': 'Identity',
   'Infisical/infisical': 'Identity',
   'vouch/vouch-proxy': 'OIDC',
@@ -69,12 +74,15 @@ export const DOMAIN_BY_REPO = {
   'lestrrat-go/jwx': 'OIDC',
   // AI infra
   'envoyproxy/ai-gateway': 'AI Gateway',
+  'theagentrouter/agent-router': 'AI Gateway',
   // PKI
   'smallstep/certificates': 'PKI',
   'smallstep/cli': 'PKI',
   'cert-manager/cert-manager': 'PKI',
   'enix/x509-certificate-exporter': 'PKI',
   'golang/go': 'PKI',
+  'digitorus/pkcs7': 'PKI',
+  'digitorus/timestamp': 'PKI',
   // service mesh
   'istio/istio': 'Service Mesh',
   'cilium/cilium': 'Service Mesh',
@@ -141,6 +149,8 @@ export const DOMAIN_BY_REPO = {
   'PrefectHQ/fastmcp': 'OIDC',
   'strideynet/wit-wpt-go': 'Workload Identity',
   'tenuo-ai/tenuo': 'Authorization',
+  'googleapis/mcp-toolbox': 'Tooling',
+  'docker/mcp-registry': 'Tooling',
 };
 
 // Lists and registries are left out of the figure: an entry in awesome-go or a winget
@@ -156,6 +166,7 @@ export const LISTING_REPOS = new Set([
   // package tap and invitation ledger: a merged PR there is an entry, not code
   'chenrui333/homebrew-tap',
   'NixOS/rfc39-record',
+  'docker/mcp-registry',
 ]);
 
 // Large (20k★+) repos already checked to be code, not a list or registry, so the merged-reach

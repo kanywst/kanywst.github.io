@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs sync helpers, no type declarations
-import { advisoryFromApi, normalizeVersion, orgRows, upstreamRows, writingRows } from '../scripts/sync-lib.mjs';
+import { advisoryFromApi, attention, creditedTo, mergeAdvisories, normalizeVersion, repoSlugs, orgRows, upstreamRows, writingRows } from '../scripts/sync-lib.mjs';
 
 describe('normalizeVersion', () => {
   it.each([
@@ -148,5 +148,95 @@ describe('advisoryFromApi', () => {
     const pinned = advisoryFromApi({ ...base, cve_id: null }, { ...src, cve: 'CVE-DOWN' }, {});
     expect(pinned.cve).toBe('CVE-DOWN');
     expect(pinned).not.toHaveProperty('cvss');
+  });
+});
+
+describe('advisory discovery', () => {
+  it('counts only an accepted credit for that login', () => {
+    const credit = (login: string, state?: string) => ({ credits_detailed: [{ user: { login }, state }] });
+    expect(creditedTo(credit('kanywst', 'accepted'), 'kanywst')).toBe(true);
+    expect(creditedTo(credit('kanywst', 'pending'), 'kanywst')).toBe(false);
+    expect(creditedTo(credit('other', 'accepted'), 'kanywst')).toBe(false);
+    expect(creditedTo({}, 'kanywst')).toBe(false);
+    expect(creditedTo({ credits_detailed: [{ user: null }] }, 'kanywst')).toBe(false);
+  });
+
+  it('reads repos from slugs and links, whatever separates them, once each', () => {
+    for (const text of [
+      'a/b c/d.e', 'a/b,c/d.e', 'a/b;c/d.e', 'a/b|c/d.e', 'a/b\nc/d.e\na/b', '["a/b","c/d.e"]',
+      'https://github.com/a/b/security/advisories/GHSA-1 github.com/c/d.e', 'http://github.com/a/b?tab=x https://github.com/c/d.e.git',
+    ])
+      expect(repoSlugs(text), text).toEqual(['a/b', 'c/d.e']);
+    expect(repoSlugs(undefined)).toEqual([]);
+  });
+});
+
+describe('mergeAdvisories', () => {
+  const api = (id: string, repo: string, over = {}) => ({
+    state: 'published', ghsa_id: id, severity: 'low', summary: id, published_at: '2026-01-02T00:00:00Z', cve_id: null,
+    html_url: `https://github.com/${repo}/security/advisories/${id}`,
+    credits_detailed: [{ user: { login: 'kanywst' }, state: 'accepted' }], ...over,
+  });
+  const merge = (over = {}) =>
+    mergeAdvisories({ scans: [], sources: [], previous: [], login: 'kanywst', domains: {}, ...over });
+  const ids = (rows: { ghsa: string }[]) => rows.map((r) => r.ghsa);
+
+  it('shows a credited advisory nobody listed, and ignores one credited to someone else', () => {
+    const found = [api('G1', 'a/b'), api('G2', 'a/b', { credits_detailed: [] })];
+    expect(ids(merge({ scans: [{ repo: 'a/b', found }] }))).toEqual(['G1']);
+  });
+
+  it('applies a listed override, wherever the advisory was found', () => {
+    const sources = [{ repo: 'wrong/name', ghsa: 'G1', title: 'short', cve: 'CVE-1' }];
+    const scans = [{ repo: 'wrong/name', found: [] }, { repo: 'a/b', found: [api('G1', 'a/b', { credits_detailed: [] })] }];
+    expect(merge({ scans, sources })).toMatchObject([{ owner: 'a', repo: 'b', title: 'short', cve: 'CVE-1' }]);
+  });
+
+  it('keeps the rows of a repo whose scan failed, and drops one that answered without it', () => {
+    const previous = [{ owner: 'a', repo: 'b', ghsa: 'G1', severity: 'low' }, { owner: 'c', repo: 'd', ghsa: 'G2', severity: 'low' }];
+    expect(ids(merge({ previous, scans: [{ repo: 'a/b', found: null }, { repo: 'c/d', found: [] }] }))).toEqual(['G1']);
+  });
+
+  it('gives a renamed repo one tagged row, in whatever order the two names answer', () => {
+    const scans = ['old/x', 'new/x'].map((repo) => ({ repo, found: [api('G1', 'new/x')] }));
+    for (const s of [scans, [...scans].reverse()])
+      expect(merge({ scans: s, domains: { 'old/x': 'PKI' } })).toMatchObject([{ owner: 'new', domain: 'PKI' }]);
+  });
+
+  it('sorts by CVE, severity, source order, then id', () => {
+    const found = [api('G9', 'a/b'), api('G1', 'a/b'), api('G5', 'a/b'), api('G2', 'a/b', { severity: 'high' }), api('G3', 'a/b', { cve_id: 'CVE-1' })];
+    expect(ids(merge({ scans: [{ repo: 'a/b', found }], sources: [{ repo: 'a/b', ghsa: 'G5' }] }))).toEqual(['G3', 'G2', 'G5', 'G1', 'G9']);
+  });
+});
+
+describe('attention', () => {
+  const row = { owner: 'o', repo: 'r', domain: 'PKI' };
+  const day = '2026-12-25';
+  const meta = { syncedAt: day, advisoriesSyncedAt: day, writingSyncedAt: day, mergedReach: { repos: 1, stars: 1 } };
+  const clean = { contributions: [row], issues: [], advisories: [{ ...row, severity: 'low' }], meta };
+
+  it('is quiet on clean data, up to three days old', () => {
+    expect(attention(clean, '2026-12-28')).toEqual([]);
+  });
+
+  it('names each untagged repo once, and an unknown severity', () => {
+    const bad = { ...clean, contributions: [{ ...row, domain: '' }, { ...row, domain: '' }], advisories: [{ ...row, ghsa: 'G1', severity: 'unknown' }] };
+    const out = attention(bad, day);
+    expect(out).toHaveLength(2);
+    expect(out[0]).toContain('o/r has no domain tag');
+    expect(out[1]).toContain('G1');
+  });
+
+  it.each(['syncedAt', 'advisoriesSyncedAt', 'writingSyncedAt'])('flags %s when old or missing', (key) => {
+    expect(attention({ ...clean, meta: { ...meta, [key]: '2026-12-21' } }, day)).toHaveLength(1);
+    expect(attention({ ...clean, meta: { ...meta, [key]: undefined } }, day)).toHaveLength(1);
+  });
+
+  it('reports an empty profile instead of throwing', () => {
+    expect(attention({}, day)).toHaveLength(4);
+  });
+
+  it('flags a hidden reach figure and an unreviewed big repo', () => {
+    expect(attention({ ...clean, meta: { ...meta, mergedReach: undefined, unreviewedReach: ['x/y'] } }, day)).toHaveLength(2);
   });
 });

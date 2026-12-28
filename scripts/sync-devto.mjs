@@ -60,6 +60,7 @@ if (!process.env.FORCE_WRITING && prev >= 10 && (!rows.length || rows.length < p
 if (!rows.length && !prev) process.exit(0);
 
 profile.writing = rows;
+(profile.meta ??= {}).writingSyncedAt = new Date().toISOString().slice(0, 10);
 writeFileSync(FILE, JSON.stringify(profile, null, 2) + '\n');
 // an article is "new" from the day it was published, not the day this script first ran
 seedFirstSeen(Object.fromEntries(rows.map((r) => [r.url, r.date])));
