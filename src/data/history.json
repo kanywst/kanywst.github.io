@@ -286,6 +286,8 @@
     "https://github.com/golang/vulndb/issues/7125": "2026-12-10",
     "https://github.com/golangci/golangci-lint/pull/6440": "2026-06-20",
     "https://github.com/google-gemini/gemini-cli/pull/20964": "2026-06-20",
+    "https://github.com/googleapis/mcp-toolbox/issues/4945": "2026-12-28",
+    "https://github.com/googleapis/mcp-toolbox/pull/4946": "2026-12-28",
     "https://github.com/guacsec/guac/issues/3075": "2026-06-20",
     "https://github.com/guacsec/guac/pull/3076": "2026-06-20",
     "https://github.com/guardrailsio/awesome-golang-security/pull/28": "2026-09-09",

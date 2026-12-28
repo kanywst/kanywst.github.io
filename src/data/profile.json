@@ -435,6 +435,16 @@
   ],
   "contributions": [
     {
+      "owner": "digitorus",
+      "repo": "timestamp",
+      "number": 25,
+      "state": "merged",
+      "domain": "",
+      "title": "Fix CreateRequest dropping data returned with io.EOF",
+      "url": "https://github.com/digitorus/timestamp/pull/25",
+      "date": "2026-12-28"
+    },
+    {
       "owner": "attenu-io",
       "repo": "attenu-guard",
       "number": 49,
@@ -1315,14 +1325,14 @@
       "date": "2020-05-26"
     },
     {
-      "owner": "digitorus",
-      "repo": "timestamp",
-      "number": 25,
+      "owner": "googleapis",
+      "repo": "mcp-toolbox",
+      "number": 4946,
       "state": "open",
       "domain": "",
-      "title": "Fix CreateRequest dropping data returned with io.EOF",
-      "url": "https://github.com/digitorus/timestamp/pull/25",
-      "date": "2026-12-26"
+      "title": "fix(server/mcp): reject a mismatched MCP-Protocol-Version header",
+      "url": "https://github.com/googleapis/mcp-toolbox/pull/4946",
+      "date": "2026-12-27"
     },
     {
       "owner": "digitorus",
@@ -1393,16 +1403,6 @@
       "title": "docs: add a2acode to the A2A integrations list",
       "url": "https://github.com/a2aproject/A2A/pull/2516",
       "date": "2026-11-23"
-    },
-    {
-      "owner": "luikyv",
-      "repo": "go-oidc",
-      "number": 139,
-      "state": "open",
-      "domain": "OIDC",
-      "title": "fix(federation): don't panic on object values in metadata policy operators",
-      "url": "https://github.com/luikyv/go-oidc/pull/139",
-      "date": "2026-11-19"
     },
     {
       "owner": "KevinColemanInc",
@@ -1613,6 +1613,26 @@
       "title": "Add missing READMEs for authzen, data_filter_azure, and wasm",
       "url": "https://github.com/open-policy-agent/contrib/pull/296",
       "date": "2026-03-29"
+    },
+    {
+      "owner": "luikyv",
+      "repo": "go-oidc",
+      "number": 139,
+      "state": "closed",
+      "domain": "OIDC",
+      "title": "fix(federation): don't panic on object values in metadata policy operators",
+      "url": "https://github.com/luikyv/go-oidc/pull/139",
+      "date": "2026-12-28"
+    },
+    {
+      "owner": "docker",
+      "repo": "mcp-registry",
+      "number": 8129,
+      "state": "closed",
+      "domain": "",
+      "title": "Add opa-authz MCP server",
+      "url": "https://github.com/docker/mcp-registry/pull/8129",
+      "date": "2026-12-27"
     },
     {
       "owner": "openid",
@@ -1896,13 +1916,23 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-27",
+    "syncedAt": "2026-12-28",
     "mergedReach": {
-      "repos": 41,
-      "stars": 330104
+      "repos": 42,
+      "stars": 330315
     }
   },
   "issues": [
+    {
+      "owner": "googleapis",
+      "repo": "mcp-toolbox",
+      "number": 4945,
+      "state": "open",
+      "domain": "",
+      "title": "Older MCP-Protocol-Version header on a 2026-07-28 request skips the header checks",
+      "url": "https://github.com/googleapis/mcp-toolbox/issues/4945",
+      "date": "2026-12-27"
+    },
     {
       "owner": "modelcontextprotocol",
       "repo": "conformance",
