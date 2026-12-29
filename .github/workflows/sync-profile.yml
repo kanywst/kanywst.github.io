@@ -64,7 +64,11 @@ jobs:
           node scripts/sync-profile.mjs
           node scripts/sync-advisories.mjs
           node scripts/sync-devto.mjs
-          if git diff --quiet -- src/data/profile.json src/data/history.json public/omega/index.yaml; then
+          node scripts/sync-sites.mjs
+          node scripts/sync-logos.mjs
+          # staged, because a new logo is an untracked file that a plain diff doesn't see
+          git add -A -- src/data public/logos public/omega/index.yaml
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -110,7 +114,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # a forced redraw of unchanged data produces an identical PNG, so there is
           # genuinely nothing to commit and that is a success, not a failure
-          if git diff --quiet; then
+          if git diff --quiet HEAD; then
             echo 'nothing to commit'
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
