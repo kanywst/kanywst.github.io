@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import profile from './data/profile.json';
+import logos from './data/logos.json';
 import {
   WINDOW_DAYS,
   daysAgo,
@@ -11,7 +12,7 @@ import {
   type Movement,
 } from './fresh';
 
-const { profile: me, flagships, advisories, orgs, sites, contributions, issues } = profile;
+const { profile: me, flagships, advisories, orgs, contributions, issues } = profile;
 
 type Article = {
   title: string;
@@ -25,6 +26,14 @@ type Article = {
 // section simply doesn't render without it
 const writing: Article[] = (profile as { writing?: Article[] }).writing ?? [];
 
+type Site = { name: string; url: string; blurb: string; kind: string; mark?: string };
+const sites: Site[] = profile.sites;
+// grouped in the order the kinds first appear in the file
+const siteGroups = [...new Set(sites.map((s) => s.kind))].map((kind) => ({
+  kind,
+  items: sites.filter((s) => s.kind === kind),
+}));
+
 // The sync script already writes them in star order; sorting here too keeps the ranking
 // a property of the UI rather than a trust in the file.
 const ranked = [...flagships].sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
@@ -33,7 +42,7 @@ const PR_STATES = ['merged', 'open', 'closed'] as const;
 
 // The upstream lists run to dozens of rows. Show a slice and let the reader ask for the
 // rest, so the sections below stay reachable without a long scroll.
-const PREVIEW_ROWS = 6;
+const PREVIEW_ROWS = 4;
 
 // The top 3 by stars get the podium treatment; the rest stay compact rows.
 const PODIUM = 3;
@@ -62,6 +71,38 @@ const LANG_COLOR: Record<string, string> = {
 // on user logins and hands an org (spiffe, kubernetes, …) the default identicon. The .png URL
 // costs a 302, which the preconnect in index.html keeps cheap.
 const avatar = (login: string) => `https://github.com/${login}.png?size=160`;
+
+// owner/repo → its own logo, kept in public/logos by scripts/sync-logos.mjs. A repo without
+// one shows its owner's avatar.
+const repoLogo = (url: string) => (logos as Record<string, string>)[new URL(url).pathname.slice(1)];
+const ownerOf = (url: string) => new URL(url).pathname.split('/')[1];
+
+// The fixed-size slot at the left of every org and repo entry. The box is drawn by CSS before
+// any image arrives, so nothing shifts, and the initial underneath is what is left when an
+// image fails. Decorative: the name is always the text beside it.
+export function Logo({ src, owner, name }: { src?: string; owner: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <span className="logo" aria-hidden="true">
+      <span className="logo-initial">{name.charAt(0)}</span>
+      {!failed && (
+        <img
+          className={src && !src.endsWith('#light') ? 'logo-own' : undefined}
+          src={src ?? avatar(owner)}
+          alt=""
+          width={32}
+          height={32}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      )}
+    </span>
+  );
+}
+
+function RepoLogo({ url, name }: { url: string; name: string }) {
+  return <Logo src={repoLogo(url)} owner={ownerOf(url)} name={name} />;
+}
 
 function LangDot({ lang }: { lang: string }) {
   if (!lang) return null;
@@ -249,6 +290,7 @@ function PodiumCard({
           </span>
           <RankMove m={move} />
         </span>
+        <RepoLogo url={repo.url} name={repo.name} />
         <span className="pod-body">
           <span className="pod-title">
             <span className="pod-name">{repo.name}</span>
@@ -313,28 +355,27 @@ const month = (date?: string) => date?.slice(0, 7);
 
 function ContribRows({ items, base, now }: { items: Contribution[]; base: number; now: string }) {
   return (
-    <ul className="rows">
+    <ul className="rows rows--2">
       {items.map((c, i) => (
         <li key={c.url} className="reveal" style={{ ['--i']: base + i } as CSSProperties}>
           <a className={`row entry${isNew(c.url, now) ? ' is-new' : ''}`} href={c.url} target="_blank" rel="noreferrer">
-            <Marker kind={c.state} label={c.state} />
+            <Logo owner={c.owner} name={c.owner} />
             <span className="row-body">
-              <span className="row-head">
-                <span className="row-name mono" title={`${c.owner}/${c.repo}#${c.number}`}>
-                  {c.owner}/<b>{c.repo}</b>
-                  <span className="num">#{c.number}</span>
-                  <NewTag url={c.url} now={now} />
-                </span>
-                <span className="row-meta-inline">
-                  {c.domain && <span className="m-domain">{c.domain}</span>}
-                  {c.date && (
-                    <time className="m-date" dateTime={c.date} title={c.date}>
-                      {month(c.date)}
-                    </time>
-                  )}
-                </span>
+              <span className="row-name mono" title={`${c.owner}/${c.repo}#${c.number}`}>
+                {c.owner}/<b>{c.repo}</b>
+                <span className="num">#{c.number}</span>
+                <NewTag url={c.url} now={now} />
               </span>
               <span className="row-desc">{c.title}</span>
+              <span className="row-meta-inline">
+                <Marker kind={c.state} label={c.state} />
+                {c.domain && <span className="m-domain">{c.domain}</span>}
+                {c.date && (
+                  <time className="m-date" dateTime={c.date} title={c.date}>
+                    {month(c.date)}
+                  </time>
+                )}
+              </span>
             </span>
           </a>
         </li>
@@ -358,44 +399,39 @@ type Advisory = {
 
 function AdvisoryRows({ items, base, now }: { items: Advisory[]; base: number; now: string }) {
   return (
-    <ul className="rows">
+    <ul className="rows rows--2">
       {items.map((a, i) => (
         <li key={a.url} className="reveal" style={{ ['--i']: base + i } as CSSProperties}>
           <a className={`row entry${isNew(a.url, now) ? ' is-new' : ''}`} href={a.url} target="_blank" rel="noreferrer">
-            <Marker kind={`sev-${a.severity}`} label={a.severity}>
-              {a.cvss && (
-                <span className="cvss" title={a.cvss.vector}>
-                  <span className="sr-only"> CVSS </span>
-                  {a.cvss.score.toFixed(1)}
-                  {/* GitHub picks the version behind `severity` itself, so the score names
-                      its own (v4.0 / v3.1) rather than passing as the same measurement */}
-                  {cvssVersion(a.cvss.vector) && (
-                    <span className="cvss-v">v{cvssVersion(a.cvss.vector)}</span>
-                  )}
-                </span>
-              )}
-            </Marker>
+            <Logo owner={a.owner} name={a.owner} />
             <span className="row-body">
-              <span className="row-head">
-                <span className="row-name mono">
-                  {a.owner}/<b>{a.repo}</b>
-                  <NewTag url={a.url} now={now} />
-                </span>
-                <span className="row-meta-inline">
-                  {a.cve ? (
-                    <span className="cve">{a.cve}</span>
-                  ) : (
-                    <span className="ghsa">{a.ghsa}</span>
-                  )}
-                  <span className="m-domain">{a.domain}</span>
-                  {a.published && (
-                    <time className="m-date" dateTime={a.published} title={`published ${a.published}`}>
-                      {month(a.published)}
-                    </time>
-                  )}
-                </span>
+              <span className="row-name mono">
+                {a.owner}/<b>{a.repo}</b>
+                <NewTag url={a.url} now={now} />
               </span>
               <span className="row-desc">{a.title}</span>
+              <span className="row-meta-inline">
+                <Marker kind={`sev-${a.severity}`} label={a.severity}>
+                  {a.cvss && (
+                    <span className="cvss" title={a.cvss.vector}>
+                      <span className="sr-only"> CVSS </span>
+                      {a.cvss.score.toFixed(1)}
+                      {/* GitHub picks the version behind `severity` itself, so the score names
+                          its own (v4.0 / v3.1) rather than passing as the same measurement */}
+                      {cvssVersion(a.cvss.vector) && (
+                        <span className="cvss-v">v{cvssVersion(a.cvss.vector)}</span>
+                      )}
+                    </span>
+                  )}
+                </Marker>
+                {a.cve ? <span className="cve">{a.cve}</span> : <span className="ghsa">{a.ghsa}</span>}
+                <span className="m-domain">{a.domain}</span>
+                {a.published && (
+                  <time className="m-date" dateTime={a.published} title={`published ${a.published}`}>
+                    {month(a.published)}
+                  </time>
+                )}
+              </span>
             </span>
           </a>
         </li>
@@ -478,9 +514,9 @@ export function ContribCloud({
   // range on the top three. Square-rooting the ratio lifts the tail off the floor so the
   // middle of the distribution is actually legible as a middle.
   const size = (count: number) => {
-    if (max === min) return 46;
+    if (max === min) return 40;
     const ratio = Math.sqrt((count - min) / (max - min));
-    return Math.round(34 + ratio * 46);
+    return Math.round(32 + ratio * 34);
   };
 
   return (
@@ -590,6 +626,7 @@ export function Detail({
   const [active, setActive] = useState<Set<string>>(
     () => new Set(full ? PR_STATES : ['merged', 'open']),
   );
+  const [advExpanded, setAdvExpanded] = useState(full);
   const [prsExpanded, setPrsExpanded] = useState(full);
   const [issuesExpanded, setIssuesExpanded] = useState(full);
   const toggleState = (s: string) =>
@@ -601,6 +638,7 @@ export function Detail({
     });
   const [newPrsOnly, setNewPrsOnly] = useState(false);
   const [newIssuesOnly, setNewIssuesOnly] = useState(false);
+  const [newAdvOnly, setNewAdvOnly] = useState(false);
   const [orgExpanded, setOrgExpanded] = useState<Set<string>>(
     () => new Set(full ? orgs.map((o) => o.name) : []),
   );
@@ -619,6 +657,10 @@ export function Detail({
   const shownPrs = prsExpanded || newPrsOnly ? visiblePrs : visiblePrs.slice(0, PREVIEW_ROWS);
   const shownIssues =
     issuesExpanded || newIssuesOnly ? visibleIssues : visibleIssues.slice(0, PREVIEW_ROWS);
+  const visibleAdvisories = newAdvOnly ? advisories.filter((a) => isNew(a.url, now)) : advisories;
+  const shownAdvisories =
+    advExpanded || newAdvOnly ? visibleAdvisories : visibleAdvisories.slice(0, PREVIEW_ROWS);
+  const hasAdvMore = !full && !newAdvOnly && advisories.length > PREVIEW_ROWS;
   const hasPrCloud = contributions.length > 0;
   const hasIssueCloud = issues.length > 0;
   const hasPrMore = !full && !newPrsOnly && visiblePrs.length > PREVIEW_ROWS;
@@ -632,7 +674,8 @@ export function Detail({
   const flagshipsStart = workHead + 1;
   const advHead = flagshipsStart + ranked.length;
   const advRowsStart = advHead + 1;
-  const prHead = advRowsStart + advisories.length;
+  const advMoreAt = advRowsStart + shownAdvisories.length;
+  const prHead = advMoreAt + (hasAdvMore ? 1 : 0);
   const prRowsStart = prHead + 1 + (hasPrCloud ? 1 : 0);
   const prMoreAt = prRowsStart + shownPrs.length;
   const issuesHead = prMoreAt + (hasPrMore ? 1 : 0);
@@ -646,7 +689,7 @@ export function Detail({
   const writingMoreAt = writingRowsStart + shownWriting.length;
   const sitesHead = hasWriting ? writingMoreAt + (hasWritingMore ? 1 : 0) : writingHead;
   // each org section: head, blurb, cards, then the expander when there is more
-  const orgStart = sitesHead + 1 + sites.length;
+  const orgStart = sitesHead + 1 + siteGroups.length;
   const orgViews = orgs.reduce<OrgView[]>((views, o) => {
     const expanded = orgExpanded.has(o.name);
     // discovered most-starred first (ties newest first), so the preview is the org's best-known work
@@ -682,7 +725,7 @@ export function Detail({
             />
           ))}
         </ol>
-        <ul className="rows">
+        <ul className="rows rows--2">
           {ranked.slice(PODIUM).map((f, i) => (
             <li key={f.url} className="reveal" style={at(flagshipsStart + PODIUM + i)}>
               <a
@@ -695,6 +738,7 @@ export function Detail({
                   <span aria-hidden="true">{String(PODIUM + i + 1).padStart(2, '0')}</span>
                   <RankMove m={moves.get(f.name)} />
                 </span>
+                <RepoLogo url={f.url} name={f.name} />
                 <span className="row-body">
                   <span className="row-head">
                     <span className="row-title">
@@ -718,22 +762,35 @@ export function Detail({
         </ul>
       </section>
 
-      {/* the one section that gets room rather than chrome: these are real disclosed findings
-          in named upstream projects, and letting them breathe against the dense lists below
-          is what marks them as the strongest thing here */}
+      {/* real disclosed findings in named upstream projects, the strongest thing here: a larger
+          reading size and a stronger top rule set it apart from the lists below */}
       <section className="sec sec--open sec--feature" id="advisories" aria-labelledby="advisories-h">
         <div className="sec-head reveal" style={at(advHead)}>
           <div className="label-row">
             <h2 className="label" id="advisories-h" tabIndex={-1}>
               upstream · security advisories
             </h2>
-            <NewCount items={advisories} now={now} />
+            <NewCount
+              items={advisories}
+              now={now}
+              pressed={newAdvOnly}
+              onToggle={() => setNewAdvOnly((v) => !v)}
+            />
           </div>
           <span className="label-note">
             {advisories.length} disclosed · {cveCount} CVE{cveCount === 1 ? '' : 's'} assigned
           </span>
         </div>
-        <AdvisoryRows items={advisories} base={advRowsStart} now={now} />
+        <AdvisoryRows items={shownAdvisories} base={advRowsStart} now={now} />
+        {hasAdvMore && (
+          <MoreButton
+            expanded={advExpanded}
+            total={advisories.length}
+            noun="advisories"
+            onClick={() => setAdvExpanded((v) => !v)}
+            style={at(advMoreAt)}
+          />
+        )}
       </section>
 
       <section className="sec" id="pull-requests" aria-labelledby="pull-requests-h">
@@ -843,26 +900,24 @@ export function Detail({
               {writing.length} articles on dev.to
             </a>
           </div>
-          <ul className="rows">
+          <ul className="rows rows--2">
             {shownWriting.map((w, i) => (
               <li key={w.url} className="reveal" style={at(writingRowsStart + i)}>
                 <a
-                  className={`row entry${isNew(w.url, now) ? ' is-new' : ''}`}
+                  className={`row entry article${isNew(w.url, now) ? ' is-new' : ''}`}
                   href={w.url}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <time className="marker" dateTime={w.date}>
-                    {w.date}
-                  </time>
                   <span className="row-body">
-                    <span className="row-head">
-                      <span className="row-name">
-                        {w.title}
-                        <NewTag url={w.url} now={now} />
-                      </span>
+                    <span className="row-name">
+                      {w.title}
+                      <NewTag url={w.url} now={now} />
                     </span>
                     <span className="row-meta-inline">
+                      <time className="m-date" dateTime={w.date}>
+                        {w.date}
+                      </time>
                       {w.tags.map((t) => (
                         <span key={t} className="m-domain m-tag">
                           #{t}
@@ -890,21 +945,30 @@ export function Detail({
       <section className="sec sec--open" id="sites" aria-labelledby="sites-h">
         <div className="sec-head reveal" style={at(sitesHead)}>
           <h2 className="label" id="sites-h" tabIndex={-1}>
-            reference sites
+            sites
           </h2>
-          <span className="label-note">look things up, sources included</span>
+          <span className="label-note">{sites.length} published, by kind</span>
         </div>
-        <ul className="org-grid">
-          {sites.map((s, i) => (
-            <li key={s.url} className="reveal" style={at(sitesHead + 1 + i)}>
-              <a className="org-card" href={s.url} target="_blank" rel="noreferrer">
-                <img className="site-mark" src={s.mark} alt="" width={48} height={48} loading="lazy" />
-                <span className="org-card-name">{s.name}</span>
-                <span className="org-card-desc">{s.blurb}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        {siteGroups.map(({ kind, items }, g) => (
+          <div key={kind} className="site-group reveal" style={at(sitesHead + 1 + g)}>
+            <h3 className="site-kind" id={`sites-${g}`}>
+              {kind}
+            </h3>
+            <ul className="site-list" aria-labelledby={`sites-${g}`}>
+              {items.map((s) => (
+                <li key={s.url}>
+                  <a className="site" href={s.url} target="_blank" rel="noreferrer">
+                    <Logo src={s.mark} owner={new URL(s.url).hostname.split('.')[0]} name={s.name} />
+                    <span className="site-body">
+                      <span className="site-name">{s.name}</span>
+                      <span className="site-desc">{s.blurb}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       {orgViews.map(({ org, expanded, shown, hasMore, head }) => (
@@ -943,13 +1007,16 @@ export function Detail({
               <li key={r.url} className="reveal" style={at(head + 2 + i)}>
                 <a className="org-card" href={r.url} target="_blank" rel="noreferrer">
                   <span className="org-card-top">
-                    <span className="org-card-meta">
-                      <LangDot lang={r.lang} />
-                      {r.stars > 0 && <span className="m-star org-card-stars">★{r.stars}</span>}
+                    <RepoLogo url={r.url} name={r.name} />
+                    <span className="org-card-id">
+                      <span className="org-card-name">{r.name}</span>
+                      <span className="org-card-meta">
+                        <LangDot lang={r.lang} />
+                        {r.stars > 0 && <span className="m-star org-card-stars">★{r.stars}</span>}
+                      </span>
                     </span>
                     <NewTag url={r.url} now={now} />
                   </span>
-                  <span className="org-card-name">{r.name}</span>
                   <span className="org-card-desc">{r.blurb}</span>
                 </a>
               </li>
@@ -1095,7 +1162,7 @@ export default function App() {
   }, [open, setOpenAnimated]);
 
   return (
-    <main className="container">
+    <main className={`container${open ? ' container--open' : ''}`}>
       {open ? (
         <>
           <Hero compact />

@@ -381,40 +381,164 @@
   ],
   "sites": [
     {
+      "name": "Awesome Authorization",
+      "kind": "identity & security",
+      "url": "https://kanywst.github.io/awesome-authorization/",
+      "blurb": "Policy engines, standards and access control, curated.",
+      "mark": "/sites/awesome-authorization.svg"
+    },
+    {
+      "name": "janusgate",
+      "kind": "identity & security",
+      "url": "https://kanywst.github.io/janusgate/",
+      "blurb": "Identity and authorization terms, and what forced each into being.",
+      "mark": "/sites/janusgate.svg"
+    },
+    {
+      "name": "Authz Side by Side",
+      "kind": "identity & security",
+      "url": "https://0-draft.github.io/authz-side-by-side/",
+      "blurb": "The same rules in Cedar, Rego, Casbin and Zanzibar.",
+      "mark": "/sites/authz-side-by-side.svg"
+    },
+    {
+      "name": "Identity Deep Dive",
+      "kind": "identity & security",
+      "url": "https://0-draft.github.io/identity-deep-dive/",
+      "blurb": "What moves in the OAuth, WIMSE and OpenID specs.",
+      "mark": "/sites/identity-deep-dive.svg"
+    },
+    {
+      "name": "Ransomware via VPN",
+      "kind": "identity & security",
+      "url": "https://0-draft.github.io/ransomware-via-vpn/",
+      "blurb": "How ransomware gets into Japan through VPN boxes.",
+      "mark": "/sites/ransomware-via-vpn.svg#light"
+    },
+    {
       "name": "Hammurabi",
+      "kind": "engineering",
       "url": "https://kanywst.github.io/hammurabi/",
-      "blurb": "Engineering laws, each with its counter-force and a primary source.",
+      "blurb": "Engineering laws, each with its counter-force.",
       "mark": "/sites/hammurabi.svg"
     },
     {
+      "name": "Engineers",
+      "kind": "engineering",
+      "url": "https://kanywst.github.io/engineers/",
+      "blurb": "What great engineers decided and gave up.",
+      "mark": "/sites/engineers.svg"
+    },
+    {
+      "name": "CNCF Atlas",
+      "kind": "engineering",
+      "url": "https://kanywst.github.io/cncf-atlas/",
+      "blurb": "Source-read deep dives into cloud native projects.",
+      "mark": "/sites/cncf-atlas.svg"
+    },
+    {
+      "name": "AWS Notes",
+      "kind": "engineering",
+      "url": "https://0-draft.github.io/aws-notes/",
+      "blurb": "Credentials, connectivity, S3 and the bill, explained.",
+      "mark": "/sites/aws-notes.png"
+    },
+    {
+      "name": "AI Methods",
+      "kind": "engineering",
+      "url": "https://0-draft.github.io/ai-methods.sh/",
+      "blurb": "A field guide to AI-driven development methods.",
+      "mark": "/sites/ai-methods.svg"
+    },
+    {
+      "name": "AI timeline",
+      "kind": "engineering",
+      "url": "https://0-draft.github.io/ai-timeline/",
+      "blurb": "AI products and security, week by week.",
+      "mark": "/sites/ai-timeline.svg"
+    },
+    {
+      "name": "sutnar",
+      "kind": "engineering",
+      "url": "https://kanywst.github.io/sutnar/",
+      "blurb": "Web app design from 1993 to 2026, sourced.",
+      "mark": "/sites/sutnar.svg"
+    },
+    {
+      "name": "The Birth of Websites",
+      "kind": "engineering",
+      "url": "https://kanywst.github.io/thebirthofwebsites/",
+      "blurb": "A timeline of companies, services and languages.",
+      "mark": "/sites/thebirthofwebsites.svg"
+    },
+    {
       "name": "Business Laws",
+      "kind": "business & names",
       "url": "https://kanywst.github.io/business-laws/",
-      "blurb": "Business and market laws, graded by how good the evidence is.",
+      "blurb": "Business laws, graded by their evidence.",
       "mark": "/sites/business-laws.svg"
     },
     {
       "name": "Verified Quotes",
+      "kind": "business & names",
       "url": "https://kanywst.github.io/verified-quotes/",
       "blurb": "Quotes worth keeping, each traced to its source.",
       "mark": "/sites/verified-quotes.svg"
     },
     {
       "name": "codename",
+      "kind": "business & names",
       "url": "https://kanywst.github.io/codename/",
       "blurb": "Where company, product and release names come from.",
       "mark": "/sites/codename.svg"
     },
     {
       "name": "PayPals of Japan",
+      "kind": "business & names",
       "url": "https://kanywst.github.io/paypals-of-japan/",
-      "blurb": "Which Japanese internet companies produced which founders.",
+      "blurb": "Which Japanese companies produced which founders.",
       "mark": "/sites/paypals-of-japan.svg"
     },
     {
-      "name": "The Birth of Websites",
-      "url": "https://kanywst.github.io/thebirthofwebsites/",
-      "blurb": "A timeline of IT history: companies, services, languages and systems.",
-      "mark": "/sites/thebirthofwebsites.svg"
+      "name": "WTF, Engineer?",
+      "kind": "stories, tools & personal",
+      "url": "https://0-draft.github.io/engineering-comics/",
+      "blurb": "Comics about building software, in Japanese.",
+      "mark": "/sites/engineering-comics.svg"
+    },
+    {
+      "name": "I Just Wanted a Login Form",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/i-just-wanted-a-login-form/",
+      "blurb": "A login form that ends in 14 identity providers.",
+      "mark": "/sites/i-just-wanted-a-login-form.png"
+    },
+    {
+      "name": "No Junior Panic",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/nojuniorpanic/",
+      "blurb": "What to do when someone junior is better than you.",
+      "mark": "/sites/nojuniorpanic.svg"
+    },
+    {
+      "name": "Still alive",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/still-alive/",
+      "blurb": "Your public repos, living and archived.",
+      "mark": "/sites/still-alive.svg"
+    },
+    {
+      "name": "Repo traffic",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/github-repo-traffic/",
+      "blurb": "GitHub traffic kept past the 14-day limit.",
+      "mark": "/sites/github-repo-traffic.svg"
+    },
+    {
+      "name": "Movies I Watched",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/i-watched-movies/",
+      "blurb": "Scores, a watchlist and taste stats."
     }
   ],
   "orgs": [
@@ -2071,7 +2195,8 @@
       "stars": 330425
     },
     "advisoriesSyncedAt": "2026-12-29",
-    "writingSyncedAt": "2026-12-29"
+    "writingSyncedAt": "2026-12-29",
+    "sitesCheckedAt": "2026-12-29"
   },
   "issues": [
     {

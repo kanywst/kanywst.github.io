@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import profile from './profile.json';
+import logos from './logos.json';
 // @ts-expect-error — plain .mjs sync helper, no type declarations
 import { ORGS } from '../../scripts/taglines.mjs';
+
+const publicFiles = Object.keys(import.meta.glob('../../public/{sites,logos}/*'));
 
 // Guards the contract that scripts/sync-profile.mjs writes and App.tsx renders from.
 // If the sync output drifts (renamed field, bad PR state), these fail loudly.
@@ -84,16 +87,23 @@ describe('profile.json contract', () => {
     }
   });
 
-  it('indexes the reference sites by their live Pages address', () => {
-    const marks = Object.keys(import.meta.glob('../../public/sites/*.svg'));
+  it('indexes the published sites by their live Pages address', () => {
     expect(profile.sites.length).toBeGreaterThan(0);
-    for (const s of profile.sites) {
+    for (const s of profile.sites as { name: string; url: string; blurb: string; kind: string; mark?: string }[]) {
       expect(s.name).toBeTruthy();
       expect(s.blurb, s.name).toBeTruthy();
-      expect(marks, s.name).toContain(`../../public${s.mark}`);
-      expect(s.url, s.name).toMatch(/^https:\/\/kanywst\.github\.io\/[\w-]+\/$/);
+      expect(s.kind, s.name).toBeTruthy();
+      // no mark is allowed: the owner's avatar stands in
+      if (s.mark) expect(publicFiles, s.name).toContain(`../../public${s.mark.split('#')[0]}`);
+      expect(s.url, s.name).toMatch(/^https:\/\/(kanywst|0-draft|dyokto)\.github\.io\/[\w.-]+\/$/);
     }
     expect(new Set(profile.sites.map((s) => s.url)).size).toBe(profile.sites.length);
+  });
+
+  it('points every repo logo at a file in public/', () => {
+    expect(Object.keys(logos).length).toBeGreaterThan(0);
+    for (const [slug, path] of Object.entries(logos))
+      expect(publicFiles, slug).toContain(`../../public${path.split('#')[0]}`);
   });
 
   it('summarises merged reach as counts, if present', () => {

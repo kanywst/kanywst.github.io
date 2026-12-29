@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error — plain .mjs sync helpers, no type declarations
-import { advisoryFromApi, attention, creditedTo, mergeAdvisories, normalizeVersion, repoSlugs, orgRows, upstreamRows, writingRows } from '../scripts/sync-lib.mjs';
+import { advisoryFromApi, attention, creditedTo, mergeAdvisories, normalizeVersion, pagesUrl, pickLogo, repoSlugs, siteDrift, orgRows, upstreamRows, writingRows } from '../scripts/sync-lib.mjs';
 
 describe('normalizeVersion', () => {
   it.each([
@@ -212,7 +212,7 @@ describe('mergeAdvisories', () => {
 describe('attention', () => {
   const row = { owner: 'o', repo: 'r', domain: 'PKI' };
   const day = '2026-12-25';
-  const meta = { syncedAt: day, advisoriesSyncedAt: day, writingSyncedAt: day, mergedReach: { repos: 1, stars: 1 } };
+  const meta = { syncedAt: day, advisoriesSyncedAt: day, writingSyncedAt: day, sitesCheckedAt: day, mergedReach: { repos: 1, stars: 1 } };
   const clean = { contributions: [row], issues: [], advisories: [{ ...row, severity: 'low' }], meta };
 
   it('is quiet on clean data, up to three days old', () => {
@@ -227,16 +227,61 @@ describe('attention', () => {
     expect(out[1]).toContain('G1');
   });
 
-  it.each(['syncedAt', 'advisoriesSyncedAt', 'writingSyncedAt'])('flags %s when old or missing', (key) => {
+  it.each(['syncedAt', 'advisoriesSyncedAt', 'writingSyncedAt', 'sitesCheckedAt'])('flags %s when old or missing', (key) => {
     expect(attention({ ...clean, meta: { ...meta, [key]: '2026-12-21' } }, day)).toHaveLength(1);
     expect(attention({ ...clean, meta: { ...meta, [key]: undefined } }, day)).toHaveLength(1);
   });
 
   it('reports an empty profile instead of throwing', () => {
-    expect(attention({}, day)).toHaveLength(4);
+    expect(attention({}, day)).toHaveLength(5);
+  });
+
+  it('flags a Pages site nobody decided on and a listed one that is gone', () => {
+    const items = attention({ ...clean, meta: { ...meta, unlistedSites: ['me/b'], goneSites: ['https://me.github.io/old/'] } }, day);
+    expect(items).toHaveLength(2);
+    expect(items.join()).toMatch(/me\/b.*me\.github\.io\/old/);
   });
 
   it('flags a hidden reach figure and an unreviewed big repo', () => {
     expect(attention({ ...clean, meta: { ...meta, mergedReach: undefined, unreviewedReach: ['x/y'] } }, day)).toHaveLength(2);
+  });
+});
+
+describe('pickLogo', () => {
+  const blob = (path: string, size = 500) => ({ type: 'blob', path, size, sha: path });
+  const pick = (paths: ReturnType<typeof blob>[], declared?: string) => pickLogo(paths, declared)?.path;
+
+  it('prefers the dark mark, then the shallowest file', () => {
+    expect(pick([blob('public/favicon.svg'), blob('a/b/mark-light.png'), blob('a/b/mark-dark.png')])).toBe('a/b/mark-dark.png');
+    expect(pick([blob('guides/x/favicon.svg'), blob('public/favicon.svg')])).toBe('public/favicon.svg');
+  });
+
+  it("skips oversized files, other projects' logos and names that only contain the word", () => {
+    expect(pick([blob('logo.png', 500_000), blob('src/logos/logo.svg'), blob('docs/logo-flow.svg')])).toBeUndefined();
+  });
+
+  it('takes a declared path over the search, and nothing when that path is gone', () => {
+    expect(pick([blob('logo.svg'), blob('art/face.png')], 'art/face.png')).toBe('art/face.png');
+    expect(pick([blob('logo.svg')], 'art/face.png')).toBeUndefined();
+  });
+});
+
+describe('siteDrift', () => {
+  const rules = [{ when: (s: { archived: boolean }) => s.archived, reason: 'archived' }];
+  const exclude = { 'me/me.github.io': 'this page' };
+  const page = (slug: string, archived = false) => ({ slug, archived });
+
+  it('builds the served address for project and owner sites', () => {
+    expect(pagesUrl('me/a.sh')).toBe('https://me.github.io/a.sh/');
+    expect(pagesUrl('me/me.github.io')).toBe('https://me.github.io/');
+  });
+
+  it('names sites that are neither listed nor excluded, and listed ones that went away', () => {
+    const sites = ['a', 'old', 'deleted'].map((n) => ({ url: `https://me.github.io/${n}/` }));
+    const pages = [page('me/a'), page('me/b'), page('me/old', true), page('me/me.github.io')];
+    expect(siteDrift(pages, sites, { rules, exclude })).toEqual({
+      unlisted: ['me/b'],
+      gone: ['https://me.github.io/old/', 'https://me.github.io/deleted/'],
+    });
   });
 });
