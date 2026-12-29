@@ -32,7 +32,7 @@ writeFileSync(
   html,
   page.replace(
     marker,
-    `<div id="root">${landing}</div>\n    <noscript><div class="container noscript-detail">${detail}</div></noscript>`,
+    `<div id="root">${landing}</div>\n    <noscript><div class="container container--open noscript-detail">${detail}</div></noscript>`,
   ),
 );
 rmSync(ssr, { recursive: true, force: true });

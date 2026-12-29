@@ -54,6 +54,7 @@ body,
   --line-strong: rgba(255, 255, 255, 0.18); /* the few structural rules meant to be seen */
 
   --card-radius: 10px;
+  --logo: 32px;
 
   font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* The old `font-feature-settings: 'ss01','ss02','cv11'` was dead three times over: cv11 is
@@ -172,6 +173,14 @@ a {
   padding: 0 32px;
 }
 
+/* The open page is wide enough for two columns of rows. The landing keeps the narrow measure;
+   .hero-inner is sized by its content in both, so the morph is still a pure translate. */
+@media (min-width: 1000px) {
+  .container--open {
+    max-width: calc(128 * var(--cell) + 64px);
+  }
+}
+
 /* ---------- hero (original, preserved) ---------- */
 
 .landing {
@@ -190,7 +199,7 @@ a {
 .main-content--top {
   min-height: 0;
   justify-content: flex-start;
-  padding: 72px 0 0;
+  padding: 48px 0 0;
 }
 
 /* the actual hero content, in its own box so the View Transition morphs just this block.
@@ -357,27 +366,21 @@ a {
    0-draft), plain continues it, --tight binds issues to the pull requests above it as a
    single upstream pair. */
 .sec {
-  margin-top: 60px;
+  margin-top: 36px;
   /* deep links (#advisories …) land with a little air above the heading */
   scroll-margin-top: 24px;
 }
 
 .sec--open {
-  margin-top: 92px;
-}
-
-.sec--tight {
   margin-top: 44px;
 }
 
-/* The feature section earns its weight from density rather than decoration: the same row
-   shape as every other list, given more air and a slightly larger reading size, so it sits
-   apart from the dense lists that follow without any added chrome. */
-.sec--feature .row {
-  padding-top: 17px;
-  padding-bottom: 17px;
+.sec--tight {
+  margin-top: 32px;
 }
 
+/* The feature section keeps the row shape of every other list and stands apart by a slightly
+   larger reading size and a stronger top rule, without any added chrome. */
 .sec--feature .row-desc {
   font-size: 14px;
   line-height: 1.5;
@@ -446,12 +449,12 @@ a {
 
 .row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 8px 20px;
+  grid-template-columns: var(--logo) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 14px;
   /* padding, not margin, between rows: no dead zone between adjacent hit areas, and the
      hover bleeds past the container edge so a list reads as one surface */
-  padding: 13px var(--cell);
+  padding: 11px var(--cell);
   margin: 0 calc(-1 * var(--cell));
   border-bottom: 1px solid var(--line-soft);
   color: var(--fg);
@@ -466,6 +469,54 @@ a {
     opacity: 1;
     background: var(--line-soft);
   }
+}
+
+/* Two columns where the measure allows. Row-major on purpose: left to right, then down, is the
+   DOM order, so tabbing and a screen reader follow what the eye does. */
+@media (min-width: 1000px) {
+  .rows--2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(4 * var(--cell));
+  }
+  /* both rows of a pair end on the same rule, however many lines their titles take */
+  .rows--2 .row {
+    height: 100%;
+  }
+}
+
+/* ---------- logo slot ----------
+   One size everywhere. The initial sits under the image and shows only when the image fails;
+   the image brings its own ground so a transparent logo never lets the letter through. Avatars
+   are drawn for GitHub's white page and get a light ground; our own logos are picked in their
+   dark variant (scripts/sync-logos.mjs) and get a dark one. */
+.logo {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--logo);
+  height: var(--logo);
+  border-radius: 7px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #232326;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #dcdce0;
+}
+
+.logo img.logo-own {
+  background: #232326;
 }
 
 .row-name {
@@ -569,10 +620,10 @@ a {
 
 .pod {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto;
+  grid-template-columns: 44px var(--logo) minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  padding: 18px 20px;
+  padding: 13px 20px;
   /* the accent only leaks in from the left, so the card stays dark and monospace */
   background: linear-gradient(100deg, var(--line-soft), transparent 55%);
   transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
@@ -665,7 +716,7 @@ a {
 .pod-1 {
   border-color: rgba(230, 165, 100, 0.32);
   background: linear-gradient(100deg, rgba(230, 165, 100, 0.09), transparent 60%);
-  padding: 24px 20px;
+  padding: 16px 20px;
 }
 
 .pod-1:hover {
@@ -707,7 +758,7 @@ a {
    wrapped to two and four lines and the list lost its rhythm. */
 
 .row.work {
-  grid-template-columns: calc(4 * var(--cell)) minmax(0, 1fr);
+  grid-template-columns: calc(3 * var(--cell)) var(--logo) minmax(0, 1fr);
 }
 
 .row.work .row-name {
@@ -733,10 +784,9 @@ a {
    appeared or vanished depending on the name's length. Stacking head over description gives
    the name the full measure and makes the two lists one idiom. */
 
-.entry {
-  grid-template-columns: calc(12 * var(--cell)) minmax(0, 1fr);
-  align-items: start;
-  gap: 8px 16px;
+/* articles are neither an org nor a repo, so they have no logo slot */
+.row.article {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .row-body {
@@ -750,7 +800,8 @@ a {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 2px 16px;
 }
 
 .entry .row-name {
@@ -760,8 +811,9 @@ a {
 
 .row-meta-inline {
   display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
   white-space: nowrap;
   font-size: 12px;
 }
@@ -777,7 +829,6 @@ a {
   text-transform: uppercase;
   color: var(--muted);
   white-space: nowrap;
-  margin-top: 3px;
 }
 
 .marker-dot {
@@ -856,17 +907,7 @@ a {
   text-transform: none;
 }
 
-/* the score sits on its own line under the severity word it qualifies: on one line,
-   "MEDIUM | 6.3 v3.1" outran the marker column and ran into the repo name. Indented to the
-   word, past the dot, so the two lines read as one label. */
-.marker:has(.cvss) {
-  flex-wrap: wrap;
-  row-gap: 3px;
-}
-
 .cvss {
-  flex-basis: 100%;
-  padding-left: 13px;
   color: var(--fg);
   letter-spacing: 0;
   font-variant-numeric: tabular-nums;
@@ -885,8 +926,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 16px;
-  margin: 18px 0 30px;
+  gap: 14px;
+  margin: 14px 0 18px;
 }
 
 /* Available to assistive tech, absent from the visual design. Not display:none or
@@ -1072,7 +1113,7 @@ a {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .org-badge {
@@ -1090,7 +1131,7 @@ a {
 
 .org-blurb {
   margin: 0;
-  max-width: 60ch;
+  max-width: 90ch;
   color: var(--muted);
   font-size: 13.5px;
   line-height: 1.65;
@@ -1098,10 +1139,10 @@ a {
 
 .org-grid {
   list-style: none;
-  margin: 26px 0 0;
+  margin: 16px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 10px;
 }
 
@@ -1110,7 +1151,7 @@ a {
   flex-direction: column;
   gap: 7px;
   height: 100%;
-  padding: 16px 18px 18px;
+  padding: 13px 15px 14px;
 }
 
 @media (hover: hover) {
@@ -1122,12 +1163,74 @@ a {
   }
 }
 
-/* each reference site's own mark; the six keep their own colours on purpose */
-.site-mark {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 5px;
-  object-fit: contain;
+/* sites: a compact list per kind, not cards, so twenty-odd of them stay on one screen */
+.site-group {
+  padding: 10px 0 6px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.sec-head + .site-group {
+  margin-top: 12px;
+  border-top-color: var(--line);
+}
+
+.site-kind {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: var(--track);
+  color: var(--muted);
+}
+
+.site-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 0 12px;
+  /* the logos, not the hover ground, line up with the heading */
+  margin: 0 -8px;
+}
+
+.site {
+  display: grid;
+  grid-template-columns: var(--logo) minmax(0, 1fr);
+  gap: 12px;
+  height: 100%;
+  padding: 8px;
+  border-radius: 7px;
+  color: var(--fg);
+}
+
+.site-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.site-name {
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: var(--track);
+}
+
+.site-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: var(--track);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .site:hover {
+    opacity: 1;
+    background: var(--line-soft);
+  }
+  .site:hover .site-name {
+    color: var(--accent);
+  }
 }
 
 .org-card .lang {
@@ -1174,10 +1277,15 @@ a {
 
 .org-card-top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 20px;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.org-card-id {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .org-grid + .more {
@@ -1192,8 +1300,8 @@ a {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  margin-top: 64px;
-  padding-top: 22px;
+  margin-top: 44px;
+  padding-top: 20px;
   border-top: 1px solid var(--line);
   font-size: 11.5px;
   color: var(--muted);
@@ -1482,37 +1590,26 @@ a {
     padding: 0 24px;
   }
   .row {
-    grid-template-columns: 1fr;
-    gap: 3px;
-    padding: 13px 10px;
+    gap: 3px 12px;
+    padding: 11px 10px;
     margin: 0 -10px;
   }
   .row-meta {
     justify-self: start;
   }
-  /* the marker's 96px column cost a quarter of a 390px screen to hold one word, so it
-     stacks above the body instead of sitting in a gutter */
-  .entry {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .marker {
-    margin-top: 0;
-  }
   /* packed left rather than space-between: at this width a short repo name left enough room
      to fling its meta to the far edge while a long one wrapped it to the next line, so
      neighbouring rows disagreed about where to look */
   .row-head {
-    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 3px 12px;
   }
   /* the podium keeps its rank + star columns; only the gutters shrink */
   .pod,
   .pod-1 {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    gap: 12px;
-    padding: 16px 14px;
+    grid-template-columns: 28px var(--logo) minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 14px 12px;
   }
   .pod-1 .pod-name {
     font-size: 18px;
@@ -1531,7 +1628,7 @@ a {
   }
   /* stacked rows have no room for a rank column, and the star count already ranks them */
   .row.work {
-    grid-template-columns: 1fr;
+    grid-template-columns: var(--logo) minmax(0, 1fr);
   }
   .row-rank {
     display: none;
