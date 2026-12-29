@@ -172,6 +172,53 @@ export function mergeAdvisories({ scans, sources, previous, login, domains }) {
   );
 }
 
+// Best file name first. The -dark variants are drawn for a dark page, which this one is.
+const LOGO_NAMES = ['mark-dark', 'logo-dark', 'mark', 'logo', 'icon', 'favicon'];
+const LOGO_MAX_BYTES = 100_000;
+
+/**
+ * The blob in a git tree that is the repo's own logo, or undefined. `declared` is an exact path
+ * that wins over the name search. Folders called logos/ hold other projects' logos.
+ */
+export function pickLogo(tree, declared) {
+  const blobs = tree.filter((t) => t.type === 'blob' && t.size <= LOGO_MAX_BYTES && /\.(svg|png|webp)$/i.test(t.path));
+  if (declared) return blobs.find((t) => t.path === declared);
+  const rank = (path) => LOGO_NAMES.indexOf(path.split('/').at(-1).replace(/\.\w+$/, '').toLowerCase());
+  return blobs
+    .filter((t) => rank(t.path) >= 0 && !/(^|\/)(logos|node_modules|vendor|testdata|fixtures|template)\//i.test(t.path))
+    .sort(
+      (a, b) =>
+        rank(a.path) - rank(b.path) ||
+        a.path.split('/').length - b.path.split('/').length ||
+        a.path.localeCompare(b.path),
+    )[0];
+}
+
+/** `owner/repo` → where its GitHub Pages site is served. */
+export function pagesUrl(slug) {
+  const [owner, repo] = slug.split('/');
+  const host = `${owner}.github.io`;
+  return repo.toLowerCase() === host.toLowerCase() ? `https://${host}/` : `https://${host}/${repo}/`;
+}
+
+/**
+ * Published Pages sites ({ slug, archived }) against the listed ones. `unlisted` are the slugs
+ * neither listed nor excluded; `gone` are listed urls whose site is unpublished or whose repo is
+ * excluded (archived, say).
+ */
+export function siteDrift(pages, sites, { rules, exclude }) {
+  const listed = new Set(sites.map((s) => s.url));
+  const wanted = pages.filter(
+    ({ slug, archived }) =>
+      !Object.hasOwn(exclude, slug) && !rules.some((r) => r.when({ slug, archived, owner: slug.split('/')[0] })),
+  );
+  const urls = new Set(wanted.map((p) => pagesUrl(p.slug)));
+  return {
+    unlisted: wanted.filter((p) => !listed.has(pagesUrl(p.slug))).map((p) => p.slug).sort(),
+    gone: sites.map((s) => s.url).filter((u) => !urls.has(u)),
+  };
+}
+
 const STALE_DAYS = 3;
 
 /** What a sync left for a person to fix, one line each. Empty means nothing to do. */
@@ -184,7 +231,7 @@ export function attention(profile, today) {
   for (const a of advisories.filter((x) => x.severity === 'unknown'))
     out.push(`${a.owner}/${a.repo} ${a.ghsa} has a severity the sync does not know`);
   // One held run is a hiccup; several in a row means that part of the page is going stale.
-  const parts = { 'GitHub lists': meta.syncedAt, advisories: meta.advisoriesSyncedAt, writing: meta.writingSyncedAt };
+  const parts = { 'GitHub lists': meta.syncedAt, advisories: meta.advisoriesSyncedAt, writing: meta.writingSyncedAt, 'sites check': meta.sitesCheckedAt };
   for (const [name, date] of Object.entries(parts)) {
     const age = (Date.parse(today) - Date.parse(date)) / 86_400_000;
     if (!(age <= STALE_DAYS)) out.push(`${name} last synced ${date ?? 'never'}: every run since kept the old data, see its log`);
@@ -192,5 +239,9 @@ export function attention(profile, today) {
   if (!meta.mergedReach) out.push('the merged-reach lookup failed, so its line is hidden');
   for (const slug of meta.unreviewedReach ?? [])
     out.push(`${slug} has 20k+ stars and is not reviewed: add it to REACH_REVIEWED or LISTING_REPOS in scripts/domains.mjs`);
+  for (const slug of meta.unlistedSites ?? [])
+    out.push(`${slug} publishes a Pages site: list it in profile.json sites or exclude it in scripts/sites.mjs`);
+  for (const url of meta.goneSites ?? [])
+    out.push(`${url} is listed in profile.json sites but is unpublished, archived or excluded`);
   return out;
 }
