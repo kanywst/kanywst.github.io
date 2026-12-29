@@ -54,21 +54,21 @@ test('without JS the prerendered copy carries every section and row', async ({ b
   await ctx.close();
 });
 
-test('row markers never run into the text beside them', async ({ page }) => {
-  // the CVSS score once overran the severity column and sat on top of the repo name
-  for (const width of [1280, 900, 700]) {
+test('no entry overflows, and every logo slot is the same size', async ({ page }) => {
+  for (const width of [1280, 1000, 700, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/#advisories');
-    const gaps = await page.locator('.row.entry').evaluateAll((rows) =>
-      rows.map((r) => {
-        const m = r.querySelector('.marker')?.getBoundingClientRect();
-        const b = r.querySelector('.row-body')?.getBoundingClientRect();
-        // stacked (mobile) layout puts the marker above the body: no horizontal overlap there
-        if (!m || !b || m.bottom <= b.top) return 1;
-        return b.left - m.right;
-      }),
-    );
-    expect(Math.min(...gaps), `at ${width}px`).toBeGreaterThan(0);
+    await expect(page.locator('.logo').first()).toBeVisible();
+    const { overflow, clipped, sizes } = await page.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      clipped: [...document.querySelectorAll('.row')]
+        .filter((r) => r.scrollWidth > r.clientWidth + 1)
+        .map((r) => r.textContent),
+      sizes: [...new Set([...document.querySelectorAll<HTMLElement>('.logo')].map((l) => `${l.offsetWidth}x${l.offsetHeight}`))],
+    }));
+    expect(overflow, `at ${width}px`).toBeLessThanOrEqual(0);
+    expect(clipped, `at ${width}px`).toEqual([]);
+    expect(sizes, `at ${width}px`).toEqual(['32x32']);
   }
 });
 
@@ -83,3 +83,24 @@ for (const width of [1280, 390])
     expect(await axe(page)).toEqual([]);
     expect(requests).toEqual(['/timeline/']);
   });
+
+test('two-column rows read left to right, then down', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/#issues');
+  const rows = page.locator('#issues .row');
+  await expect(rows).toHaveCount(4);
+  const boxes = await rows.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.left, r.top]));
+  expect(boxes[1][0]).toBeGreaterThan(boxes[0][0]);
+  expect(Math.abs(boxes[1][1] - boxes[0][1])).toBeLessThan(2);
+  expect(boxes[2][0]).toBe(boxes[0][0]);
+  expect(boxes[2][1]).toBeGreaterThan(boxes[0][1]);
+});
+
+test('a page whose logos all fail keeps its layout and shows initials', async ({ page }) => {
+  await page.route(/github\.com\/.*\.png|\/logos\/|\/sites\//, (r) => r.abort());
+  await page.goto('/#work');
+  const slot = page.locator('.pod .logo').first();
+  await expect(slot.locator('img')).toHaveCount(0);
+  await expect(slot.locator('.logo-initial')).toBeVisible();
+  expect(await slot.evaluate((e: HTMLElement) => e.offsetWidth)).toBe(32);
+});
