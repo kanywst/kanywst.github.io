@@ -38,7 +38,10 @@ async function logoFor(slug) {
     throw new Error(`${declared} is declared in logos.mjs but not in public/`);
   }
   const { stdout } = await run('gh', ['api', `repos/${slug}/git/trees/HEAD?recursive=1`], opts);
-  const blob = pickLogo(JSON.parse(stdout).tree, declared);
+  const { tree, truncated } = JSON.parse(stdout);
+  // GitHub cuts a very large tree short, and a logo missing from a partial list isn't gone
+  if (truncated) throw new Error('the file list came back truncated');
+  const blob = pickLogo(tree, declared);
   if (declared && !blob) console.warn(`! ${slug}: ${declared} (logos.mjs) is gone or too big; using the avatar`);
   if (!blob) return null;
   const name = `${slug.replace('/', '--')}${extname(blob.path).toLowerCase()}`;
