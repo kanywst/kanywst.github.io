@@ -71,3 +71,15 @@ test('row markers never run into the text beside them', async ({ page }) => {
     expect(Math.min(...gaps), `at ${width}px`).toBeGreaterThan(0);
   }
 });
+
+for (const width of [1280, 390])
+  test(`timeline page loads on its own and has no serious axe findings at ${width}px`, async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (r) => /^http/.test(r.url()) && requests.push(new URL(r.url()).pathname));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/timeline/');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('kanywst');
+    expect(await axe(page)).toEqual([]);
+    expect(requests).toEqual(['/timeline/']);
+  });
