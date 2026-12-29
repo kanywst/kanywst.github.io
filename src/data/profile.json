@@ -2065,13 +2065,13 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-28",
+    "syncedAt": "2026-12-29",
     "mergedReach": {
       "repos": 42,
-      "stars": 330349
+      "stars": 330425
     },
-    "advisoriesSyncedAt": "2026-12-28",
-    "writingSyncedAt": "2026-12-28"
+    "advisoriesSyncedAt": "2026-12-29",
+    "writingSyncedAt": "2026-12-29"
   },
   "issues": [
     {
@@ -2405,16 +2405,6 @@
       "date": "2026-09-08"
     },
     {
-      "owner": "openid",
-      "repo": "authzen",
-      "number": 641,
-      "state": "open",
-      "domain": "Authorization",
-      "title": "Conformance suite: pdp_auth_type=api_key is unusable with discovery, and blocks the invalid-credentials 401 module",
-      "url": "https://github.com/openid/authzen/issues/641",
-      "date": "2026-09-07"
-    },
-    {
       "owner": "ory",
       "repo": "polis",
       "number": 4077,
@@ -2443,6 +2433,16 @@
       "title": "topdown/http: limit response body size in http.send",
       "url": "https://github.com/open-policy-agent/opa/issues/8480",
       "date": "2026-04-02"
+    },
+    {
+      "owner": "openid",
+      "repo": "authzen",
+      "number": 641,
+      "state": "closed",
+      "domain": "Authorization",
+      "title": "Conformance suite: pdp_auth_type=api_key is unusable with discovery, and blocks the invalid-credentials 401 module",
+      "url": "https://github.com/openid/authzen/issues/641",
+      "date": "2026-12-29"
     },
     {
       "owner": "k8gb-io",
