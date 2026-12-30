@@ -22,7 +22,7 @@
       "lang": "Rust",
       "version": "v0.11.1",
       "stars": 111,
-      "tagline": "Live, visual network-path diagnostic that pinpoints exactly where your Wi-Fi connection dies — and how to fix it. Rust + ratatui TUI.",
+      "tagline": "TUI that shows where on the network path your connection breaks",
       "url": "https://github.com/kanywst/wtfi2"
     },
     {
@@ -56,7 +56,7 @@
       "name": "opa-authzen-plugin",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.14.0",
+      "version": "v0.14.1",
       "stars": 6,
       "tagline": "Extended OPA implementing the OpenID AuthZEN 1.0 Authorization API.",
       "url": "https://github.com/dyokto/opa-authzen-plugin"
@@ -65,7 +65,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.13.0",
+      "version": "v2.13.1",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -83,7 +83,7 @@
       "name": "wimsey",
       "owner": "dyokto",
       "lang": "Rust",
-      "version": "v0.10.2",
+      "version": "v0.11.0",
       "stars": 2,
       "tagline": "Vendor-neutral WIMSE workload-identity reference implementation: WIT/WPT tokens, RFC 9421 HTTP message signatures, mTLS/WIC.",
       "url": "https://github.com/dyokto/wimsey"
@@ -92,9 +92,9 @@
       "name": "agentroi",
       "owner": "kanywst",
       "lang": "Go",
-      "version": "v0.3.1",
+      "version": "v0.3.2",
       "stars": 1,
-      "tagline": "Are your AI coding-agent subscriptions paying off? Prices your local agent logs at API rates and divides by what you pay.",
+      "tagline": "Compares your AI coding-agent subscriptions with what the same usage costs on the API",
       "url": "https://github.com/kanywst/agentroi"
     },
     {
@@ -112,7 +112,7 @@
       "lang": "Go",
       "version": "v0.8.1",
       "stars": 1,
-      "tagline": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
+      "tagline": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
       "url": "https://github.com/dyokto/mcp-opa-authz"
     },
     {
@@ -121,7 +121,7 @@
       "lang": "Rust",
       "version": "v0.6.2",
       "stars": 1,
-      "tagline": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
+      "tagline": "Checks who an AI agent is acting for before its request reaches your service",
       "url": "https://github.com/dyokto/visado"
     }
   ],
@@ -580,49 +580,56 @@
           "name": "visado",
           "lang": "Rust",
           "stars": 1,
-          "blurb": "Verify AI agent delegation chains and workload credentials at the enforcement point, ask an AuthZEN PDP, and pass the result downstream as an OAuth Transaction Token.",
+          "blurb": "Checks who an AI agent is acting for before its request reaches your service",
           "url": "https://github.com/dyokto/visado"
         },
         {
           "name": "mcp-opa-authz",
           "lang": "Go",
           "stars": 1,
-          "blurb": "MCP server giving LLM agents real authorization answers: evaluate Rego in-process via OPA, or ask an OpenID AuthZEN 1.0 PDP",
+          "blurb": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
           "url": "https://github.com/dyokto/mcp-opa-authz"
+        },
+        {
+          "name": "respell",
+          "lang": "Go",
+          "stars": 0,
+          "blurb": "Checks whether your admission policy still refuses the same Pod when it is written another way",
+          "url": "https://github.com/dyokto/respell"
         },
         {
           "name": "trueque",
           "lang": "Go",
           "stars": 0,
-          "blurb": "OAuth 2.0 Token Exchange (RFC 8693) server in one Go binary: verify a token from an issuer you trust, decide, issue a narrowed token with the delegation chain in act.",
+          "blurb": "OAuth 2.0 Token Exchange (RFC 8693) server in one Go binary",
           "url": "https://github.com/dyokto/trueque"
         },
         {
           "name": "demo",
           "lang": "Go",
           "stars": 0,
-          "blurb": "One request through omega, portero, visado, laissez and mustbreak, in docker compose",
+          "blurb": "One request through omega, portero, visado, laissez and mustbreak, in Docker Compose",
           "url": "https://github.com/dyokto/demo"
         },
         {
           "name": "portero",
           "lang": "Rust",
           "stars": 0,
-          "blurb": "Pointing Traefik, nginx or Caddy at an AuthZEN PDP lets every request through, because a deny comes back as 200. portero turns the decision into a 403, and speaks Envoy ext_authz too.",
+          "blurb": "AuthZEN denies come back as 200, so Traefik, nginx and Caddy let them through. portero returns 403.",
           "url": "https://github.com/dyokto/portero"
         },
         {
           "name": "saysno",
           "lang": "Go",
           "stars": 0,
-          "blurb": "Explains why AWS or Entra refused your federated OIDC token: every trust check, PASS or FAIL, and the fix.",
+          "blurb": "Explains why AWS or Entra refused your federated OIDC token, check by check",
           "url": "https://github.com/dyokto/saysno"
         },
         {
           "name": "laissez",
           "lang": "Go",
           "stars": 0,
-          "blurb": "Egress credential broker for AI agents: SPIFFE workload identity in, short-lived scoped GitHub and AWS credentials out, everything else denied at CONNECT.",
+          "blurb": "AI agents hold long-lived credentials. laissez gives them short-lived GitHub and AWS access instead.",
           "url": "https://github.com/dyokto/laissez"
         },
         {
@@ -651,49 +658,49 @@
           "name": "ai-timeline",
           "lang": "Astro",
           "stars": 1,
-          "blurb": "AI products, usage, security and agent auth, recorded week by week with sources",
+          "blurb": "AI products, usage, security and agent auth, week by week, with sources",
           "url": "https://github.com/0-draft/ai-timeline"
         },
         {
           "name": "authz-side-by-side",
           "lang": "TypeScript",
           "stars": 1,
-          "blurb": "The same four authorization rules in Cedar, OPA/Rego, Casbin, Zanzibar-style ReBAC and ReBAC with conditions, side by side: see where their answers split and why. A browser-only explainer for engineers new to authorization.",
+          "blurb": "The same four authorization rules in Cedar, Rego, Casbin and Zanzibar-style ReBAC, side by side",
           "url": "https://github.com/0-draft/authz-side-by-side"
         },
         {
           "name": "draw-without-gemini",
           "lang": "Python",
           "stars": 0,
-          "blurb": "Making logos and illustrations after cancelling Gemini: free tiers, APIs, local models and two small scripts (EN/JA)",
+          "blurb": "How to make logos and illustrations without a paid Gemini plan. English and Japanese.",
           "url": "https://github.com/0-draft/draw-without-gemini"
         },
         {
           "name": "aws-notes",
           "lang": "TypeScript",
           "stars": 0,
-          "blurb": "AWS notes and four interactive guides: credentials, connectivity, S3 and the bill. Organized around decisions and who is responsible for what. English and Japanese.",
+          "blurb": "AWS notes and four interactive guides: credentials, connectivity, S3 and the bill",
           "url": "https://github.com/0-draft/aws-notes"
         },
         {
           "name": "ai-methods.sh",
           "lang": "Astro",
           "stars": 0,
-          "blurb": "Who's driving? A sourced field guide to AI-driven development methods: AI-DLC, spec-driven development, BMAD, Superpowers, vibe coding, context engineering and more.",
+          "blurb": "AI-driven development methods compared on the same axes, with sources",
           "url": "https://github.com/0-draft/ai-methods.sh"
         },
         {
           "name": "engineering-comics",
           "lang": "TypeScript",
           "stars": 0,
-          "blurb": "WTF, Engineer? — comics about building software, lettered in Japanese where the license allows",
+          "blurb": "Comics about building software, with Japanese lettering where the license allows it",
           "url": "https://github.com/0-draft/engineering-comics"
         },
         {
           "name": "ransomware-via-vpn",
           "lang": "Astro",
           "stars": 0,
-          "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations (61 of 92 known entry routes in 2025, NPA): statistics, real cases, 31 exploited VPN flaws. EN / 日本語.",
+          "blurb": "Why VPN appliances are the main way ransomware gets into Japanese organizations",
           "url": "https://github.com/0-draft/ransomware-via-vpn"
         },
         {
@@ -1633,7 +1640,7 @@
       "number": 19,
       "state": "open",
       "domain": "Identity",
-      "title": "Compute the final sd_hash over the whole dSD-JWT",
+      "title": "Compute sd_hash over the whole preceding dSD-JWT",
       "url": "https://github.com/oauth-wg/oauth-delegate-sd-jwt/pull/19",
       "date": "2026-12-09"
     },
@@ -2189,14 +2196,14 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-29",
+    "syncedAt": "2026-12-30",
     "mergedReach": {
       "repos": 42,
-      "stars": 330427
+      "stars": 330502
     },
-    "advisoriesSyncedAt": "2026-12-29",
-    "writingSyncedAt": "2026-12-29",
-    "sitesCheckedAt": "2026-12-29"
+    "advisoriesSyncedAt": "2026-12-30",
+    "writingSyncedAt": "2026-12-30",
+    "sitesCheckedAt": "2026-12-30"
   },
   "issues": [
     {
