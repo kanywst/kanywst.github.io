@@ -5,6 +5,9 @@
 // logo would break a row until the next sync. Best-effort per repo: a failed request keeps the
 // logo it had, and a repo with no logo is simply absent, so the page shows its owner's avatar.
 //
+// dyokto keeps every project's mark in one place, dyokto/.github assets/projects/, so those are
+// read from there: a redrawn mark shows up here even when the project's own repo hasn't changed.
+//
 // Usage:  node scripts/sync-logos.mjs        # requires `gh` authenticated
 
 import { execFile } from 'node:child_process';
@@ -30,6 +33,10 @@ const slugs = [
 
 const gitSha = (buf) => createHash('sha1').update(`blob ${buf.length}\0`).update(buf).digest('hex');
 
+const treeOf = async (slug) => JSON.parse((await run('gh', ['api', `repos/${slug}/git/trees/HEAD?recursive=1`], opts)).stdout);
+const MARKS = 'dyokto/.github';
+let marks;
+
 async function logoFor(slug) {
   const [declared, ground] = LOGO_BY_REPO[slug]?.split('#') ?? [];
   const suffix = ground ? `#${ground}` : '';
@@ -37,11 +44,16 @@ async function logoFor(slug) {
     if (existsSync(resolve(root, `public${declared}`))) return declared + suffix;
     throw new Error(`${declared} is declared in logos.mjs but not in public/`);
   }
-  const { stdout } = await run('gh', ['api', `repos/${slug}/git/trees/HEAD?recursive=1`], opts);
-  const { tree, truncated } = JSON.parse(stdout);
+  const [owner, repo] = slug.split('/');
+  const mark =
+    owner === 'dyokto' && !declared
+      ? pickLogo((await (marks ??= treeOf(MARKS))).tree, `assets/projects/${repo}.png`)
+      : undefined;
+  const source = mark ? MARKS : slug;
+  const { tree, truncated } = mark ? { tree: [mark], truncated: false } : await treeOf(slug);
   // GitHub cuts a very large tree short, and a logo missing from a partial list isn't gone
   if (truncated) throw new Error('the file list came back truncated');
-  const blob = pickLogo(tree, declared);
+  const blob = mark ?? pickLogo(tree, declared);
   if (declared && !blob) console.warn(`! ${slug}: ${declared} (logos.mjs) is gone or too big; using the avatar`);
   if (!blob) return null;
   const name = `${slug.replace('/', '--')}${extname(blob.path).toLowerCase()}`;
@@ -49,7 +61,7 @@ async function logoFor(slug) {
   if (!existsSync(file) || gitSha(readFileSync(file)) !== blob.sha) {
     const { stdout: raw } = await run(
       'gh',
-      ['api', `repos/${slug}/git/blobs/${blob.sha}`, '-H', 'Accept: application/vnd.github.raw'],
+      ['api', `repos/${source}/git/blobs/${blob.sha}`, '-H', 'Accept: application/vnd.github.raw'],
       { ...opts, encoding: 'buffer' },
     );
     if (gitSha(raw) !== blob.sha) throw new Error(`${blob.path} arrived incomplete`);
