@@ -6,6 +6,7 @@
   "0-draft/engineering-comics": "/logos/0-draft--engineering-comics.svg",
   "0-draft/identity-deep-dive": "/sites/identity-deep-dive.svg",
   "0-draft/ransomware-via-vpn": "/logos/0-draft--ransomware-via-vpn.svg#light",
+  "dyokto/demo": "/logos/dyokto--demo.png",
   "dyokto/laissez": "/logos/dyokto--laissez.png",
   "dyokto/mcp-opa-authz": "/logos/dyokto--mcp-opa-authz.png",
   "dyokto/mustbreak": "/logos/dyokto--mustbreak.png",
@@ -14,6 +15,7 @@
   "dyokto/portero": "/logos/dyokto--portero.png",
   "dyokto/saysno": "/logos/dyokto--saysno.png",
   "dyokto/spiffe-compliance-checker": "/logos/dyokto--spiffe-compliance-checker.png",
+  "dyokto/trueque": "/logos/dyokto--trueque.png",
   "dyokto/visado": "/logos/dyokto--visado.png",
   "dyokto/wimsey": "/logos/dyokto--wimsey.png",
   "dyokto/y509": "/logos/dyokto--y509.png",
@@ -21,5 +23,6 @@
   "kanywst/agentroi": "/logos/kanywst--agentroi.png",
   "kanywst/awesome-authorization": "/logos/kanywst--awesome-authorization.svg",
   "kanywst/github-repo-traffic": "/logos/kanywst--github-repo-traffic.svg",
-  "kanywst/hammurabi": "/sites/hammurabi.svg"
+  "kanywst/hammurabi": "/sites/hammurabi.svg",
+  "kanywst/wtfi2": "/logos/kanywst--wtfi2.svg"
 }
