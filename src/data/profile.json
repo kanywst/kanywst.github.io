@@ -65,7 +65,7 @@
       "name": "hammurabi",
       "owner": "kanywst",
       "lang": "TypeScript",
-      "version": "v2.13.1",
+      "version": "v2.13.2",
       "stars": 3,
       "tagline": "Engineering laws and mental models, each paired with its counter-force, a field guideline, and a primary source.",
       "url": "https://github.com/kanywst/hammurabi"
@@ -2199,7 +2199,7 @@
     "syncedAt": "2026-12-30",
     "mergedReach": {
       "repos": 42,
-      "stars": 330502
+      "stars": 330522
     },
     "advisoriesSyncedAt": "2026-12-30",
     "writingSyncedAt": "2026-12-30",
