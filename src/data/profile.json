@@ -29,7 +29,7 @@
       "name": "y509",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v1.20.0",
+      "version": "v1.21.0",
       "stars": 44,
       "tagline": "A terminal UI for viewing and analyzing X.509 certificate chains.",
       "url": "https://github.com/dyokto/y509"
@@ -714,6 +714,16 @@
     }
   ],
   "contributions": [
+    {
+      "owner": "bureado",
+      "repo": "awesome-agent-runtime-security",
+      "number": 81,
+      "state": "merged",
+      "domain": "Tooling",
+      "title": "Add visado to the Transaction Tokens implementations",
+      "url": "https://github.com/bureado/awesome-agent-runtime-security/pull/81",
+      "date": "2026-12-30"
+    },
     {
       "owner": "digitorus",
       "repo": "timestamp",
@@ -1645,16 +1655,6 @@
       "date": "2026-12-09"
     },
     {
-      "owner": "bureado",
-      "repo": "awesome-agent-runtime-security",
-      "number": 81,
-      "state": "open",
-      "domain": "Tooling",
-      "title": "Add visado to the Transaction Tokens implementations",
-      "url": "https://github.com/bureado/awesome-agent-runtime-security/pull/81",
-      "date": "2026-12-05"
-    },
-    {
       "owner": "Binject",
       "repo": "awesome-go-security",
       "number": 25,
@@ -1825,16 +1825,6 @@
       "date": "2026-10-14"
     },
     {
-      "owner": "shyuan",
-      "repo": "awesome-oauth-oidc",
-      "number": 12,
-      "state": "open",
-      "domain": "Tooling",
-      "title": "Add whosent to Tool / JWT",
-      "url": "https://github.com/shyuan/awesome-oauth-oidc/pull/12",
-      "date": "2026-10-14"
-    },
-    {
       "owner": "loft-sh",
       "repo": "vcluster",
       "number": 4203,
@@ -1893,6 +1883,16 @@
       "title": "Add missing READMEs for authzen, data_filter_azure, and wasm",
       "url": "https://github.com/open-policy-agent/contrib/pull/296",
       "date": "2026-03-29"
+    },
+    {
+      "owner": "shyuan",
+      "repo": "awesome-oauth-oidc",
+      "number": 12,
+      "state": "closed",
+      "domain": "Tooling",
+      "title": "Add whosent to Tool / JWT",
+      "url": "https://github.com/shyuan/awesome-oauth-oidc/pull/12",
+      "date": "2026-12-30"
     },
     {
       "owner": "luikyv",
@@ -2196,14 +2196,14 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-30",
+    "syncedAt": "2026-12-31",
     "mergedReach": {
       "repos": 42,
-      "stars": 330522
+      "stars": 330639
     },
-    "advisoriesSyncedAt": "2026-12-30",
-    "writingSyncedAt": "2026-12-30",
-    "sitesCheckedAt": "2026-12-30"
+    "advisoriesSyncedAt": "2026-12-31",
+    "writingSyncedAt": "2026-12-31",
+    "sitesCheckedAt": "2026-12-31"
   },
   "issues": [
     {
