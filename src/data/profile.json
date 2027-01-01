@@ -110,7 +110,7 @@
       "name": "mcp-opa-authz",
       "owner": "dyokto",
       "lang": "Go",
-      "version": "v0.8.1",
+      "version": "v0.9.0",
       "stars": 1,
       "tagline": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
       "url": "https://github.com/dyokto/mcp-opa-authz"
@@ -1615,6 +1615,26 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "awslabs",
+      "repo": "aidlc-workflows",
+      "number": 4822,
+      "state": "open",
+      "domain": "",
+      "title": "fix(guards): a file written with a heredoc is not held as a system package install",
+      "url": "https://github.com/awslabs/aidlc-workflows/pull/4822",
+      "date": "2026-12-31"
+    },
+    {
+      "owner": "awslabs",
+      "repo": "aidlc-workflows",
+      "number": 4821,
+      "state": "open",
+      "domain": "",
+      "title": "fix(state): a finished Unit leaves no blank lines behind in aidlc-state.md",
+      "url": "https://github.com/awslabs/aidlc-workflows/pull/4821",
+      "date": "2026-12-31"
+    },
+    {
       "owner": "googleapis",
       "repo": "mcp-toolbox",
       "number": 4946,
@@ -2196,16 +2216,36 @@
     }
   ],
   "meta": {
-    "syncedAt": "2026-12-31",
+    "syncedAt": "2027-01-01",
     "mergedReach": {
       "repos": 42,
-      "stars": 330639
+      "stars": 330706
     },
-    "advisoriesSyncedAt": "2026-12-31",
-    "writingSyncedAt": "2026-12-31",
-    "sitesCheckedAt": "2026-12-31"
+    "advisoriesSyncedAt": "2027-01-01",
+    "writingSyncedAt": "2027-01-01",
+    "sitesCheckedAt": "2027-01-01"
   },
   "issues": [
+    {
+      "owner": "awslabs",
+      "repo": "aidlc-workflows",
+      "number": 4819,
+      "state": "open",
+      "domain": "",
+      "title": "[Bug]: every completed Unit leaves three more blank lines in aidlc-state.md",
+      "url": "https://github.com/awslabs/aidlc-workflows/issues/4819",
+      "date": "2026-12-31"
+    },
+    {
+      "owner": "awslabs",
+      "repo": "aidlc-workflows",
+      "number": 4818,
+      "state": "open",
+      "domain": "",
+      "title": "[Bug]: writing a file with `cat > file <<'EOF'` is held as a system package install when a line of the file looks like one",
+      "url": "https://github.com/awslabs/aidlc-workflows/issues/4818",
+      "date": "2026-12-31"
+    },
     {
       "owner": "googleapis",
       "repo": "mcp-toolbox",
@@ -3058,6 +3098,30 @@
     }
   ],
   "writing": [
+    {
+      "title": "I Sent My Admission Policy the Same Pod Seven Ways",
+      "url": "https://dev.to/kanywst/your-admission-policy-refuses-this-pod-does-it-refuse-badexample-too-44f7",
+      "date": "2026-12-30",
+      "tags": [
+        "showdev",
+        "kubernetes",
+        "security"
+      ],
+      "minutes": 1,
+      "description": "A CLI that takes a Pod your Kubernetes admission policy refuses and sends it again, written other ways."
+    },
+    {
+      "title": "What 20 Famous Engineers Gave Up",
+      "url": "https://dev.to/kanywst/what-20-famous-engineers-gave-up-2c04",
+      "date": "2026-12-29",
+      "tags": [
+        "showdev",
+        "computerscience",
+        "history"
+      ],
+      "minutes": 2,
+      "description": "Dijkstra, Hamilton, Thompson and 17 others: one decision each, what it cost, and the sources."
+    },
     {
       "title": "I Looked Up Where Six Web Design Rules Come From",
       "url": "https://dev.to/kanywst/i-looked-up-where-six-web-design-rules-come-from-19p2",
