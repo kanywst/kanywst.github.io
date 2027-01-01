@@ -535,6 +535,12 @@
       "mark": "/sites/github-repo-traffic.svg"
     },
     {
+      "name": "Hi there",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/hi-there/",
+      "blurb": "The same two words, designed over and over."
+    },
+    {
       "name": "Movies I Watched",
       "kind": "stories, tools & personal",
       "url": "https://kanywst.github.io/i-watched-movies/",
@@ -1619,7 +1625,7 @@
       "repo": "casbin",
       "number": 1787,
       "state": "open",
-      "domain": "",
+      "domain": "Authorization",
       "title": "fix: update conditional role links when grouping rules are removed or updated",
       "url": "https://github.com/apache/casbin/pull/1787",
       "date": "2027-01-01"
@@ -2233,10 +2239,7 @@
     },
     "advisoriesSyncedAt": "2027-01-01",
     "writingSyncedAt": "2027-01-01",
-    "sitesCheckedAt": "2027-01-01",
-    "unlistedSites": [
-      "kanywst/hi-there"
-    ]
+    "sitesCheckedAt": "2027-01-01"
   },
   "issues": [
     {

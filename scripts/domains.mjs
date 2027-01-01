@@ -152,6 +152,7 @@ export const DOMAIN_BY_REPO = {
   'googleapis/mcp-toolbox': 'Tooling',
   'docker/mcp-registry': 'Tooling',
   'awslabs/aidlc-workflows': 'Tooling',
+  'apache/casbin': 'Authorization',
 };
 
 // Lists and registries are left out of the figure: an entry in awesome-go or a winget
