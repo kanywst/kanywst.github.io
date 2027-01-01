@@ -151,6 +151,7 @@ export const DOMAIN_BY_REPO = {
   'tenuo-ai/tenuo': 'Authorization',
   'googleapis/mcp-toolbox': 'Tooling',
   'docker/mcp-registry': 'Tooling',
+  'awslabs/aidlc-workflows': 'Tooling',
 };
 
 // Lists and registries are left out of the figure: an entry in awesome-go or a winget
