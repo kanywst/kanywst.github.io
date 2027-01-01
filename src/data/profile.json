@@ -20,7 +20,7 @@
       "name": "wtfi2",
       "owner": "kanywst",
       "lang": "Rust",
-      "version": "v0.11.1",
+      "version": "v0.11.2",
       "stars": 111,
       "tagline": "TUI that shows where on the network path your connection breaks",
       "url": "https://github.com/kanywst/wtfi2"
@@ -1615,6 +1615,16 @@
       "date": "2020-05-26"
     },
     {
+      "owner": "apache",
+      "repo": "casbin",
+      "number": 1787,
+      "state": "open",
+      "domain": "",
+      "title": "fix: update conditional role links when grouping rules are removed or updated",
+      "url": "https://github.com/apache/casbin/pull/1787",
+      "date": "2027-01-01"
+    },
+    {
       "owner": "awslabs",
       "repo": "aidlc-workflows",
       "number": 4822,
@@ -2219,11 +2229,14 @@
     "syncedAt": "2027-01-01",
     "mergedReach": {
       "repos": 42,
-      "stars": 330706
+      "stars": 330714
     },
     "advisoriesSyncedAt": "2027-01-01",
     "writingSyncedAt": "2027-01-01",
-    "sitesCheckedAt": "2027-01-01"
+    "sitesCheckedAt": "2027-01-01",
+    "unlistedSites": [
+      "kanywst/hi-there"
+    ]
   },
   "issues": [
     {
