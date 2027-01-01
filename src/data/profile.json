@@ -1619,7 +1619,7 @@
       "repo": "aidlc-workflows",
       "number": 4822,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "fix(guards): a file written with a heredoc is not held as a system package install",
       "url": "https://github.com/awslabs/aidlc-workflows/pull/4822",
       "date": "2026-12-31"
@@ -1629,7 +1629,7 @@
       "repo": "aidlc-workflows",
       "number": 4821,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "fix(state): a finished Unit leaves no blank lines behind in aidlc-state.md",
       "url": "https://github.com/awslabs/aidlc-workflows/pull/4821",
       "date": "2026-12-31"
@@ -2231,7 +2231,7 @@
       "repo": "aidlc-workflows",
       "number": 4819,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "[Bug]: every completed Unit leaves three more blank lines in aidlc-state.md",
       "url": "https://github.com/awslabs/aidlc-workflows/issues/4819",
       "date": "2026-12-31"
@@ -2241,7 +2241,7 @@
       "repo": "aidlc-workflows",
       "number": 4818,
       "state": "open",
-      "domain": "",
+      "domain": "Tooling",
       "title": "[Bug]: writing a file with `cat > file <<'EOF'` is held as a system package install when a line of the file looks like one",
       "url": "https://github.com/awslabs/aidlc-workflows/issues/4818",
       "date": "2026-12-31"
