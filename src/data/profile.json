@@ -541,6 +541,12 @@
       "blurb": "The same two words, designed over and over."
     },
     {
+      "name": "Memes by Year",
+      "kind": "stories, tools & personal",
+      "url": "https://kanywst.github.io/memes-by-year/",
+      "blurb": "Every year's memes, ranked on the same five tests."
+    },
+    {
       "name": "Movies I Watched",
       "kind": "stories, tools & personal",
       "url": "https://kanywst.github.io/i-watched-movies/",
@@ -2239,10 +2245,7 @@
     },
     "advisoriesSyncedAt": "2027-01-02",
     "writingSyncedAt": "2027-01-02",
-    "sitesCheckedAt": "2027-01-02",
-    "unlistedSites": [
-      "kanywst/memes-by-year"
-    ]
+    "sitesCheckedAt": "2027-01-02"
   },
   "issues": [
     {
