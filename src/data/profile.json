@@ -80,6 +80,15 @@
       "url": "https://github.com/dyokto/omega"
     },
     {
+      "name": "mcp-opa-authz",
+      "owner": "dyokto",
+      "lang": "Go",
+      "version": "v0.9.0",
+      "stars": 2,
+      "tagline": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
+      "url": "https://github.com/dyokto/mcp-opa-authz"
+    },
+    {
       "name": "wimsey",
       "owner": "dyokto",
       "lang": "Rust",
@@ -105,15 +114,6 @@
       "stars": 1,
       "tagline": "Dashboard for GitHub traffic across your repos and orgs, with history kept past the 14-day limit",
       "url": "https://github.com/kanywst/github-repo-traffic"
-    },
-    {
-      "name": "mcp-opa-authz",
-      "owner": "dyokto",
-      "lang": "Go",
-      "version": "v0.9.0",
-      "stars": 1,
-      "tagline": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
-      "url": "https://github.com/dyokto/mcp-opa-authz"
     },
     {
       "name": "visado",
@@ -583,18 +583,18 @@
           "url": "https://github.com/dyokto/wimsey"
         },
         {
+          "name": "mcp-opa-authz",
+          "lang": "Go",
+          "stars": 2,
+          "blurb": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
+          "url": "https://github.com/dyokto/mcp-opa-authz"
+        },
+        {
           "name": "visado",
           "lang": "Rust",
           "stars": 1,
           "blurb": "Checks who an AI agent is acting for before its request reaches your service",
           "url": "https://github.com/dyokto/visado"
-        },
-        {
-          "name": "mcp-opa-authz",
-          "lang": "Go",
-          "stars": 1,
-          "blurb": "MCP server that answers an agent's authorization questions with OPA or an AuthZEN PDP",
-          "url": "https://github.com/dyokto/mcp-opa-authz"
         },
         {
           "name": "respell",
@@ -2232,14 +2232,17 @@
     }
   ],
   "meta": {
-    "syncedAt": "2027-01-01",
+    "syncedAt": "2027-01-02",
     "mergedReach": {
       "repos": 42,
-      "stars": 330715
+      "stars": 330778
     },
-    "advisoriesSyncedAt": "2027-01-01",
-    "writingSyncedAt": "2027-01-01",
-    "sitesCheckedAt": "2027-01-01"
+    "advisoriesSyncedAt": "2027-01-02",
+    "writingSyncedAt": "2027-01-02",
+    "sitesCheckedAt": "2027-01-02",
+    "unlistedSites": [
+      "kanywst/memes-by-year"
+    ]
   },
   "issues": [
     {
